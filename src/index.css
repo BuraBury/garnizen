@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-*: initial;
+    --color-bordeaux: #481c1d;
+    --color-cream: #e8dfd1;
+    --color-marsala: #743c3c;
+    --color-plum: #40252e;
+    --color-rose: #b78e8a;
+    --color-near-black: #171615;
+    --color-copper: #b97858;
+    --color-copper-light: #d4a083;
+    --font-sans: 'Jost Variable', sans-serif;
+    --font-display: 'Cormorant Garamond', serif;
+    --text-sign-off: 0.6875rem;
+    --text-button: 0.8125rem;
+    --text-display: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+    --text-display--line-height: 1.2;
+    --spacing-gutter: 1.5rem;
+    --animate-drift-a: drift-a 14s ease-in-out infinite alternate;
+    --animate-drift-b: drift-b 18s ease-in-out infinite alternate;
+    --animate-drift-c: drift-c 16s ease-in-out infinite alternate;
+    --animate-drift-d: drift-d 21s ease-in-out infinite alternate;
+
+    @keyframes drift-a {
+        to {
+            transform: translate(60px, 40px) scale(1.15);
+        }
+    }
+
+    @keyframes drift-b {
+        to {
+            transform: translate(-50px, 60px) scale(0.9);
+        }
+    }
+
+    @keyframes drift-c {
+        to {
+            transform: translate(40px, -50px) scale(1.2);
+        }
+    }
+
+    @keyframes drift-d {
+        to {
+            transform: translate(-60px, -35px) scale(1.1);
+        }
+    }
+}
+
+@layer base {
+    body {
+        @apply bg-bordeaux font-sans font-light text-cream antialiased;
+    }
+
+    :focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 4px;
+    }
+}
