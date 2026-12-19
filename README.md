@@ -21,7 +21,8 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | ------------------------- | ------------------------------------------------------------ |
 | Texts and page titles     | `src/i18n/locales/pl.json`                                   |
 | Colours, spacing and type | `src/index.css`                                              |
-| Background glows          | `src/data/glows.ts`                                          |
+| Background colours        | `src/data/glows.ts`                                          |
+| Background movement       | `src/lib/gradientShader.ts`                                  |
 | Routes                    | `src/routes`, matched to their addresses in `vite.config.ts` |
 
 A new page needs its address in both `routes` and `prerenderedPaths` in `vite.config.ts`. `src/routeTree.gen.ts` is generated, so don't edit it.
