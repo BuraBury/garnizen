@@ -2,7 +2,14 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 
-// jsdom does not implement scrolling.
+// jsdom lacks these browser features.
 vi.stubGlobal('scrollTo', () => {})
+HTMLCanvasElement.prototype.getContext = () => null
+HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+}
+HTMLDialogElement.prototype.close = function () {
+    this.open = false
+}
 
 afterEach(cleanup)

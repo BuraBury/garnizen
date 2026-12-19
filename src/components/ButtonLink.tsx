@@ -6,7 +6,7 @@ export default function ButtonLink({ href, children }: Props) {
     return (
         <a
             href={href}
-            className="flex h-13 w-full max-w-sm items-center justify-center bg-cream text-button font-normal tracking-[0.28em] text-bordeaux uppercase outline-cream transition-colors duration-600 hover:bg-copper-light"
+            className="glass flex h-13 w-full max-w-sm shrink-0 items-center justify-center rounded-button text-button font-normal tracking-[0.28em] uppercase shadow-button transition-colors duration-600 hover:[--glass-tint:4%]"
         >
             {children}
         </a>

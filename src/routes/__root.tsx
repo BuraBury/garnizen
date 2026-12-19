@@ -2,8 +2,6 @@ import '@fontsource-variable/jost'
 import jostLatinExt from '@fontsource-variable/jost/files/jost-latin-ext-wght-normal.woff2?url'
 import jostLatin from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url'
 import '@fontsource/cormorant-garamond/400.css'
-import cormorantLatinExt from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-normal.woff2?url'
-import cormorantLatin from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import i18n from '../i18n'
@@ -26,12 +24,12 @@ export const Route = createRootRoute({
             { name: 'version', content: import.meta.env.VITE_VERSION },
             { name: 'theme-color', content: '#481c1d' },
             { property: 'og:type', content: 'website' },
-            { property: 'og:site_name', content: i18n.t('brand') },
+            { property: 'og:site_name', content: i18n.t('brand.short') },
             { property: 'og:locale', content: 'pl_PL' },
-            { title: `${i18n.t('notFound.title')} | ${i18n.t('brand')}` },
+            { title: `${i18n.t('notFound.title')} | ${i18n.t('brand.short')}` },
         ],
         links: [
-            ...[jostLatin, jostLatinExt, cormorantLatin, cormorantLatinExt].map(preloadFont),
+            ...[jostLatin, jostLatinExt].map(preloadFont),
             { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon.png' },
             { rel: 'apple-touch-icon', href: '/icon.png' },
         ],
