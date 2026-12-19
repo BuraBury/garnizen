@@ -1,11 +1,23 @@
 {
-    "brand": "Garnizen",
+    "brand": {
+        "short": "Garnizen",
+        "full": "Garnizen — Justyna Połoczańska"
+    },
     "signOff": "Gdańsk · Garnizen · Twój Zen",
-    "menu": "Menu",
+    "menu": {
+        "label": "Menu",
+        "open": "Otwórz menu",
+        "close": "Zamknij menu"
+    },
+    "sections": {
+        "treatments": "Zabiegi",
+        "prices": "Cennik",
+        "collaboration": "Współpraca",
+        "contact": "Kontakt"
+    },
     "home": {
         "title": "Garnizen | Justyna Połoczańska, Gdańsk",
         "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem.",
-        "tagline": "Ciało. Skóra.\nRównowaga. Ty.",
         "book": "Zarezerwuj rytuał"
     },
     "notFound": {
