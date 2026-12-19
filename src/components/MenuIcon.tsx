@@ -1,3 +1,6 @@
+const line =
+    'origin-center [transform-box:fill-box] translate-y-[calc(min(var(--menu-open)*2,1)*var(--to-middle))] rotate-[calc(max(var(--menu-open)*2-1,0)*var(--turn))]'
+
 export default function MenuIcon() {
     return (
         <svg
@@ -8,8 +11,14 @@ export default function MenuIcon() {
             stroke="currentColor"
             strokeWidth="1.2"
             strokeLinecap="round"
+            className="overflow-visible"
         >
-            <path d="M1 1h24M7 11h18" />
+            <path d="M25 1h-24" className={`${line} [--to-middle:5px] [--turn:45deg]`} />
+            <path
+                d="M25 11h-24"
+                strokeDasharray="24"
+                className={`${line} [stroke-dashoffset:calc(6px-var(--menu-open)*6px)] [--to-middle:-5px] [--turn:-45deg]`}
+            />
         </svg>
     )
 }
