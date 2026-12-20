@@ -19,15 +19,15 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 
 ## Where to change things
 
-| What                      | Where                                                        |
-| ------------------------- | ------------------------------------------------------------ |
-| Texts and page titles     | `src/i18n/locales/pl.json`                                   |
-| Colours, spacing and type | `src/index.css`                                              |
-| Background colours        | `src/data/glows.ts`                                          |
-| Background movement       | `src/lib/gradientShader.ts`                                  |
-| Routes                    | `src/routes`, matched to their addresses in `vite.config.ts` |
+| What                      | Where                       |
+| ------------------------- | --------------------------- |
+| Texts and page titles     | `src/data/texts.json`       |
+| Colours, spacing and type | `src/index.css`             |
+| Background colours        | `src/data/glows.ts`         |
+| Background movement       | `src/lib/gradientShader.ts` |
+| Routes                    | `src/routes`                |
 
-A new page needs its address in both `routes` and `prerenderedPaths` in `vite.config.ts`. `src/routeTree.gen.ts` is generated, so don't edit it.
+A new page is a new file in `src/routes`, named after its address: `src/routes/kontakt.tsx` serves `/kontakt`. `src/routeTree.gen.ts` is generated, so don't edit it.
 
 ## Releasing
 

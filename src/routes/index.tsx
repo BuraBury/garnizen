@@ -1,9 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import i18n from '../i18n'
+import texts from '../data/texts.json'
 import HomePage from '../pages/HomePage.tsx'
 
-const title = i18n.t('home.title')
-const description = i18n.t('home.description')
+const { title, description } = texts.home
 
 export const Route = createFileRoute('/')({
     head: () => ({

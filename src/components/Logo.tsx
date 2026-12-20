@@ -1,10 +1,8 @@
-import { useTranslation } from 'react-i18next'
-import signet from '../assets/signet.png'
-import wordmark from '../assets/wordmark.png'
+import signet from '../assets/signet.webp'
+import wordmark from '../assets/wordmark.webp'
+import texts from '../data/texts.json'
 
 export default function Logo() {
-    const { t } = useTranslation()
-
     return (
         <h1
             id="logo"
@@ -13,7 +11,7 @@ export default function Logo() {
             <img src={signet} alt="" width={248} height={256} className="h-auto w-4/15" />
             <img
                 src={wordmark}
-                alt={t('brand.full')}
+                alt={texts.brand.full}
                 width={1640}
                 height={387}
                 className="h-auto w-full"

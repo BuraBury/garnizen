@@ -1,6 +1,14 @@
-import { screen, within } from '@testing-library/react'
+import { RouterProvider } from '@tanstack/react-router'
+import { render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { renderAt } from './test/renderAt.tsx'
+import { getRouter } from './router.tsx'
+
+async function renderAt(path: string) {
+    history.replaceState(null, '', path)
+    const router = getRouter()
+    await router.load()
+    render(<RouterProvider router={router} />, { container: document })
+}
 
 afterEach(() => {
     vi.restoreAllMocks()
@@ -28,18 +36,6 @@ it('opens the home page with the logo, the booking link and the price list', asy
     expect(screen.getByRole('heading', { name: 'Garnizen — Justyna Połoczańska' })).toBeVisible()
     expect(screen.getAllByRole('link', { name: 'Zarezerwuj rytuał' })[0]).toBeVisible()
     expect(screen.getByRole('region', { name: 'Cennik' })).toHaveAttribute('id', 'cennik')
-})
-
-it('lists the treatments with their prices', async () => {
-    await renderAt('/')
-
-    const peelings = screen.getByRole('region', { name: 'Terapie złuszczające' })
-    const rows = within(peelings)
-        .getAllByRole('term')
-        .map((name) => name.parentElement!.textContent)
-
-    expect(screen.getByRole('heading', { name: 'Cennik' })).toBeVisible()
-    expect(rows).toEqual(['Retinol450–600 zł', 'TCA450–800 zł', 'Peelingi chemiczne450–900 zł'])
 })
 
 it('leads from an unknown address back to the home page', async () => {

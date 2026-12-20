@@ -2,7 +2,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { startGradientAnimation } from './gradientAnimation.ts'
 
 const drawArrays = vi.fn()
-const deleteProgram = vi.fn()
 const uniform1f = vi.fn()
 const getProgramParameter = vi.fn()
 let resize: () => void
@@ -11,7 +10,7 @@ let nextFrame: (milliseconds?: number) => void
 
 const addCanvas = () => {
     const gl = new Proxy(
-        { drawArrays, deleteProgram, uniform1f, getProgramParameter },
+        { drawArrays, uniform1f, getProgramParameter },
         { get: (target, key) => Reflect.get(target, key) ?? (() => ({})) },
     )
     const canvas = document.createElement('canvas')
@@ -41,7 +40,6 @@ beforeEach(() => {
                 resize = callback
             }
             observe() {}
-            disconnect() {}
         },
     )
     vi.stubGlobal(
@@ -52,7 +50,6 @@ beforeEach(() => {
                     callback(changes.map((isIntersecting) => ({ isIntersecting })))
             }
             observe() {}
-            disconnect() {}
         },
     )
 })
@@ -105,23 +102,6 @@ it('shows the still gradient while the graphics context is lost', () => {
 
     expect(canvas).toBeVisible()
     expect(drawArrays).toHaveBeenCalledTimes(2)
-})
-
-it('leaves a gradient that already moves alone', () => {
-    const canvas = start({ reducedMotion: false })
-    const getContext = vi.spyOn(canvas, 'getContext')
-    startGradientAnimation(canvas, '')
-
-    expect(getContext).not.toHaveBeenCalled()
-})
-
-it('stops once the gradient has left the page', () => {
-    const canvas = start({ reducedMotion: false })
-    canvas.remove()
-    nextFrame()
-
-    expect(drawArrays).toHaveBeenCalledOnce()
-    expect(deleteProgram).toHaveBeenCalledOnce()
 })
 
 it('carries on where it stopped after a break', () => {

@@ -13,7 +13,7 @@ export default function PriceGroup({ id, name, note, items }: Group) {
             >
                 {name}
             </h3>
-            {note && <p className="mt-2 text-foreground-muted">{note}</p>}
+            {note && <p className="mt-2 text-foreground-muted">{keepShortWords(note)}</p>}
             <dl className="mt-4 divide-y divide-hairline border-y border-hairline">
                 {items.map((item) => (
                     <div
