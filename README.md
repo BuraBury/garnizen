@@ -22,6 +22,7 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | What                      | Where                       |
 | ------------------------- | --------------------------- |
 | Texts and page titles     | `src/data/texts.json`       |
+| Page sections             | `src/sections`              |
 | Colours, spacing and type | `src/index.css`             |
 | Background colours        | `src/data/glows.ts`         |
 | Background movement       | `src/lib/gradientShader.ts` |

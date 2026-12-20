@@ -7,6 +7,8 @@
     --color-foreground-muted: #d1c3b3;
     --color-accent: #d4a083;
     --color-hairline: #743c3c;
+    --color-card-linen: #d1c3b3;
+    --color-card-rose: #b78e8a;
     --color-cta: rgb(232 223 209 / 12%);
     --color-cta-hover: rgb(232 223 209 / 4%);
 
@@ -20,6 +22,8 @@
 
     --spacing-gutter: 1.5rem;
     --spacing-header: 4.75rem;
+    --spacing-section: 7rem;
+    --container-page: 72rem;
     --radius-button: 0.625rem;
     --shadow-button: inset 0 1px 0 rgb(232 223 209 / 28%), 0 8px 32px rgb(23 22 21 / 25%);
 }
@@ -56,6 +60,33 @@
 }
 
 @layer components {
+    .page-width {
+        @apply mx-auto w-full max-w-page;
+    }
+
+    .olive-gradient {
+        --olive: #3f4031;
+        --walnut: #5b4131;
+        --stone-taupe: #9a897a;
+        --copper: #b97858;
+        isolation: isolate;
+        background:
+            radial-gradient(45% 55% at 4% 108%, var(--copper), transparent) no-repeat,
+            radial-gradient(38% 60% at 52% 104%, var(--stone-taupe), transparent) no-repeat,
+            radial-gradient(60% 90% at 100% 20%, var(--walnut), transparent) no-repeat,
+            var(--olive);
+
+        &::before {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: url('./assets/grain.svg');
+            opacity: 0.55;
+            mix-blend-mode: overlay;
+            content: '';
+        }
+    }
+
     .burger-menu {
         --menu-transition: 0.8s cubic-bezier(0.45, 0, 0.2, 1);
         transition: --menu-open var(--menu-transition);
