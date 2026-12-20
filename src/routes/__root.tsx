@@ -4,7 +4,7 @@ import jostLatin from '@fontsource-variable/jost/files/jost-latin-wght-normal.wo
 import '@fontsource/cormorant-garamond/400.css'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { ground } from '../data/glows.ts'
+import { heroField } from '../data/glows.ts'
 import texts from '../data/texts.json'
 import '../index.css'
 import NotFoundPage from '../pages/NotFoundPage.tsx'
@@ -23,7 +23,7 @@ export const Route = createRootRoute({
             { charSet: 'UTF-8' },
             { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
             { name: 'version', content: import.meta.env.VITE_VERSION },
-            { name: 'theme-color', content: ground },
+            { name: 'theme-color', content: heroField.ground },
             { property: 'og:type', content: 'website' },
             { property: 'og:site_name', content: texts.brand.short },
             { property: 'og:locale', content: 'pl_PL' },

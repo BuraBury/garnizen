@@ -12,7 +12,9 @@ export default function Prices() {
             <Crown className="absolute inset-x-0 top-0 text-hairline" />
             <div className="page-width grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-12 md:grid-cols-[3fr_7fr]">
                 <div className="self-start md:top-[calc(var(--spacing-header)+2.5rem)] md:[@media(min-height:36rem)]:sticky">
-                    <SectionHeading>{texts.prices.heading}</SectionHeading>
+                    <SectionHeading>
+                        <span className="text-accent">{texts.prices.heading}</span>
+                    </SectionHeading>
                     <nav aria-label={texts.prices.categories} className="mt-6 max-md:hidden">
                         <ul>
                             {groups.map(({ id, name }) => (
