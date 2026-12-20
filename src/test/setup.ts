@@ -4,6 +4,13 @@ import { afterEach, vi } from 'vitest'
 
 // jsdom lacks these browser features.
 vi.stubGlobal('scrollTo', () => {})
+vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+        observe() {}
+        disconnect() {}
+    },
+)
 HTMLCanvasElement.prototype.getContext = () => null
 HTMLDialogElement.prototype.showModal = function () {
     this.open = true
