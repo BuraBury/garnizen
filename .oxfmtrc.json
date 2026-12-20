@@ -5,10 +5,5 @@
     "printWidth": 100,
     "tabWidth": 4,
     "sortPackageJson": false,
-    "ignorePatterns": [
-        "dist",
-        "package-lock.json",
-        "src/routeTree.gen.ts",
-        "worker-configuration.d.ts"
-    ]
+    "ignorePatterns": ["dist", "package-lock.json", "src/routeTree.gen.ts"]
 }

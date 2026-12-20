@@ -26,13 +26,5 @@ jobs:
                   cache: npm
             - name: Install
               run: npm ci
-            - name: Format
-              run: npm run format:check
-            - name: Lint
-              run: npm run lint
-            - name: Types
-              run: npm run typecheck
-            - name: Tests
-              run: npm test
-            - name: Build
-              run: npm run build
+            - name: Check
+              run: npm run check

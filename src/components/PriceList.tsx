@@ -1,10 +1,9 @@
-import { useTranslation } from 'react-i18next'
+import texts from '../data/texts.json'
 import ButtonLink from './ButtonLink.tsx'
 import PriceGroup, { type Group } from './PriceGroup.tsx'
 
 export default function PriceList() {
-    const { t } = useTranslation()
-    const groups: Group[] = t('prices.groups', { returnObjects: true })
+    const groups: Group[] = texts.prices.groups
 
     return (
         <section
@@ -14,9 +13,9 @@ export default function PriceList() {
         >
             <div className="self-start md:top-[calc(var(--spacing-header)+2.5rem)] md:[@media(min-height:36rem)]:sticky">
                 <h2 id="cennik-name" className="font-display text-display">
-                    {t('prices.heading')}
+                    {texts.prices.heading}
                 </h2>
-                <nav aria-label={t('prices.categories')} className="mt-6 max-md:hidden">
+                <nav aria-label={texts.prices.categories} className="mt-6 max-md:hidden">
                     <ul>
                         {groups.map(({ id, name }) => (
                             <li key={id}>
@@ -35,7 +34,7 @@ export default function PriceList() {
                 {groups.map((group) => (
                     <PriceGroup key={group.id} {...group} />
                 ))}
-                <ButtonLink href="#rezerwacja">{t('book')}</ButtonLink>
+                <ButtonLink href="#rezerwacja">{texts.book}</ButtonLink>
             </div>
         </section>
     )

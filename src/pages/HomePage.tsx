@@ -1,13 +1,11 @@
-import { useTranslation } from 'react-i18next'
 import ButtonLink from '../components/ButtonLink.tsx'
 import Header from '../components/Header.tsx'
 import Logo from '../components/Logo.tsx'
 import PriceList from '../components/PriceList.tsx'
 import Screen from '../components/Screen.tsx'
+import texts from '../data/texts.json'
 
 export default function HomePage() {
-    const { t } = useTranslation()
-
     return (
         <>
             <Header />
@@ -17,10 +15,10 @@ export default function HomePage() {
                         <div className="grid w-full grow place-items-center pb-[min(4.5rem,9svh)]">
                             <Logo />
                         </div>
-                        <ButtonLink href="#rezerwacja">{t('book')}</ButtonLink>
+                        <ButtonLink href="#rezerwacja">{texts.book}</ButtonLink>
                     </div>
                     <footer className="mt-7 text-center text-sign-off tracking-[0.32em] uppercase">
-                        {t('signOff')}
+                        {texts.signOff}
                     </footer>
                 </Screen>
                 <div className="px-gutter py-20">

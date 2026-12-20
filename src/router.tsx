@@ -1,10 +1,9 @@
-import { createRouter, type RouterHistory } from '@tanstack/react-router'
+import { createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen.ts'
 
-export function getRouter(routerHistory?: RouterHistory) {
+export function getRouter() {
     const router = createRouter({
         routeTree,
-        history: routerHistory,
         caseSensitive: true,
         scrollRestoration: () => false,
     })
