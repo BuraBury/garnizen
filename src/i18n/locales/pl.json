@@ -15,10 +15,217 @@
         "collaboration": "Współpraca",
         "contact": "Kontakt"
     },
+    "book": "Zarezerwuj rytuał",
     "home": {
         "title": "Garnizen | Justyna Połoczańska, Gdańsk",
-        "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem.",
-        "book": "Zarezerwuj rytuał"
+        "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem."
+    },
+    "prices": {
+        "heading": "Cennik",
+        "categories": "Kategorie zabiegów",
+        "groups": [
+            {
+                "id": "konsultacja",
+                "name": "Konsultacja",
+                "items": [
+                    {
+                        "name": "Konsultacja produktowa stacjonarna lub online",
+                        "price": "350 zł"
+                    },
+                    {
+                        "name": "Konsultacja z zabiegiem paramedycznym",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Konsultacja z zabiegiem kosmetycznym",
+                        "price": "850–950 zł"
+                    }
+                ]
+            },
+            {
+                "id": "zabiegi-regulujace",
+                "name": "Zabiegi regulujące organizm",
+                "items": [
+                    {
+                        "name": "Hirudoterapia",
+                        "price": "160 zł"
+                    },
+                    {
+                        "name": "Wisceralna terapia brzucha",
+                        "price": "360 zł"
+                    }
+                ]
+            },
+            {
+                "id": "dermapen",
+                "name": "Dermapen 4.0™",
+                "note": "Obejmuje twarz wraz z szyją, dekolt płatny dodatkowo +200 zł.",
+                "items": [
+                    {
+                        "name": "Zabieg podstawowy",
+                        "price": "700 zł"
+                    },
+                    {
+                        "name": "Zabieg rozszerzony o czynniki wzrostu",
+                        "price": "1000 zł"
+                    }
+                ]
+            },
+            {
+                "id": "mezoterapia-mikroiglowa",
+                "name": "Mezoterapia mikroigłowa",
+                "note": "Obejmuje twarz wraz z szyją, dekolt płatny dodatkowo +200 zł.",
+                "items": [
+                    {
+                        "name": "Zabieg podstawowy",
+                        "price": "600 zł"
+                    },
+                    {
+                        "name": "Zabieg rozszerzony o czynniki wzrostu",
+                        "price": "800 zł"
+                    }
+                ]
+            },
+            {
+                "id": "mezoterapia-iglowa",
+                "name": "Mezoterapia igłowa",
+                "note": "Cena uzależniona od rodzaju preparatu.",
+                "items": [
+                    {
+                        "name": "Twarz",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Twarz + szyja",
+                        "price": "700–900 zł"
+                    },
+                    {
+                        "name": "Twarz + szyja + dekolt",
+                        "price": "800–1000 zł"
+                    },
+                    {
+                        "name": "Oczy",
+                        "price": "300–400 zł"
+                    },
+                    {
+                        "name": "Dłonie",
+                        "price": "400–600 zł"
+                    },
+                    {
+                        "name": "Głowa",
+                        "price": "400–650 zł"
+                    }
+                ]
+            },
+            {
+                "id": "tropokolagen",
+                "name": "Tropokolagen",
+                "items": [
+                    {
+                        "name": "Okolica oczu / podbródek / chomiki",
+                        "price": "450 zł"
+                    },
+                    {
+                        "name": "Dłonie / kolana",
+                        "price": "600 zł"
+                    },
+                    {
+                        "name": "Twarz / dekolt",
+                        "price": "750 zł"
+                    },
+                    {
+                        "name": "Twarz + szyja + dekolt",
+                        "price": "1100 zł"
+                    }
+                ]
+            },
+            {
+                "id": "oczyszczanie",
+                "name": "Oczyszczanie",
+                "items": [
+                    {
+                        "name": "Autorski zabieg oczyszczający",
+                        "price": "430 zł"
+                    },
+                    {
+                        "name": "Autorski zabieg wodorowy",
+                        "price": "440 zł"
+                    },
+                    {
+                        "name": "Autorski zabieg z hydropeelingiem",
+                        "price": "450 zł"
+                    },
+                    {
+                        "name": "Oczyszczanie aparaturowe do wybranego zabiegu",
+                        "price": "80 zł"
+                    }
+                ]
+            },
+            {
+                "id": "zabiegi-terapeutyczne",
+                "name": "Zabiegi terapeutyczne",
+                "items": [
+                    {
+                        "name": "Zabiegi odbudowujące mikrobiom",
+                        "description": "Wskazania: skóra uwrażliwiona, reaktywna, odwodniona lub z deficytem lipidowym.",
+                        "price": "400–600 zł"
+                    },
+                    {
+                        "name": "Zabiegi biostymulujące odnowę skóry",
+                        "description": "Wskazania: skóra pozbawiona blasku, z utratą gęstości, spowolnioną regeneracją, oznakami zmęczenia lub starzenia.",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi remodelujące z efektem liftingu biologicznego",
+                        "description": "Wskazania: skóra z utratą jędrności, elastyczności i napięcia, z widocznym opadaniem owalu, wymagająca poprawy konturu i architektury skóry.",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi hydrobalansujące",
+                        "description": "Wskazania: skóra szorstka, matowa z utratą sprężystości i blasku.",
+                        "price": "400–600 zł"
+                    },
+                    {
+                        "name": "Zabiegi wyrównujące pigmentację skóry",
+                        "description": "Wskazania: skóra z przebarwieniami pozapalnymi, posłonecznymi, hormonalnymi i nierównym kolorytem.",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi regulujące dla skóry ze zmianami",
+                        "description": "Wskazania: skóra z tendencją do zmian zapalnych, zanieczyszczeń i nadprodukcji sebum.",
+                        "price": "400–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi infuzyjne z tlenem",
+                        "description": "Wskazania: skóra szara, zmęczona, niedotleniona i wymagająca natychmiastowego odświeżenia.",
+                        "price": "450–550 zł"
+                    },
+                    {
+                        "name": "Zabiegi mikropunktury regenerującej",
+                        "description": "Wskazania: skóra zestresowana z oznakami starzenia, cienka i wymagająca zagęszczenia struktury i poprawy integralności tkanek.",
+                        "price": "400–600 zł"
+                    }
+                ]
+            },
+            {
+                "id": "terapie-zluszczajace",
+                "name": "Terapie złuszczające",
+                "items": [
+                    {
+                        "name": "Retinol",
+                        "price": "450–600 zł"
+                    },
+                    {
+                        "name": "TCA",
+                        "price": "450–800 zł"
+                    },
+                    {
+                        "name": "Peelingi chemiczne",
+                        "price": "450–900 zł"
+                    }
+                ]
+            }
+        ]
     },
     "notFound": {
         "title": "Nie ma takiej strony",
