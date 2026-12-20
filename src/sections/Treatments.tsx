@@ -1,3 +1,4 @@
+import Crown from '../components/Crown.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import texts from '../data/texts.json'
@@ -9,7 +10,8 @@ export default function Treatments() {
     const { heading, question, intro, items } = texts.treatments
 
     return (
-        <Section id="zabiegi" className="bg-foreground text-surface">
+        <Section id="zabiegi" className="relative bg-foreground text-surface">
+            <Crown className="absolute inset-x-0 top-0 text-card-linen" />
             <div className="px-gutter py-section">
                 <div className="page-width grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-[3fr_7fr]">
                     <SectionHeading>{heading}</SectionHeading>
