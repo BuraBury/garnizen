@@ -1,8 +1,5 @@
 // The server writes this function's source into the page, so it can only use what is declared inside it.
 export function startGradientAnimation(canvas: HTMLCanvasElement, fragmentSource: string) {
-    if (canvas.dataset.animated) return
-    canvas.dataset.animated = 'true'
-
     const vertexSource = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
     const maxPixelRatio = 1.5
     const resolutionScale = 0.5
@@ -34,8 +31,7 @@ export function startGradientAnimation(canvas: HTMLCanvasElement, fragmentSource
 
         gl.useProgram(program)
 
-        const buffer = gl.createBuffer()
-        gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
         const position = gl.getAttribLocation(program, 'p')
         gl.enableVertexAttribArray(position)
@@ -52,10 +48,6 @@ export function startGradientAnimation(canvas: HTMLCanvasElement, fragmentSource
             draw(time: number) {
                 gl.uniform1f(seconds, time)
                 gl.drawArrays(gl.TRIANGLES, 0, 3)
-            },
-            dispose() {
-                gl.deleteBuffer(buffer)
-                gl.deleteProgram(program)
             },
         }
     }
@@ -83,13 +75,10 @@ export function startGradientAnimation(canvas: HTMLCanvasElement, fragmentSource
         gradient?.resize(canvas.width, canvas.height)
         gradient?.draw(seconds)
     }
-    const resizeObserver = new ResizeObserver(resize)
-    resizeObserver.observe(canvas)
-
-    const intersectionObserver = new IntersectionObserver((entries) => {
+    new ResizeObserver(resize).observe(canvas)
+    new IntersectionObserver((entries) => {
         visible = entries.at(-1)!.isIntersecting
-    })
-    intersectionObserver.observe(canvas)
+    }).observe(canvas)
 
     canvas.addEventListener('webglcontextlost', (event) => {
         // Without this the browser never restores the context.
@@ -102,14 +91,7 @@ export function startGradientAnimation(canvas: HTMLCanvasElement, fragmentSource
         resize()
     })
 
-    const stop = () => {
-        resizeObserver.disconnect()
-        intersectionObserver.disconnect()
-        gradient?.dispose()
-    }
-
     const animate = (milliseconds: number) => {
-        if (!canvas.isConnected) return stop()
         if (visible && !reducedMotion.matches) {
             seconds += Math.min(milliseconds - lastFrame, longestStep) / 1000
             gradient?.draw(seconds)

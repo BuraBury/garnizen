@@ -1,12 +1,11 @@
 import { useRef } from 'react'
-import { useTranslation } from 'react-i18next'
-import signet from '../assets/signet.png'
+import signet from '../assets/signet.webp'
+import texts from '../data/texts.json'
 import { useLogoPassed } from '../hooks/useLogoPassed.ts'
 import BurgerMenu from './BurgerMenu.tsx'
 import SectionLinks from './SectionLinks.tsx'
 
 export default function Header() {
-    const { t } = useTranslation()
     const header = useRef<HTMLElement>(null)
     const logoPassed = useLogoPassed(header)
 
@@ -22,7 +21,7 @@ export default function Header() {
             >
                 <img
                     src={signet}
-                    alt={t('brand.short')}
+                    alt={texts.brand.short}
                     width={248}
                     height={256}
                     className="h-11 w-auto"
