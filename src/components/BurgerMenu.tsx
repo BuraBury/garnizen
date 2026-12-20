@@ -18,9 +18,9 @@ export default function BurgerMenu() {
             <dialog
                 ref={menu}
                 aria-label={t('menu.label')}
-                className="fixed inset-0 z-10 size-full max-h-none max-w-none flex-col items-end overflow-y-auto bg-transparent px-gutter pt-4 pb-8 text-cream not-open:pointer-events-none backdrop:bg-transparent open:flex"
+                className="fixed inset-0 z-10 size-full max-h-none max-w-none flex-col items-end overflow-y-auto bg-transparent px-gutter pt-4 pb-8 text-foreground not-open:pointer-events-none backdrop:bg-transparent open:flex"
             >
-                <div className="glass fixed inset-0 -z-10 opacity-(--menu-open) [--glass-color:var(--color-bordeaux)] [--glass-tint:70%]" />
+                <div className="glass fixed inset-0 -z-10 opacity-(--menu-open) [--glass-fill:--alpha(var(--color-surface)/70%)]" />
                 <IconButton label={t('menu.close')} icon={<MenuIcon />} onClick={close} />
                 <div className="m-auto pb-11 opacity-[calc(var(--menu-open)*4-3)]">
                     <SectionLinks

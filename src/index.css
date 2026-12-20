@@ -2,16 +2,25 @@
 
 @theme {
     --color-*: initial;
-    --color-bordeaux: #481c1d;
-    --color-cream: #e8dfd1;
+    --color-surface: #481c1d;
+    --color-foreground: #e8dfd1;
+    --color-foreground-muted: #d1c3b3;
+    --color-accent: #d4a083;
+    --color-hairline: #743c3c;
+    --color-cta: rgb(232 223 209 / 12%);
+    --color-cta-hover: rgb(232 223 209 / 4%);
+
     --font-sans: 'Jost Variable', sans-serif;
     --font-display: 'Cormorant Garamond', serif;
+
     --text-sign-off: 0.6875rem;
     --text-button: 0.8125rem;
     --text-display: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
     --text-display--line-height: 1.2;
+
     --spacing-gutter: 1.5rem;
-    --radius-button: 10px;
+    --spacing-header: 4.75rem;
+    --radius-button: 0.625rem;
     --shadow-button: inset 0 1px 0 rgb(232 223 209 / 28%), 0 8px 32px rgb(23 22 21 / 25%);
 }
 
@@ -22,12 +31,22 @@
 }
 
 @layer base {
+    html {
+        scroll-padding-top: var(--spacing-header);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
     html:has(dialog[open]) {
         overflow: hidden;
     }
 
     body {
-        @apply bg-bordeaux font-sans font-light text-cream antialiased;
+        @apply bg-surface font-sans font-light text-foreground antialiased;
     }
 
     :focus-visible {
@@ -57,14 +76,14 @@
     }
 
     .glass {
-        background-color: --alpha(var(--glass-color, var(--color-cream)) / var(--glass-tint, 12%));
+        background-color: var(--glass-fill);
         -webkit-backdrop-filter: blur(16px) saturate(1.2);
         backdrop-filter: blur(16px) saturate(1.2);
     }
 
     @media (prefers-reduced-transparency: reduce) {
         .glass {
-            background-color: var(--color-bordeaux);
+            background: linear-gradient(var(--glass-fill) 0 0) var(--color-surface);
             -webkit-backdrop-filter: none;
             backdrop-filter: none;
         }
