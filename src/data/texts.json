@@ -21,7 +21,27 @@
         "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem."
     },
     "treatments": {
-        "heading": "Zabiegi"
+        "heading": "Zabiegi",
+        "question": "Której rzeczy najbardziej dzisiaj potrzebujesz?",
+        "intro": [
+            "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
+            "Właśnie dlatego, że rozumiem, jak różne mogą być Twoje doświadczenia i potrzeby, nie proponuję Ci szablonowych rozwiązań. Moje terapie są jak podróże – dostosowane do Ciebie, zawsze we właściwym kierunku: prozdrowotne, upiększające i witalne.",
+            "Wspieram Cię autorskimi zabiegami z zakresu kosmetologii, medycyny chińskiej oraz hirudoterapii. Inspiruję zdobytą wiedzą i nową świadomością relacji ze skórą i ciałem – zawsze w szacunku do Twoich wyjątkowych potrzeb."
+        ],
+        "items": [
+            {
+                "name": "Pielęgnacja",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris."
+            },
+            {
+                "name": "Hirudoterapia",
+                "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate."
+            },
+            {
+                "name": "Terapia wisceralna",
+                "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error."
+            }
+        ]
     },
     "prices": {
         "heading": "Cennik",

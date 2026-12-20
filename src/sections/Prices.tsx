@@ -7,7 +7,7 @@ export default function Prices() {
     const groups: Group[] = texts.prices.groups
 
     return (
-        <Section id="cennik">
+        <Section id="cennik" className="px-gutter py-section">
             <div className="page-width grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-12 md:grid-cols-[3fr_7fr]">
                 <div className="self-start md:top-[calc(var(--spacing-header)+2.5rem)] md:[@media(min-height:36rem)]:sticky">
                     <SectionHeading>{texts.prices.heading}</SectionHeading>

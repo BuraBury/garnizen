@@ -1,18 +1,14 @@
 import { createContext, use, type ReactNode } from 'react'
 
-type SectionProps = { id: string; className?: string; children: ReactNode }
+type SectionProps = { id: string; className: string; children: ReactNode }
 
 const HeadingId = createContext<string | undefined>(undefined)
 
-export function Section({ id, className = '', children }: SectionProps) {
+export function Section({ id, className, children }: SectionProps) {
     const headingId = `${id}-heading`
 
     return (
-        <section
-            id={id}
-            aria-labelledby={headingId}
-            className={`-scroll-mt-header px-gutter py-section ${className}`}
-        >
+        <section id={id} aria-labelledby={headingId} className={`-scroll-mt-header ${className}`}>
             <HeadingId value={headingId}>{children}</HeadingId>
         </section>
     )
