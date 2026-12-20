@@ -20,6 +20,9 @@
         "title": "Garnizen | Justyna Połoczańska, Gdańsk",
         "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem."
     },
+    "treatments": {
+        "heading": "Zabiegi"
+    },
     "prices": {
         "heading": "Cennik",
         "categories": "Kategorie zabiegów",

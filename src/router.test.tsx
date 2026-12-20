@@ -30,11 +30,12 @@ it('leaves the scroll position to the browser when the back button restores a pa
     expect(history.scrollRestoration).toBe('auto')
 })
 
-it('opens the home page with the logo, the booking link and the price list', async () => {
+it('opens the home page with the logo, the booking link, the treatments and the price list', async () => {
     await renderAt('/')
 
     expect(screen.getByRole('heading', { name: 'Garnizen — Justyna Połoczańska' })).toBeVisible()
     expect(screen.getAllByRole('link', { name: 'Zarezerwuj rytuał' })[0]).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Zabiegi' })).toHaveAttribute('id', 'zabiegi')
     expect(screen.getByRole('region', { name: 'Cennik' })).toHaveAttribute('id', 'cennik')
 })
 

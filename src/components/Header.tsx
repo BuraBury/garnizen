@@ -2,18 +2,22 @@ import { useRef } from 'react'
 import signet from '../assets/signet.webp'
 import texts from '../data/texts.json'
 import { useLogoPassed } from '../hooks/useLogoPassed.ts'
+import { useOverTreatments } from '../hooks/useOverTreatments.ts'
 import BurgerMenu from './BurgerMenu.tsx'
 import SectionLinks from './SectionLinks.tsx'
 
 export default function Header() {
     const header = useRef<HTMLElement>(null)
     const logoPassed = useLogoPassed(header)
+    const glassFill = useOverTreatments()
+        ? '[--glass-fill:--alpha(var(--color-surface)/70%)]'
+        : '[--glass-fill:--alpha(var(--color-foreground)/8%)]'
 
     return (
         <header ref={header} className="fixed inset-x-0 top-0 z-10 h-header px-gutter pt-4">
             <div
                 aria-hidden="true"
-                className={`glass absolute inset-0 -z-10 transition-opacity duration-500 [--glass-fill:--alpha(var(--color-foreground)/8%)] ${logoPassed ? '' : 'opacity-0'}`}
+                className={`glass absolute inset-0 -z-10 transition-[opacity,background-color] duration-500 ${glassFill} ${logoPassed ? '' : 'opacity-0'}`}
             />
             <a
                 href="/#top"

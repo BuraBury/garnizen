@@ -20,6 +20,8 @@
 
     --spacing-gutter: 1.5rem;
     --spacing-header: 4.75rem;
+    --spacing-section: 7rem;
+    --container-page: 72rem;
     --radius-button: 0.625rem;
     --shadow-button: inset 0 1px 0 rgb(232 223 209 / 28%), 0 8px 32px rgb(23 22 21 / 25%);
 }
@@ -56,6 +58,10 @@
 }
 
 @layer components {
+    .page-width {
+        @apply mx-auto w-full max-w-page;
+    }
+
     .burger-menu {
         --menu-transition: 0.8s cubic-bezier(0.45, 0, 0.2, 1);
         transition: --menu-open var(--menu-transition);
