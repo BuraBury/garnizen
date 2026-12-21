@@ -1,27 +1,24 @@
+import { ScriptOnce } from '@tanstack/react-router'
 import grain from '../assets/grain.svg'
-import { artboard, glows } from '../data/glows.ts'
+import type { GlowField } from '../data/glows.ts'
+import { startGradientAnimation } from '../lib/gradientAnimation.ts'
+import { gradientShader } from '../lib/gradientShader.ts'
+import { stillGradient } from '../lib/stillGradient.ts'
 
-const percentOf = (total: number, value: number) => `${(value / total) * 100}%`
+const startBeforeFirstPaint = (field: GlowField) =>
+    `(${startGradientAnimation})(document.currentScript.previousElementSibling,${JSON.stringify(gradientShader(field))})`
 
-export default function GrainGradient() {
+export default function GrainGradient({ field }: { field: GlowField }) {
     return (
-        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-bordeaux">
-            {glows.map(({ color, drift, left, top, width, height, blur, opacity }) => (
-                <div
-                    key={`${left} ${top}`}
-                    className={`absolute rounded-[50%] will-change-transform ${color} ${drift}`}
-                    style={{
-                        left: percentOf(artboard.width, left),
-                        top: percentOf(artboard.height, top),
-                        width: percentOf(artboard.width, width),
-                        height: percentOf(artboard.height, height),
-                        filter: `blur(${blur}px)`,
-                        opacity,
-                    }}
-                />
-            ))}
+        <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 overflow-hidden"
+            style={{ background: stillGradient(field) }}
+        >
+            <canvas suppressHydrationWarning className="absolute inset-0 size-full" />
+            <ScriptOnce>{startBeforeFirstPaint(field)}</ScriptOnce>
             <div
-                className="absolute inset-0 opacity-55 mix-blend-overlay"
+                className={`absolute inset-0 ${field.grain}`}
                 style={{ backgroundImage: `url("${grain}")` }}
             />
         </div>

@@ -2,58 +2,214 @@
 
 @theme {
     --color-*: initial;
-    --color-bordeaux: #481c1d;
-    --color-cream: #e8dfd1;
-    --color-marsala: #743c3c;
+    --color-surface: #481c1d;
+    --color-foreground: #e8dfd1;
+    --color-foreground-muted: #d1c3b3;
+    --color-accent: #d4a083;
+    --color-hairline: #743c3c;
+    --color-card-linen: #d1c3b3;
+    --color-card-rose: #b78e8a;
     --color-plum: #40252e;
-    --color-rose: #b78e8a;
-    --color-near-black: #171615;
-    --color-copper: #b97858;
-    --color-copper-light: #d4a083;
+    --color-porcelain: #f4efe7;
+    --color-dusty-pink: #d1a5a0;
+    --color-cta: rgb(232 223 209 / 12%);
+    --color-cta-hover: rgb(232 223 209 / 4%);
+    /* Lines, markers and links that [data-light] sections recolour. */
+    --color-rule: var(--color-hairline);
+    --color-marker: var(--color-accent);
+    --color-link: var(--color-foreground-muted);
+    --color-link-hover: var(--color-foreground);
+
     --font-sans: 'Jost Variable', sans-serif;
     --font-display: 'Cormorant Garamond', serif;
+
     --text-sign-off: 0.6875rem;
     --text-button: 0.8125rem;
     --text-display: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
     --text-display--line-height: 1.2;
+
     --spacing-gutter: 1.5rem;
-    --animate-drift-a: drift-a 14s ease-in-out infinite alternate;
-    --animate-drift-b: drift-b 18s ease-in-out infinite alternate;
-    --animate-drift-c: drift-c 16s ease-in-out infinite alternate;
-    --animate-drift-d: drift-d 21s ease-in-out infinite alternate;
+    --spacing-header: 4.75rem;
+    --spacing-section: 7rem;
+    --spacing-column: clamp(2.5rem, 6vw, 6rem);
+    /* From inside .page-width to the screen edge; needs an @container that spans the gutter. */
+    --spacing-bleed: calc(
+        (100cqw - min(100cqw, var(--container-page))) / 2 + var(--spacing-gutter)
+    );
+    --container-page: 72rem;
+    --radius-button: 0.625rem;
+    --shadow-button: inset 0 1px 0 rgb(232 223 209 / 28%), 0 8px 32px rgb(23 22 21 / 25%);
 
-    @keyframes drift-a {
-        to {
-            transform: translate(60px, 40px) scale(1.15);
-        }
-    }
+    --animate-logo-in: fade-in 1.5s ease backwards;
+    --animate-page-in: fade-in 1.5s ease;
+    --animate-button-in: fade-in 1s cubic-bezier(0.25, 1, 0.5, 1) 0.5s backwards;
 
-    @keyframes drift-b {
-        to {
-            transform: translate(-50px, 60px) scale(0.9);
-        }
-    }
-
-    @keyframes drift-c {
-        to {
-            transform: translate(40px, -50px) scale(1.2);
-        }
-    }
-
-    @keyframes drift-d {
-        to {
-            transform: translate(-60px, -35px) scale(1.1);
+    @keyframes fade-in {
+        from {
+            opacity: 0;
         }
     }
 }
 
+@property --menu-open {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+::view-transition {
+    background-color: var(--color-surface);
+}
+
+::view-transition-old(root) {
+    display: none;
+}
+
+::view-transition-new(root) {
+    animation: var(--animate-page-in);
+}
+
 @layer base {
+    :root {
+        --screen-height: 100lvh;
+
+        /* iOS Safari shows the page below 100lvh, behind its floating toolbar. */
+        @supports (-webkit-touch-callout: none) {
+            --screen-height: calc(100lvh + 4rem);
+        }
+    }
+
+    html {
+        scroll-padding-top: var(--spacing-header);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    html:has(dialog[open]) {
+        overflow: hidden;
+    }
+
     body {
-        @apply bg-bordeaux font-sans font-light text-cream antialiased;
+        @apply bg-surface font-sans font-light text-foreground antialiased;
+    }
+
+    [data-light] {
+        --color-rule: color-mix(in oklab, var(--color-surface) 25%, transparent);
+        --color-marker: var(--color-surface);
+        --color-link: color-mix(in oklab, var(--color-surface) 70%, transparent);
+        --color-link-hover: var(--color-surface);
     }
 
     :focus-visible {
         outline: 1px solid currentColor;
         outline-offset: 4px;
+    }
+}
+
+@utility eyebrow {
+    @apply text-xs tracking-[0.32em] uppercase;
+}
+
+@layer components {
+    .page-width {
+        @apply mx-auto w-full max-w-page;
+    }
+
+    .burger-menu {
+        --menu-duration: 0.8s;
+        --menu-transition: var(--menu-duration) cubic-bezier(0.45, 0, 0.2, 1);
+        transition: --menu-open var(--menu-transition);
+
+        &:has(dialog[open]) {
+            --menu-open: 1;
+            --menu-duration: 0.45s;
+        }
+
+        dialog {
+            transition:
+                display var(--menu-transition) allow-discrete,
+                overlay var(--menu-transition) allow-discrete;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            --menu-transition: 0s;
+        }
+    }
+
+    .accordion {
+        interpolate-size: allow-keywords;
+
+        &::details-content {
+            block-size: 0;
+            overflow-y: clip;
+            transition:
+                block-size 0.5s cubic-bezier(0.45, 0, 0.2, 1),
+                content-visibility 0.5s allow-discrete;
+        }
+
+        &[open]::details-content {
+            block-size: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &::details-content {
+                transition: none;
+            }
+        }
+    }
+
+    /* Without scripts nothing would ever reveal it. */
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        .fade-reveal {
+            transition: opacity 1.5s ease;
+
+            &:not([data-revealed]) {
+                opacity: 0;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) and (animation-range: entry) {
+            .rise {
+                animation-name: rise;
+                animation-duration: auto;
+                animation-timing-function: linear;
+                animation-fill-mode: backwards;
+                animation-timeline: view();
+                animation-range: entry entry max(100%, 10rem);
+            }
+        }
+    }
+
+    .glass {
+        background-color: var(--glass-fill);
+        -webkit-backdrop-filter: blur(16px) saturate(1.2);
+        backdrop-filter: blur(16px) saturate(1.2);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        .glass {
+            background: linear-gradient(var(--glass-fill) 0 0) var(--color-surface);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 3rem;
     }
 }

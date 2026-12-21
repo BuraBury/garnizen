@@ -9,34 +9,82 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as homeRouteImport } from './routes/home'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as HirudoterapiaRouteImport } from './routes/hirudoterapia'
+import { Route as PielegnacjaRouteImport } from './routes/pielegnacja'
+import { Route as TerapiaWisceralnaRouteImport } from './routes/terapia-wisceralna'
+import { Route as VoucherRouteImport } from './routes/voucher'
 
-const homeRoute = homeRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HirudoterapiaRoute = HirudoterapiaRouteImport.update({
+  id: '/hirudoterapia',
+  path: '/hirudoterapia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PielegnacjaRoute = PielegnacjaRouteImport.update({
+  id: '/pielegnacja',
+  path: '/pielegnacja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerapiaWisceralnaRoute = TerapiaWisceralnaRouteImport.update({
+  id: '/terapia-wisceralna',
+  path: '/terapia-wisceralna',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoucherRoute = VoucherRouteImport.update({
+  id: '/voucher',
+  path: '/voucher',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof homeRoute
+  '/': typeof IndexRoute
+  '/hirudoterapia': typeof HirudoterapiaRoute
+  '/pielegnacja': typeof PielegnacjaRoute
+  '/terapia-wisceralna': typeof TerapiaWisceralnaRoute
+  '/voucher': typeof VoucherRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof homeRoute
+  '/': typeof IndexRoute
+  '/hirudoterapia': typeof HirudoterapiaRoute
+  '/pielegnacja': typeof PielegnacjaRoute
+  '/terapia-wisceralna': typeof TerapiaWisceralnaRoute
+  '/voucher': typeof VoucherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof homeRoute
+  '/': typeof IndexRoute
+  '/hirudoterapia': typeof HirudoterapiaRoute
+  '/pielegnacja': typeof PielegnacjaRoute
+  '/terapia-wisceralna': typeof TerapiaWisceralnaRoute
+  '/voucher': typeof VoucherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/hirudoterapia' | '/pielegnacja' | '/terapia-wisceralna' | '/voucher'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/hirudoterapia' | '/pielegnacja' | '/terapia-wisceralna' | '/voucher'
+  id:
+    | '__root__'
+    | '/'
+    | '/hirudoterapia'
+    | '/pielegnacja'
+    | '/terapia-wisceralna'
+    | '/voucher'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  homeRoute: typeof homeRoute
+  IndexRoute: typeof IndexRoute
+  HirudoterapiaRoute: typeof HirudoterapiaRoute
+  PielegnacjaRoute: typeof PielegnacjaRoute
+  TerapiaWisceralnaRoute: typeof TerapiaWisceralnaRoute
+  VoucherRoute: typeof VoucherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -45,14 +93,46 @@ declare module '@tanstack/react-router' {
       id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof homeRouteImport
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hirudoterapia': {
+      id: '/hirudoterapia'
+      path: '/hirudoterapia'
+      fullPath: '/hirudoterapia'
+      preLoaderRoute: typeof HirudoterapiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pielegnacja': {
+      id: '/pielegnacja'
+      path: '/pielegnacja'
+      fullPath: '/pielegnacja'
+      preLoaderRoute: typeof PielegnacjaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terapia-wisceralna': {
+      id: '/terapia-wisceralna'
+      path: '/terapia-wisceralna'
+      fullPath: '/terapia-wisceralna'
+      preLoaderRoute: typeof TerapiaWisceralnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voucher': {
+      id: '/voucher'
+      path: '/voucher'
+      fullPath: '/voucher'
+      preLoaderRoute: typeof VoucherRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  homeRoute: homeRoute,
+  IndexRoute: IndexRoute,
+  HirudoterapiaRoute: HirudoterapiaRoute,
+  PielegnacjaRoute: PielegnacjaRoute,
+  TerapiaWisceralnaRoute: TerapiaWisceralnaRoute,
+  VoucherRoute: VoucherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

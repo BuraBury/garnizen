@@ -1,14 +1,115 @@
-import { screen } from '@testing-library/react'
-import { expect, it } from 'vitest'
-import { renderAt } from './test/renderAt.tsx'
+import { RouterProvider } from '@tanstack/react-router'
+import { render, screen, within } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import { getRouter } from './router.tsx'
 
-it('opens the home page with its tagline and the booking link', async () => {
+async function renderAt(path: string) {
+    history.replaceState(null, '', path)
+    const router = getRouter()
+    await router.load()
+    render(<RouterProvider router={router} />, { container: document })
+}
+
+afterEach(() => {
+    vi.restoreAllMocks()
+})
+
+it('leaves the scroll position to the browser when a page loads', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockReturnValue()
     await renderAt('/')
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-        'Ciało. Skóra. Równowaga. Ty.',
+    expect(scrollTo).not.toHaveBeenCalled()
+    expect(history.scrollRestoration).not.toBe('manual')
+})
+
+it('leaves the scroll position to the browser when the back button restores a page', async () => {
+    await renderAt('/')
+    dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
+
+    expect(history.scrollRestoration).toBe('auto')
+})
+
+it('opens the home page with the logo, the booking link, the treatments and the price list', async () => {
+    await renderAt('/')
+
+    expect(screen.getByRole('heading', { name: 'Garnizen — Justyna Połoczańska' })).toBeVisible()
+    expect(screen.getAllByRole('link', { name: 'Zarezerwuj rytuał' })[0]).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Zabiegi' })).toHaveAttribute('id', 'zabiegi')
+    expect(screen.getByRole('region', { name: 'Cennik' })).toHaveAttribute('id', 'cennik')
+})
+
+it.each([
+    ['Pielęgnacja', '/pielegnacja'],
+    ['Hirudoterapia', '/hirudoterapia'],
+    ['Terapia wisceralna', '/terapia-wisceralna'],
+])('leads from the %s card to its page', async (name, href) => {
+    await renderAt('/')
+    const card = screen.getByRole('heading', { name }).closest('li')!
+
+    expect(within(card).getByRole('link', { name: 'Więcej o zabiegu' })).toHaveAttribute(
+        'href',
+        href,
     )
-    expect(screen.getByRole('link', { name: 'Zarezerwuj rytuał' })).toBeVisible()
+})
+
+it('opens the skincare page with its treatments by brand, contraindications and the contact section', async () => {
+    await renderAt('/pielegnacja')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Pielęgnacja' })).toBeVisible()
+    const treatments = screen.getByRole('region', { name: 'Zabiegi pielęgnacyjne' })
+    expect(within(treatments).getByRole('region', { name: 'Medik8' })).toHaveTextContent(
+        'Platinium',
+    )
+    const accordions = within(treatments).getAllByRole('group')
+    expect(accordions).toHaveLength(4)
+    for (const accordion of accordions) expect(accordion).toHaveAttribute('name', 'pielegnacja')
+    const contents = within(treatments).getByRole('navigation', { name: 'Marki' })
+    expect(within(contents).getByRole('link', { name: 'Medik8' })).toHaveAttribute(
+        'href',
+        '#medik8',
+    )
+    expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Wskazania' })).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
+it('opens the hirudotherapy page with its details and the contact section', async () => {
+    await renderAt('/hirudoterapia')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Hirudoterapia' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Po zabiegu' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
+it('opens the visceral therapy page with its price, details and the contact section', async () => {
+    await renderAt('/terapia-wisceralna')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Terapia wisceralna' })).toBeVisible()
+    expect(screen.getByText('360 zł')).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Jak działa terapia?' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
+it('leads from the voucher sticker in the price list to the voucher page', async () => {
+    await renderAt('/')
+    const prices = screen.getByRole('region', { name: 'Cennik' })
+
+    expect(within(prices).getByRole('link', { name: 'Voucher' })).toHaveAttribute(
+        'href',
+        '/voucher',
+    )
+})
+
+it('opens the voucher page with its terms and the contact section', async () => {
+    await renderAt('/voucher')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Voucher' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Zamów voucher' })).toHaveAttribute('href', '#kontakt')
+    expect(screen.getByRole('region', { name: 'Regulamin' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
 it('leads from an unknown address back to the home page', async () => {

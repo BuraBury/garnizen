@@ -1,0 +1,658 @@
+{
+    "brand": {
+        "short": "Garnizen",
+        "full": "Garnizen — Justyna Połoczańska"
+    },
+    "signOff": "Gdańsk · Garnizen · Twój Zen",
+    "menu": {
+        "label": "Menu",
+        "open": "Otwórz menu",
+        "close": "Zamknij menu"
+    },
+    "sections": {
+        "studio": "O gabinecie",
+        "about": "O mnie",
+        "collaboration": "Współpraca",
+        "treatments": "Zabiegi",
+        "prices": "Cennik",
+        "contact": "Kontakt"
+    },
+    "book": "Zarezerwuj rytuał",
+    "opensInNewTab": "(otwiera się w nowej karcie)",
+    "home": {
+        "title": "Garnizen | Justyna Połoczańska, Gdańsk",
+        "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem.",
+        "photoAlt": "Łazienka gabinetu: bordowe kafle i marmur, kwiatowa tapeta, różowa umywalka i lustro w falistej ramie"
+    },
+    "about": {
+        "heading": "O gabinecie",
+        "subtitle": "Prywatny rytuał",
+        "photoAlt": "Wnętrze gabinetu: ciemnozielone ściany, botaniczna tapeta, drewniany stolik i dwa bordowe fotele",
+        "lead": "Garnizen — Prywatny rytuał to świadoma, innowacyjna i naturalna przestrzeń harmonizowania skóry, zdrowia i emocji, w której każdy element – zabiegi, terapie, praca ze specjalistą, naturalne faktury, zapachy, kosmetyki – jest dostrojonym składnikiem budującym, tworzącym i wzmacniającym Twój potencjał zdrowia.",
+        "credo": ["Widzę Cię jako całość.", "Ufam mądrości skóry i ciała."],
+        "who": {
+            "heading": "Kim jestem?",
+            "intro": "Nazywam się Justyna Połoczańska, jestem twórczynią gabinetu Garnizen, holistyczną facjalistką, absolwentką medycyny chińskiej, terapeutką ciała, uczennicą dr Lie Jie oraz pierwszą w Polsce dyplomowaną hirudoterapeutką łączącą autorskie zabiegi naprawcze dla skór przebarwionych i trądzikowych z pijawkami leczniczymi.",
+            "steps": [
+                {
+                    "title": "Uważnie słucham tego, co mówisz…",
+                    "text": "W jaki sposób mogę Ci dziś pomóc? Tak brzmi początek naszej rozmowy, jeszcze zanim cokolwiek się wydarzy. Rozmawiam z Tobą o Twoich odczuciach i na tej podstawie ustalamy kierunek działania, tak, aby stanowił najbardziej adekwatną i prozdrowotną odpowiedź na Twoje potrzeby."
+                },
+                {
+                    "title": "…i widzę Cię jako całość…",
+                    "text": "Twoje ciało jest całością i w jasny sposób pokazuje mi jakiego zharmonizowania (zewnętrznego lub/i wewnętrznego) aktualnie potrzebuje. Chcę – w szacunku do niego i wszystkich jego historii – zadbać o znalezienie drogi do miejsca, w którym poczujesz się właściwie i zdrowo."
+                },
+                {
+                    "title": "…aby wybrać terapię, której naprawdę potrzebujesz.",
+                    "text": "Wierzę, że tylko w stanie wewnętrznego ciepła i przyjemnie spędzonego czasu, doświadczamy pełni naszych możliwości regeneracyjnych. Indywidualizuję oraz łączę terapie, wynajduję nowe możliwości i działam nieszablonowo – wszystko po to, aby efekty były długofalowe, spektakularne i wspierały Twoją energię życiową."
+                }
+            ]
+        },
+        "collaboration": {
+            "heading": "Stwórzmy coś razem",
+            "questions": [
+                "Jesteś specjalistką lub specjalistą i szukasz holistycznej współpracy?",
+                "Masz pomysł na warsztaty, wyjazd lub wykład?",
+                "Szukasz rekomendacji dla swojego produktu?"
+            ],
+            "invite": "Podziel się ze mną swoim pomysłem – chętnie go poznam.",
+            "cta": "Napisz do mnie"
+        }
+    },
+    "treatments": {
+        "heading": "Zabiegi",
+        "question": "Której rzeczy najbardziej dzisiaj potrzebujesz?",
+        "more": "Więcej o zabiegu",
+        "price": "Cena zabiegu",
+        "intro": [
+            "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
+            "Właśnie dlatego, że rozumiem, jak różne mogą być Twoje doświadczenia i potrzeby, nie proponuję Ci szablonowych rozwiązań. Moje terapie są jak podróże – dostosowane do Ciebie, zawsze we właściwym kierunku: prozdrowotne, upiększające i witalne.",
+            "Wspieram Cię autorskimi zabiegami z zakresu kosmetologii, medycyny chińskiej oraz hirudoterapii. Inspiruję zdobytą wiedzą i nową świadomością relacji ze skórą i ciałem – zawsze w szacunku do Twoich wyjątkowych potrzeb."
+        ],
+        "items": [
+            {
+                "name": "Pielęgnacja",
+                "description": "Zabiegi na twarz z kosmetykami marek Natinuel, Skendor, Biologique Recherche i Medik8. Koją skórę wrażliwą, nawilżają, wyrównują koloryt i redukują oznaki starzenia.",
+                "href": "/pielegnacja"
+            },
+            {
+                "name": "Hirudoterapia",
+                "description": "Naturalna terapia pijawkami leczniczymi z certyfikowanych hodowli. Substancje zawarte w ich ślinie poprawiają krążenie i dotlenienie tkanek, wspierają regenerację oraz oczyszczanie organizmu.",
+                "href": "/hirudoterapia"
+            },
+            {
+                "name": "Terapia wisceralna",
+                "description": "Osteopatyczna praca z narządami wewnętrznymi przez powłoki brzucha, wyrosła ze starosłowiańskiego masażu. Poprawia krążenie krwi i limfy, pobudza pracę jelit i wspiera regenerację całego organizmu.",
+                "href": "/terapia-wisceralna"
+            }
+        ]
+    },
+    "skincare": {
+        "title": "Pielęgnacja | Garnizen, Gdańsk",
+        "description": "Zabiegi pielęgnacyjne na twarz w Gdańsku z kosmetykami Natinuel, Skendor, Biologique Recherche i Medik8: dla skóry wrażliwej, odwodnionej, trądzikowej i dojrzałej.",
+        "heading": "Pielęgnacja",
+        "lead": "Zabiegi na twarz z profesjonalnymi kosmetykami czterech marek, dobrane do tego, czego Twoja skóra potrzebuje.",
+        "intro": [
+            "Pracuję z kosmetykami Natinuel, Skendor, Biologique Recherche i Medik8. Każdy zabieg ma swoje zadanie: koi skórę wrażliwą i naczyniową, nawilża, wyrównuje koloryt, łagodzi stany zapalne albo redukuje oznaki starzenia."
+        ],
+        "brands": {
+            "heading": "Zabiegi pielęgnacyjne",
+            "contents": "Marki",
+            "items": [
+                {
+                    "id": "natinuel",
+                    "name": "Natinuel",
+                    "treatments": [
+                        {
+                            "name": "Homeo",
+                            "text": "Dermokuracja dla skóry naczyniowej i wrażliwej. Wzmacnia, uszczelnia oraz uelastycznia ściany naczyń krwionośnych i eliminuje zaczerwienienia naskórka. Wyraźnie poprawia wygląd skóry z popękanymi naczynkami. Przeciwdziała stanom zapalnym naczyniowym i neurogenicznym. Terapia celowana przy zwalczaniu objawów trądziku różowatego."
+                        },
+                        {
+                            "name": "Mando40",
+                            "text": "Bioceutyczna regeneracja odbudowująca i redukująca oznaki starzenia. Działa rozświetlająco, nawilża, usuwa przebarwienia oraz wzmacnia DNA komórek. Zabieg wyrównujący, antyoksydacyjny i optymalizujący koloryt skóry i opalenizny. Terapia całoroczna, szczególnie wskazana osobom planującym ekspozycję słoneczną."
+                        },
+                        {
+                            "name": "RX Carboxy",
+                            "text": "Wielofunkcyjny dwufazowy zabieg estetyczny. Zwalcza stany zapalne, zapobiega oksydacji komórkowej i stymuluje mechanizmy regeneracyjne skóry. Przeciwdziała pierwszym widocznym oznakom starzenia, pobudza mikrokrążenie i produkcję kolagenu."
+                        },
+                        {
+                            "name": "Rx 50",
+                            "text": "Wyjątkowy oleisty peeling, który umożliwia połączenie zabiegu z masażem rewitalizującym. Wskazany dla skóry z oznakami starzenia i wymagającej regeneracji. Dzięki połączeniu proliny, lizyny, kwasu fitowego i bursztynowego wspomaga przywrócenie równowagi pomiędzy reakcjami biochemicznymi zachodzącymi w skórze. Rewitalizuje naskórkową wymianę komórkową, zwiększa poziom energii komórkowej, optymalizuje produkcję kolagenu i elastyny."
+                        },
+                        {
+                            "name": "Revinol",
+                            "text": "Innowacyjna kuracja złuszczająca, odmładzająca i regenerująca skórę, której celem jest poprawa ogólnego efektu estetycznego. Skutecznie wspomaga odbudowę komórkową poprzez delikatną i równomierną eksfoliację, usuwa uszkodzenia spowodowane przez wolne rodniki, redukuje pierwsze oznaki starzenia się skóry i wspomaga eliminację przebarwień. Rezultatem serii zabiegów jest wygładzenie, rozświetlenie, zagęszczenie i wyrównanie naturalnego kolorytu cery."
+                        }
+                    ]
+                },
+                {
+                    "id": "skendor",
+                    "name": "Skendor",
+                    "treatments": [
+                        {
+                            "name": "Eternal",
+                            "text": "Intensywna pielęgnacja anti-age zainspirowana najnowszymi badaniami inżynierii genetycznej. Dostarczane za pomocą liposomów komórki macierzyste ze szwajcarskiej jabłoni Uttwiler Spätlauber zapewniają natychmiastową odnowę i regenerację skóry. Dodatek krzemu, kwasu hialuronowego i peptydów pozwala przywrócić skórze gęstość, jędrność i głębokie nawilżenie. Zabieg dedykowany skórze odwodnionej i pozbawionej witalności."
+                        },
+                        {
+                            "name": "Corrective",
+                            "text": "Zabieg botox-like stanowiący alternatywę dla zabiegów medycyny estetycznej. Bogactwo stymulujących peptydów, substancji wypełniających oraz głęboko nawilżających zapewnia natychmiastową poprawę konturów twarzy, zwiększenie elastyczności skóry i wyraźne spłycenie zmarszczek. Zabieg polecany szczególnie dla skóry z pierwszymi oznakami starzenia, z widocznymi zmarszczkami mimicznymi i statycznymi."
+                        }
+                    ]
+                },
+                {
+                    "id": "biologique-recherche",
+                    "name": "Biologique Recherche",
+                    "treatments": [
+                        {
+                            "name": "Corrective",
+                            "text": "Zabieg radykalnie zmniejszający wrażliwość skóry, oparty o składniki aktywne stosowane w dermatologii. Koi podrażnienia i zaczerwienienia skóry, łagodzi reakcje alergiczne oraz rumień. Polecany po zabiegach medycyny estetycznej i chirurgii plastycznej."
+                        },
+                        {
+                            "name": "Vivant",
+                            "text": "Lecznicza terapia przeciwtrądzikowa, która łączy oczyszczające działanie wyciągu z drożdży, przeciwzapalne działanie wyciągu z oczaru wirginijskiego oraz przeciwbakteryjne i zwężające pory działanie kompleksu z mirry, mirtu i cebuli. Wyraźnie przyspiesza gojenie stanów zapalnych, zapobiega ich nawrotom i głęboko nawilża skórę."
+                        },
+                        {
+                            "name": "Dermo RL",
+                            "text": "Kuracja odżywcza, która łączy działanie naprawcze glikoprotein wytwarzanych przez mikroorganizmy bytujące w wodach arktycznych oraz relipidującego masła shea. Przywraca prawidłowy poziom lipidów w skórze, widocznie poprawia jej elastyczność, eliminuje uczucie szorstkości oraz nieprzyjemnego ściągnięcia. Hamuje, a nawet odwraca procesy starzenia skóry, sprawiając, że cera odzyskuje świeży wygląd."
+                        },
+                        {
+                            "name": "Soin Lissant",
+                            "text": "Intensywny zabieg wygładzający, poprawiający gęstość skóry oraz modelujący kontury twarzy, oparty o autorską metodę aplikacji wysoko stężonych substancji aktywnych o działaniu głęboko nawilżającym, uelastyczniającym, poprawiającym strukturę, a także kojącym wszelkiego typu podrażnienia i zaczerwienienia."
+                        }
+                    ]
+                },
+                {
+                    "id": "medik8",
+                    "name": "Medik8",
+                    "treatments": [
+                        {
+                            "name": "Pore Refining",
+                            "text": "Zabieg oczyszczająco-detoksykujący, wzbogacony o pochłaniające nadmiar sebum glinki oraz głęboko oczyszczający ekstrakt moringa, dzięki czemu pozostawia skórę miękką, elastyczną i oczyszczoną. Ukierunkowane substancje aktywne i delikatne działanie złuszczające pozwalają na złagodzenie stanów zapalnych i osiągnięcie gładszej, zdrowo wyglądającej cery. Kuracja rekomendowana dla osób z problemem nadmiernie rozszerzonych ujść mieszków włosowych, tzw. porów."
+                        },
+                        {
+                            "name": "Deep Hydration",
+                            "text": "Rytuał przywracający witalność skórze matowej, suchej i podrażnionej. Początkowa procedura delikatnego złuszczenia martwego naskórka i bogate składniki aktywne działają synergicznie, aby zapewnić nawilżenie i poprawić komfort suchej skóry. Przeznaczony do każdego typu cery, w szczególności odwodnionej, z odczuwalnym efektem ściągnięcia i wymagającej optycznego wypełnienia."
+                        },
+                        {
+                            "name": "Platinium",
+                            "text": "Terapia relaksująco-odmładzająca z kompresyjną platynową maską. Widocznie liftinguje i ujędrnia skórę, zapewniając jej młodzieńczy wygląd. Połączenie witamin i polisacharydów wspomaga skórę, zagęszczając ją oraz przywracając jej napięcie i elastyczność. Po zabiegu drobne zmarszczki są wygładzone, cera nabiera blasku, rysy twarzy są młodsze, a owal poprawiony. Platinium jest idealnym rozwiązaniem dla osób, które szukają połączenia znakomitych efektów zabiegowych z odprężającym relaksem."
+                        }
+                    ]
+                }
+            ]
+        },
+        "contraindications": {
+            "heading": "Przeciwwskazania",
+            "items": [
+                "przerwanie ciągłości skóry w obszarze zabiegu",
+                "zmiany skórne niewiadomego pochodzenia w polu zabiegowym",
+                "świeże blizny",
+                "stany zapalne (przeziębienie, podwyższona temperatura)",
+                "nowotwór",
+                "stan ogólnego wyniszczenia",
+                "choroby bakteryjne",
+                "choroby wirusowe (opryszczka)",
+                "choroby grzybicze",
+                "choroby pasożytnicze",
+                "alergia",
+                "aktywna choroba skóry (łuszczyca, egzema, owrzodzenia)",
+                "liczne znamiona barwnikowe",
+                "stan po ekstrakcji zęba",
+                "aktywna choroba oczu",
+                "stan po wykonaniu makijażu permanentnego",
+                "stan po zagęszczaniu rzęs",
+                "stan po zabiegach estetycznych"
+            ]
+        }
+    },
+    "hirudotherapy": {
+        "title": "Hirudoterapia | Garnizen, Gdańsk",
+        "description": "Hirudoterapia w Gdańsku: naturalna terapia pijawkami leczniczymi, która poprawia krążenie, dotlenienie tkanek i wspiera regenerację organizmu.",
+        "heading": "Hirudoterapia",
+        "lead": "Naturalna metoda, w której pracuję z pijawkami leczniczymi pochodzącymi z certyfikowanych hodowli.",
+        "intro": [
+            "Hirudoterapia jest uznaną procedurą – w klasyfikacji ICD-9 figuruje pod kodem 99.991 jako „terapia pijawkami”. Jej działanie zawdzięczamy ślinie pijawki, z której wyodrębniono ponad sto biologicznie czynnych substancji.",
+            "Zabieg poprawia ukrwienie i dotlenienie tkanek, usprawnia krążenie, poszerza naczynia włosowate, pobudza regenerację i pomaga usuwać toksyny. Może też pozwolić ograniczyć ilość przyjmowanych leków.",
+            "Najlepsze efekty daje seria zabiegów. Po jej zakończeniu warto wracać na zabieg profilaktyczny raz w miesiącu."
+        ],
+        "saliva": {
+            "heading": "Co kryje ślina pijawki?",
+            "items": [
+                { "name": "Hirudyna", "text": "chroni przed udarami" },
+                { "name": "Saratyna", "text": "działa przeciwmiażdżycowo" },
+                { "name": "Hementeryna", "text": "rozpuszcza skrzepy i udrażnia naczynia" },
+                { "name": "Hementyna", "text": "rozkłada fibrynogen i fibrynę" },
+                {
+                    "name": "Destabilaza",
+                    "text": "działa przeciwkrzepliwie, przeciwbakteryjnie i chroni układ nerwowy"
+                },
+                { "name": "Arglaza", "text": "tworzy nowe naczynia włosowate" },
+                { "name": "Egliny", "text": "działają przeciwzapalnie" },
+                { "name": "Bdeliny", "text": "pobudzają wzrost i regenerację komórek nerwowych" },
+                { "name": "PC-LS", "text": "reguluje ciśnienie krwi" },
+                {
+                    "name": "Hialuronidaza",
+                    "text": "ułatwia plemnikom wniknięcie do komórki jajowej"
+                },
+                { "name": "Neuroprzekaźniki", "text": "usprawniają pracę układu nerwowego" },
+                { "name": "Antyelastaza", "text": "spowalnia procesy starzenia" },
+                { "name": "Bakterie symbiotyczne", "text": "działają przeciwbakteryjnie" }
+            ]
+        },
+        "indications": {
+            "heading": "Wskazania",
+            "items": [
+                "choroby wątroby",
+                "endometrioza, torbiele i mięśniaki",
+                "niepłodność",
+                "bóle kręgosłupa i stawów",
+                "reumatoidalne zapalenie stawów, rwa kulszowa, choroba zwyrodnieniowa",
+                "zakrzepowe zapalenie żył, żylaki, hemoroidy",
+                "miażdżyca i choroby układu krążenia",
+                "choroba niedokrwienna serca, stan po udarze",
+                "nadciśnienie i wysoki cholesterol",
+                "gojenie po zabiegach chirurgicznych i trudno gojące się rany",
+                "dolegliwości ortopedyczne i pourazowe",
+                "bóle głowy",
+                "paradontoza",
+                "przewlekłe zapalenie zatok, choroby górnych dróg oddechowych, bóle uszu",
+                "profilaktyka chorób neurodegeneracyjnych",
+                "stan po nieudanym zabiegu z kwasem hialuronowym",
+                "detoksykacja organizmu"
+            ]
+        },
+        "contraindications": {
+            "heading": "Przeciwwskazania",
+            "items": [
+                "hemofilia",
+                "anemia",
+                "nowotwór – do 5 lat od zakończenia leczenia",
+                "ciąża",
+                "alergia na białko",
+                "bardzo niskie ciśnienie krwi",
+                "przyjmowanie aspiryny, leków przeciwzakrzepowych, niesteroidowych leków przeciwzapalnych lub hamujących agregację płytek",
+                "pierwszy dzień miesiączki",
+                "brak współpracy z terapeutą"
+            ]
+        },
+        "aftercare": {
+            "heading": "Po zabiegu",
+            "items": [
+                "Nie zdejmuj opatrunku przez 12 godzin. Jeśli przesiąknie, zdejmij tylko wierzchnią warstwę i dołóż nową, żeby nie naruszyć skrzepu.",
+                "Po zdjęciu opatrunku sfotografuj go razem z ewentualnymi siniakami wokół ukąszeń – to dla mnie cenna wskazówka.",
+                "Delikatnie przemyj ranki wacikiem zwilżonym letnią wodą.",
+                "Nie używaj wody utlenionej, Octeniseptu, spirytusu, jodyny ani innych środków dezynfekujących.",
+                "Dopóki nosisz opatrunek, nie mocz go: zrezygnuj z kąpieli i prysznica.",
+                "Pij około 2 litrów płynów dziennie.",
+                "Nie drap i nie dotykaj ranek.",
+                "Następnego dnia odpocznij: unikaj ciężkiej pracy i sportu, zwłaszcza po zabiegu w obrębie układu ruchu.",
+                "Swędzenie wokół ranek po dobie jest naturalne. Nasila się przy diecie bogatej w cukier, węglowodany, drożdże i żywność przetworzoną.",
+                "Przez 48 godzin nie zwiększaj dawek leków.",
+                "Przez 72 godziny nie pij alkoholu.",
+                "Przez 7 dni unikaj sauny, basenu i słońca na miejsca ukąszeń.",
+                "Zaczerwienienie skóry wokół ranek to zwykle reakcja alergiczna, która mija w ciągu 7 dni. Daj mi wtedy znać.",
+                "Na blizny sprawdzi się olej tamanu, wybrane olejki eteryczne lub żel ze śluzu ślimaka."
+            ]
+        }
+    },
+    "visceralTherapy": {
+        "title": "Terapia wisceralna | Garnizen, Gdańsk",
+        "description": "Terapia wisceralna w Gdańsku: osteopatyczna praca z narządami wewnętrznymi przez powłoki brzucha, która poprawia krążenie, trawienie i wspiera regenerację organizmu.",
+        "heading": "Terapia wisceralna",
+        "priceName": "Wisceralna terapia brzucha",
+        "lead": "Osteopatyczna korekcja narządów wewnętrznych, która wyrosła ze starosłowiańskiego masażu brzucha.",
+        "intro": [
+            "Praktykę przekazywaną od pokoleń uzupełnia dziś dogłębna wiedza z anatomii i fizjologii. Pracuję z narządami wewnętrznymi przez odpowiedni ucisk powłok brzucha i usuwam blokady w narządach oraz w przestrzeniach wokół nich.",
+            "Szukam przyczyny dolegliwości, a nie tylko łagodzę objawy. Metoda łączy centrację biologiczną, zachodnią fizjologię, medycynę naturalną, tradycyjną medycynę chińską i starosłowiańskie metody pracy z ciałem.",
+            "Najlepsze efekty daje regularny masaż brzucha: krok po kroku przywraca narządom prawidłową pracę, a z nimi całemu organizmowi."
+        ],
+        "effects": {
+            "heading": "Jak działa terapia?",
+            "items": [
+                {
+                    "name": "Krew i limfa",
+                    "text": "lepiej krążą w jamie brzusznej, a odruchowo także w całym ciele"
+                },
+                { "name": "Jelita", "text": "zaczynają pracować sprawniej" },
+                { "name": "Narządy", "text": "lepiej funkcjonują i współpracują ze sobą" },
+                {
+                    "name": "Regeneracja",
+                    "text": "wracają prawidłowe czynności fizjologiczne, a organizm się odnawia"
+                },
+                {
+                    "name": "Samopoczucie",
+                    "text": "poprawia się ogólny stan zdrowia, a także stan psychiczny i emocjonalny"
+                }
+            ]
+        },
+        "posture": {
+            "heading": "Ciało i narządy",
+            "text": "Napięcia w powłokach ciała i w układzie ruchu wpływają na narządy wewnętrzne. Działa to też w drugą stronę: osłabiony narząd zmienia postawę.",
+            "items": [
+                "Skolioza odcinka lędźwiowego napina mięśnie, które przemieszczają narządy w tym obszarze i zmieniają ich współpracę z innymi.",
+                "Przewlekła choroba nerek unosi bark po tej samej stronie.",
+                "Przewlekła choroba płuc sprzyja kifozie w odcinku piersiowym kręgosłupa."
+            ]
+        },
+        "indications": {
+            "heading": "Wskazania",
+            "items": [
+                "złogi w pęcherzyku żółciowym",
+                "wspomaganie trawienia",
+                "bóle głowy",
+                "zaburzenia miesiączkowania",
+                "choroby narządów rozrodczych",
+                "bóle i zwyrodnienia stawów",
+                "stres",
+                "alergie",
+                "podatność na infekcje",
+                "przewlekłe zapalenie trzustki",
+                "cukrzyca",
+                "choroby wątroby",
+                "zapalenie oskrzeli",
+                "choroba wrzodowa żołądka i dwunastnicy",
+                "zapalenia jelit",
+                "przewlekłe zaparcia",
+                "choroby zastoinowe nerek",
+                "zaburzenia pracy płuc i serca",
+                "choroby tarczycy"
+            ]
+        },
+        "contraindications": {
+            "heading": "Przeciwwskazania",
+            "items": [
+                "nowotwory",
+                "ostre infekcje z wysoką gorączką",
+                "krwotoki wewnętrzne",
+                "ciąża",
+                "urazy mechaniczne i obrażenia ciała",
+                "tasiemiec",
+                "stan po przeszczepach",
+                "podejrzenie tętniaka aorty",
+                "siatka przepuklinowa po operacji",
+                "siatka podtrzymująca po plastyce brzucha",
+                "upojenie alkoholowe lub narkotykowe",
+                "gruźlica",
+                "brak otwartości na tę metodę"
+            ]
+        }
+    },
+    "voucher": {
+        "title": "Voucher | Garnizen, Gdańsk",
+        "description": "Voucher podarunkowy do gabinetu Garnizen w Gdańsku: czas na relaks i regenerację ciała i ducha, na wybraną kwotę lub wybrany zabieg.",
+        "heading": "Voucher",
+        "order": "Zamów voucher",
+        "lead": "Podaruj wybór, regenerację ciała i ducha oraz wartościowy czas z terapeutką – to zawsze trafiony prezent.",
+        "intro": [
+            "Gdyby ktoś zapytał Cię, jakie pozytywne wspomnienia najsilniej utkwiły Ci w pamięci, byłyby to zapewne beztroskie chwile, ciepła atmosfera i radość, która im towarzyszyła.",
+            "Gdy za pewien czas będziesz przywoływać najprzyjemniejsze momenty, z pewnością będą też dotyczyć budującego czasu dla siebie. Może będzie to relaks, odbudowa i regeneracja? A może poprawa zdrowia i nawiązanie kontaktu z własnym ciałem?",
+            "Przeżycia, w przeciwieństwie do przedmiotów, zostają z nami na zawsze. Jestem przekonana, że voucher podkreśli wyjątkowość okazji, uchwyci ulotność chwili i zachowa wartościowe wrażenia na dłużej.",
+            "Voucher Garnizen pozwala odnaleźć harmonię i w pełni odpocząć w kojących wnętrzach, podczas wyjątkowych zabiegów."
+        ],
+        "terms": {
+            "heading": "Regulamin",
+            "items": [
+                "Regulamin określa zasady sprzedaży i realizacji voucherów.",
+                "Wystawcą voucherów jest MOHO Therapy Justyna Połoczańska, NIP 592 209 11 72.",
+                "Wystawca ma w swojej ofercie voucher kwotowy i rodzajowy.",
+                "Voucher to bon towarowy, traktowany jako środek płatniczy. Należy go okazać w oryginale w trakcie realizacji rezerwacji.",
+                "Każdy voucher ma indywidualny numer identyfikacyjny ewidencjonowany przez wystawcę.",
+                "Voucher jest ważny 6 miesięcy od dnia zakupu, a termin ważności znajduje się na voucherze. Data ważności vouchera nie podlega przedłużeniu.",
+                "Wraz z otrzymaniem vouchera nabywca oświadcza, że zapoznał się z treścią regulaminu, akceptuje w całości jego postanowienia i zobowiązuje się do ich przestrzegania.",
+                "Voucher można nabyć u wystawcy po uprzednim umówieniu terminu odbioru lub na odległość, na podstawie uprzednio złożonego zlecenia.",
+                "Wystawca nie ponosi odpowiedzialności za utratę lub uszkodzenie vouchera od dnia jego przekazania nabywcy.",
+                "Nabywca lub posiadacz vouchera jest zobowiązany do uprzedniej rezerwacji usługi z co najmniej 30-dniowym wyprzedzeniem.",
+                "Voucher nie może zostać zamieniony na gotówkę.",
+                "Nabywcy i posiadaczowi nie przysługuje zwrot reszty, jeśli nie wykorzystają całej kwoty, na jaką wystawiono voucher.",
+                "Jeśli cena usługi przewyższa wartość vouchera, nabywca lub posiadacz vouchera jest zobowiązany do zapłaty różnicy.",
+                "Wystawca ma prawo odmówić realizacji vouchera, jeśli upłynął termin jego ważności, jego uszkodzenie uniemożliwia odczytanie indywidualnego numeru identyfikacyjnego lub usługa nie została wcześniej zarezerwowana.",
+                "Jeśli nabywca chce kupić voucher na odległość, wystawca informuje go o łącznej kwocie, na jaką będzie opiewać voucher, oraz o rodzaju związanych z nim świadczeń, a za dodatkową opłatą doręcza voucher na adres wskazany przez nabywcę.",
+                "Nabywcy nie przysługuje prawo do odstąpienia od umowy.",
+                "Za voucher można zapłacić gotówką lub z góry przelewem na wskazany przez wystawcę numer rachunku bankowego."
+            ]
+        }
+    },
+    "prices": {
+        "heading": "Cennik",
+        "categories": "Kategorie zabiegów",
+        "groups": [
+            {
+                "id": "konsultacja",
+                "name": "Konsultacja",
+                "items": [
+                    {
+                        "name": "Konsultacja produktowa stacjonarna lub online",
+                        "price": "350 zł"
+                    },
+                    {
+                        "name": "Konsultacja z zabiegiem paramedycznym",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Konsultacja z zabiegiem kosmetycznym",
+                        "price": "850–950 zł"
+                    }
+                ]
+            },
+            {
+                "id": "zabiegi-regulujace",
+                "name": "Zabiegi regulujące organizm",
+                "items": [
+                    {
+                        "name": "Hirudoterapia",
+                        "price": "160 zł"
+                    },
+                    {
+                        "name": "Wisceralna terapia brzucha",
+                        "price": "360 zł"
+                    }
+                ]
+            },
+            {
+                "id": "dermapen",
+                "name": "Dermapen 4.0™",
+                "note": "Obejmuje twarz wraz z szyją, dekolt płatny dodatkowo +200 zł.",
+                "items": [
+                    {
+                        "name": "Zabieg podstawowy",
+                        "price": "700 zł"
+                    },
+                    {
+                        "name": "Zabieg rozszerzony o czynniki wzrostu",
+                        "price": "1000 zł"
+                    }
+                ]
+            },
+            {
+                "id": "mezoterapia-mikroiglowa",
+                "name": "Mezoterapia mikroigłowa",
+                "note": "Obejmuje twarz wraz z szyją, dekolt płatny dodatkowo +200 zł.",
+                "items": [
+                    {
+                        "name": "Zabieg podstawowy",
+                        "price": "600 zł"
+                    },
+                    {
+                        "name": "Zabieg rozszerzony o czynniki wzrostu",
+                        "price": "800 zł"
+                    }
+                ]
+            },
+            {
+                "id": "mezoterapia-iglowa",
+                "name": "Mezoterapia igłowa",
+                "note": "Cena uzależniona od rodzaju preparatu.",
+                "items": [
+                    {
+                        "name": "Twarz",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Twarz + szyja",
+                        "price": "700–900 zł"
+                    },
+                    {
+                        "name": "Twarz + szyja + dekolt",
+                        "price": "800–1000 zł"
+                    },
+                    {
+                        "name": "Oczy",
+                        "price": "300–400 zł"
+                    },
+                    {
+                        "name": "Dłonie",
+                        "price": "400–600 zł"
+                    },
+                    {
+                        "name": "Głowa",
+                        "price": "400–650 zł"
+                    }
+                ]
+            },
+            {
+                "id": "tropokolagen",
+                "name": "Tropokolagen",
+                "items": [
+                    {
+                        "name": "Okolica oczu / podbródek / chomiki",
+                        "price": "450 zł"
+                    },
+                    {
+                        "name": "Dłonie / kolana",
+                        "price": "600 zł"
+                    },
+                    {
+                        "name": "Twarz / dekolt",
+                        "price": "750 zł"
+                    },
+                    {
+                        "name": "Twarz + szyja + dekolt",
+                        "price": "1100 zł"
+                    }
+                ]
+            },
+            {
+                "id": "oczyszczanie",
+                "name": "Oczyszczanie",
+                "items": [
+                    {
+                        "name": "Autorski zabieg oczyszczający",
+                        "price": "430 zł"
+                    },
+                    {
+                        "name": "Autorski zabieg wodorowy",
+                        "price": "440 zł"
+                    },
+                    {
+                        "name": "Autorski zabieg z hydropeelingiem",
+                        "price": "450 zł"
+                    },
+                    {
+                        "name": "Oczyszczanie aparaturowe do wybranego zabiegu",
+                        "price": "80 zł"
+                    }
+                ]
+            },
+            {
+                "id": "zabiegi-terapeutyczne",
+                "name": "Zabiegi terapeutyczne",
+                "items": [
+                    {
+                        "name": "Zabiegi odbudowujące mikrobiom",
+                        "description": "Wskazania: skóra uwrażliwiona, reaktywna, odwodniona lub z deficytem lipidowym.",
+                        "price": "400–600 zł"
+                    },
+                    {
+                        "name": "Zabiegi biostymulujące odnowę skóry",
+                        "description": "Wskazania: skóra pozbawiona blasku, z utratą gęstości, spowolnioną regeneracją, oznakami zmęczenia lub starzenia.",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi remodelujące z efektem liftingu biologicznego",
+                        "description": "Wskazania: skóra z utratą jędrności, elastyczności i napięcia, z widocznym opadaniem owalu, wymagająca poprawy konturu i architektury skóry.",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi hydrobalansujące",
+                        "description": "Wskazania: skóra szorstka, matowa z utratą sprężystości i blasku.",
+                        "price": "400–600 zł"
+                    },
+                    {
+                        "name": "Zabiegi wyrównujące pigmentację skóry",
+                        "description": "Wskazania: skóra z przebarwieniami pozapalnymi, posłonecznymi, hormonalnymi i nierównym kolorytem.",
+                        "price": "500–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi regulujące dla skóry ze zmianami",
+                        "description": "Wskazania: skóra z tendencją do zmian zapalnych, zanieczyszczeń i nadprodukcji sebum.",
+                        "price": "400–700 zł"
+                    },
+                    {
+                        "name": "Zabiegi infuzyjne z tlenem",
+                        "description": "Wskazania: skóra szara, zmęczona, niedotleniona i wymagająca natychmiastowego odświeżenia.",
+                        "price": "450–550 zł"
+                    },
+                    {
+                        "name": "Zabiegi mikropunktury regenerującej",
+                        "description": "Wskazania: skóra zestresowana z oznakami starzenia, cienka i wymagająca zagęszczenia struktury i poprawy integralności tkanek.",
+                        "price": "400–600 zł"
+                    }
+                ]
+            },
+            {
+                "id": "terapie-zluszczajace",
+                "name": "Terapie złuszczające",
+                "items": [
+                    {
+                        "name": "Retinol",
+                        "price": "450–600 zł"
+                    },
+                    {
+                        "name": "TCA",
+                        "price": "450–800 zł"
+                    },
+                    {
+                        "name": "Peelingi chemiczne",
+                        "price": "450–900 zł"
+                    }
+                ]
+            }
+        ]
+    },
+    "contact": {
+        "heading": "Kontakt",
+        "instagram": "Instagram: mohotherapy",
+        "facebook": "Facebook: MOHO Therapy",
+        "google": "Google: MOHO Therapy",
+        "phone": {
+            "label": "Telefon",
+            "value": "+48 797 51 51 05"
+        },
+        "email": {
+            "label": "E-mail",
+            "value": "mohotherapy@gmail.com"
+        },
+        "address": {
+            "label": "Adres",
+            "lines": ["ul. Mariana Kołodzieja", "80-180 Gdańsk"]
+        },
+        "policy": {
+            "heading": "Zasady rezerwacji",
+            "paragraphs": [
+                "Z troski o dobre relacje, z szacunku do mojej pracy i z myślą o osobach oczekujących na zabiegi informuję, że pacjent, który mimo potwierdzenia wizyty, nie skorzysta z umówionego terminu, bądź spóźni się więcej niż 15 minut, zobowiązany jest do uiszczenia pełnej kwoty za zaplanowaną, choć niewykorzystaną terapię.",
+                "Nowych klientów po ustaleniu terminu pierwszej wizyty proszę o wpłatę zaliczki w wysokości 100 zł. na wskazane niżej konto w ciągu 2 dni roboczych.",
+                "Rozumiem, że życie bywa nieprzewidywalne, a plany ulegają zmianie. W razie potrzeby zaliczka może zostać przeniesiona na inny termin lub zwrócona, o ile otrzymam informację o chęci przesunięcia lub rezygnacji co najmniej 24 godziny przed planowanym spotkaniem."
+            ],
+            "bank": {
+                "label": "Rachunek bankowy",
+                "number": "45 1140 2004 0000 3702 7571 9479",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano"
+            }
+        }
+    },
+    "notFound": {
+        "title": "Nie ma takiej strony",
+        "backHome": "Strona główna"
+    }
+}

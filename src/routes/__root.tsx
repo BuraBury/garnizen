@@ -2,11 +2,10 @@ import '@fontsource-variable/jost'
 import jostLatinExt from '@fontsource-variable/jost/files/jost-latin-ext-wght-normal.woff2?url'
 import jostLatin from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url'
 import '@fontsource/cormorant-garamond/400.css'
-import cormorantLatinExt from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-normal.woff2?url'
-import cormorantLatin from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import i18n from '../i18n'
+import { heroField } from '../data/glows.ts'
+import texts from '../data/texts.json'
 import '../index.css'
 import NotFoundPage from '../pages/NotFoundPage.tsx'
 
@@ -24,14 +23,14 @@ export const Route = createRootRoute({
             { charSet: 'UTF-8' },
             { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
             { name: 'version', content: import.meta.env.VITE_VERSION },
-            { name: 'theme-color', content: '#481c1d' },
+            { name: 'theme-color', content: heroField.ground },
             { property: 'og:type', content: 'website' },
-            { property: 'og:site_name', content: i18n.t('brand') },
+            { property: 'og:site_name', content: texts.brand.short },
             { property: 'og:locale', content: 'pl_PL' },
-            { title: `${i18n.t('notFound.title')} | ${i18n.t('brand')}` },
+            { title: `${texts.notFound.title} | ${texts.brand.short}` },
         ],
         links: [
-            ...[jostLatin, jostLatinExt, cormorantLatin, cormorantLatinExt].map(preloadFont),
+            ...[jostLatin, jostLatinExt].map(preloadFont),
             { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon.png' },
             { rel: 'apple-touch-icon', href: '/icon.png' },
         ],
