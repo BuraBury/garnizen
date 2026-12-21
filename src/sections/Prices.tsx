@@ -10,7 +10,7 @@ export default function Prices() {
     return (
         <Section id="cennik" className="relative px-gutter py-section">
             <Crown className="absolute inset-x-0 top-0 text-hairline" />
-            <div className="page-width grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-12 md:grid-cols-[3fr_7fr]">
+            <div className="page-width grid gap-x-column gap-y-12 md:grid-cols-[3fr_7fr]">
                 <div className="self-start md:top-[calc(var(--spacing-header)+2.5rem)] md:[@media(min-height:36rem)]:sticky">
                     <SectionHeading>
                         <span className="text-accent">{texts.prices.heading}</span>
