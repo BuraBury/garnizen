@@ -71,35 +71,31 @@ export default function About() {
                 <div
                     id="wspolpraca"
                     ref={revealOnView}
-                    className="fade-reveal page-width grid scroll-my-6 gap-x-column gap-y-10 rounded-[2rem] glass px-6 shadow-button [--glass-fill:var(--color-cta)] py-12 md:grid-cols-2 md:p-16"
+                    className="fade-reveal mx-auto grid max-w-4xl scroll-my-6 gap-x-12 gap-y-8 rounded-3xl glass px-6 py-10 shadow-button [--glass-fill:var(--color-cta)] md:grid-cols-2 md:p-12"
                 >
-                    <div className="flex flex-col gap-6">
-                        <p className="text-xs tracking-[0.32em] text-accent uppercase">
-                            {collaboration.label}
-                        </p>
-                        <h3 className="font-display text-display text-balance text-porcelain">
+                    <div className="flex flex-col gap-4">
+                        <h3 className="font-display text-4xl text-balance text-porcelain md:text-5xl">
                             {collaboration.heading}
                         </h3>
-                        <p className="font-normal text-pretty">
+                        <p className="font-display text-xl text-pretty md:text-2xl">
                             {keepShortWords(collaboration.invite)}
                         </p>
                     </div>
-                    <ul className="grid gap-6 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
-                        {collaboration.questions.map((question) => (
-                            <li
-                                key={question}
-                                className="border-t border-accent/40 pt-6 font-display text-2xl text-pretty first:border-t-0 first:pt-0 md:text-3xl"
-                            >
-                                {keepShortWords(question)}
-                            </li>
-                        ))}
-                    </ul>
-                    <ArrowLink
-                        href="#kontakt"
-                        className="w-60 md:self-end [&:hover_svg]:text-accent"
-                    >
-                        {collaboration.cta}
-                    </ArrowLink>
+                    <div className="flex flex-col gap-8">
+                        <ul className="grid gap-4">
+                            {collaboration.questions.map((question) => (
+                                <li
+                                    key={question}
+                                    className="border-t border-accent/40 pt-4 font-normal text-pretty first:border-t-0 first:pt-0"
+                                >
+                                    {keepShortWords(question)}
+                                </li>
+                            ))}
+                        </ul>
+                        <ArrowLink href="#kontakt" className="w-60 [&:hover_svg]:text-accent">
+                            {collaboration.cta}
+                        </ArrowLink>
+                    </div>
                 </div>
             </div>
         </Section>
