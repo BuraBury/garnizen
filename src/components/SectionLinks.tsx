@@ -36,7 +36,7 @@ export default function SectionLinks({ className, onPick }: Props) {
                                 onPick?.()
                                 if (centered) scrollToCenter(event)
                             }}
-                            className="relative block py-3 after:absolute after:bottom-1 after:left-[calc(50%-0.1em)] after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current after:opacity-0 after:transition-opacity after:duration-600 hover:after:opacity-100 aria-[current=location]:after:opacity-100"
+                            className="relative block py-3 after:absolute after:bottom-1 after:left-[calc(50%-0.1em)] after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current after:opacity-0 after:transition-opacity after:duration-600 hover:after:opacity-100 hover:after:duration-100 aria-[current=location]:after:opacity-100"
                         >
                             {label}
                         </a>

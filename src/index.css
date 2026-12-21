@@ -37,8 +37,7 @@
         (100cqw - min(100cqw, var(--container-page))) / 2 + var(--spacing-gutter)
     );
     --container-page: 72rem;
-    --radius-button: 0.625rem;
-    --shadow-button: inset 0 1px 0 rgb(232 223 209 / 28%), 0 8px 32px rgb(23 22 21 / 25%);
+    --shadow-hairline: inset 0 0 0 1px rgb(232 223 209 / 30%);
 
     --animate-logo-in: fade-in 1.5s ease backwards;
     --animate-page-in: fade-in 1.5s ease;
