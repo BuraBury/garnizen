@@ -23,9 +23,19 @@
     --spacing-gutter: 1.5rem;
     --spacing-header: 4.75rem;
     --spacing-section: 7rem;
+    --spacing-column: clamp(2.5rem, 6vw, 6rem);
     --container-page: 72rem;
     --radius-button: 0.625rem;
     --shadow-button: inset 0 1px 0 rgb(232 223 209 / 28%), 0 8px 32px rgb(23 22 21 / 25%);
+
+    --animate-logo-in: fade-in 1.5s ease backwards;
+    --animate-button-in: fade-in 1s cubic-bezier(0.25, 1, 0.5, 1) 0.5s backwards;
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+    }
 }
 
 @property --menu-open {
@@ -35,6 +45,15 @@
 }
 
 @layer base {
+    :root {
+        --screen-height: 100lvh;
+
+        /* iOS Safari shows the page below 100lvh, behind its floating toolbar. */
+        @supports (-webkit-touch-callout: none) {
+            --screen-height: calc(100lvh + 4rem);
+        }
+    }
+
     html {
         scroll-padding-top: var(--spacing-header);
     }
@@ -65,11 +84,13 @@
     }
 
     .burger-menu {
-        --menu-transition: 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+        --menu-duration: 0.8s;
+        --menu-transition: var(--menu-duration) cubic-bezier(0.45, 0, 0.2, 1);
         transition: --menu-open var(--menu-transition);
 
         &:has(dialog[open]) {
             --menu-open: 1;
+            --menu-duration: 0.45s;
         }
 
         dialog {
@@ -80,6 +101,30 @@
 
         @media (prefers-reduced-motion: reduce) {
             --menu-transition: 0s;
+        }
+    }
+
+    /* Without scripts nothing would ever reveal it. */
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        .fade-reveal {
+            transition: opacity 1.5s ease;
+
+            &:not([data-revealed]) {
+                opacity: 0;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) and (animation-range: entry) {
+            .rise {
+                animation-name: rise;
+                animation-duration: auto;
+                animation-timing-function: linear;
+                animation-fill-mode: backwards;
+                animation-timeline: view();
+                animation-range: entry entry max(100%, 10rem);
+            }
         }
     }
 
@@ -95,5 +140,12 @@
             -webkit-backdrop-filter: none;
             backdrop-filter: none;
         }
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 3rem;
     }
 }

@@ -18,7 +18,7 @@ export default function Treatments() {
         <Section id="zabiegi" light className="relative bg-foreground text-surface">
             <Crown className="absolute inset-x-0 top-0 text-card-linen" />
             <div className="px-gutter py-section">
-                <div className="page-width grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-[3fr_7fr]">
+                <div className="page-width grid gap-x-column gap-y-8 md:grid-cols-[3fr_7fr]">
                     <SectionHeading>{heading}</SectionHeading>
                     <div className="flex max-w-[60ch] flex-col gap-5 font-normal text-pretty">
                         <p className="font-display text-3xl text-balance md:text-4xl">
