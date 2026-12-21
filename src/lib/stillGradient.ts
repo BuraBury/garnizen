@@ -1,4 +1,4 @@
-import { artboard, glows, ground, type Glow } from '../data/glows.ts'
+import type { Glow, GlowField } from '../data/glows.ts'
 import { glowFalloff } from './glowFalloff.ts'
 
 const reach = 3
@@ -11,7 +11,7 @@ const alphaHex = (alpha: number) =>
         .toString(16)
         .padStart(2, '0')
 
-function radialGradient(glow: Glow) {
+function radialGradient(glow: Glow, artboard: GlowField['artboard']) {
     const { x, y, spreadX, spreadY, opacity } = glowFalloff(glow)
     const size = `${percentOf(artboard.width, spreadX * reach)} ${percentOf(artboard.height, spreadY * reach)}`
     const center = `${percentOf(artboard.width, x)} ${percentOf(artboard.height, y)}`
@@ -22,4 +22,5 @@ function radialGradient(glow: Glow) {
     return `radial-gradient(${size} at ${center}, ${stops.join(', ')})`
 }
 
-export const stillGradient = [...glows.toReversed().map(radialGradient), ground].join(', ')
+export const stillGradient = ({ artboard, ground, glows }: GlowField) =>
+    [...glows.toReversed().map((glow) => radialGradient(glow, artboard)), ground].join(', ')

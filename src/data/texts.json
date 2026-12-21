@@ -20,6 +20,30 @@
         "title": "Garnizen | Justyna Połoczańska, Gdańsk",
         "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem."
     },
+    "about": {
+        "heading": "O gabinecie",
+        "subtitle": "Prywatny rytuał",
+        "lead": "Garnizen — Prywatny rytuał to świadoma, innowacyjna i naturalna przestrzeń harmonizowania skóry, zdrowia i emocji, w której każdy element – zabiegi, terapie, praca ze specjalistą, naturalne faktury, zapachy, kosmetyki – jest dostrojonym składnikiem budującym, tworzącym i wzmacniającym Twój potencjał zdrowia.",
+        "credo": ["Widzę Cię jako całość.", "Ufam mądrości skóry i ciała."],
+        "who": {
+            "heading": "Kim jestem?",
+            "intro": "Nazywam się Justyna Połoczańska, jestem twórczynią gabinetu Garnizen, holistyczną facjalistką, absolwentką medycyny chińskiej, terapeutką ciała, uczennicą dr Lie Jie oraz pierwszą w Polsce dyplomowaną hirudoterapeutką łączącą autorskie zabiegi naprawcze dla skór przebarwionych i trądzikowych z pijawkami leczniczymi.",
+            "steps": [
+                {
+                    "title": "Uważnie słucham tego, co mówisz…",
+                    "text": "W jaki sposób mogę Ci dziś pomóc? Tak brzmi początek naszej rozmowy, jeszcze zanim cokolwiek się wydarzy. Rozmawiam z Tobą o Twoich odczuciach i na tej podstawie ustalamy kierunek działania, tak, aby stanowił najbardziej adekwatną i prozdrowotną odpowiedź na Twoje potrzeby."
+                },
+                {
+                    "title": "…i widzę Cię jako całość…",
+                    "text": "Twoje ciało jest całością i w jasny sposób pokazuje mi jakiego zharmonizowania (zewnętrznego lub/i wewnętrznego) aktualnie potrzebuje. Chcę – w szacunku do niego i wszystkich jego historii – zadbać o znalezienie drogi do miejsca, w którym poczujesz się właściwie i zdrowo."
+                },
+                {
+                    "title": "…aby wybrać terapię, której naprawdę potrzebujesz.",
+                    "text": "Wierzę, że tylko w stanie wewnętrznego ciepła i przyjemnie spędzonego czasu, doświadczamy pełni naszych możliwości regeneracyjnych. Indywidualizuję oraz łączę terapie, wynajduję nowe możliwości i działam nieszablonowo – wszystko po to, aby efekty były długofalowe, spektakularne i wspierały Twoją energię życiową."
+                }
+            ]
+        }
+    },
     "treatments": {
         "heading": "Zabiegi",
         "question": "Której rzeczy najbardziej dzisiaj potrzebujesz?",

@@ -2,14 +2,14 @@ import { useRef } from 'react'
 import signet from '../assets/signet.webp'
 import texts from '../data/texts.json'
 import { useLogoPassed } from '../hooks/useLogoPassed.ts'
-import { useOverTreatments } from '../hooks/useOverTreatments.ts'
+import { useOverLight } from '../hooks/useOverLight.ts'
 import BurgerMenu from './BurgerMenu.tsx'
 import SectionLinks from './SectionLinks.tsx'
 
 export default function Header() {
     const header = useRef<HTMLElement>(null)
     const logoPassed = useLogoPassed(header)
-    const glassFill = useOverTreatments()
+    const glassFill = useOverLight()
         ? '[--glass-fill:--alpha(var(--color-surface)/70%)]'
         : '[--glass-fill:--alpha(var(--color-foreground)/8%)]'
 

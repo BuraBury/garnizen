@@ -1,4 +1,4 @@
-import { artboard, glows, ground, type Glow } from '../data/glows.ts'
+import type { Glow, GlowField } from '../data/glows.ts'
 import { glowFalloff } from './glowFalloff.ts'
 
 const float = (value: number) => value.toFixed(3)
@@ -21,7 +21,7 @@ function addGlow(glow: Glow) {
     ].join(', ')});`
 }
 
-export const gradientShader = `
+export const gradientShader = ({ artboard, ground, glows }: GlowField) => `
 precision highp float;
 uniform vec2 resolution;
 uniform float seconds;
@@ -61,7 +61,7 @@ void main() {
     softNoise(field + 1.6 * q + vec2(8.3, 2.8) - s)
   );
 
-  // Moves less behind the logo and the sign-off, so both stay readable.
+  // Moves less in the middle and at the bottom, where text sits, so it stays readable.
   float awayFromLogo = smoothstep(.08, .45, length((uv - .5) * vec2(aspect, 1.)));
   float awayFromSignOff = 1. - smoothstep(.6, 1., uv.y);
   vec2 bend = (w - .5) * .6 * awayFromLogo * awayFromSignOff;
