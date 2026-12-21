@@ -10,9 +10,11 @@
         "close": "Zamknij menu"
     },
     "sections": {
+        "studio": "O gabinecie",
+        "about": "O mnie",
+        "collaboration": "Współpraca",
         "treatments": "Zabiegi",
         "prices": "Cennik",
-        "collaboration": "Współpraca",
         "contact": "Kontakt"
     },
     "book": "Zarezerwuj rytuał",
@@ -43,6 +45,16 @@
                     "text": "Wierzę, że tylko w stanie wewnętrznego ciepła i przyjemnie spędzonego czasu, doświadczamy pełni naszych możliwości regeneracyjnych. Indywidualizuję oraz łączę terapie, wynajduję nowe możliwości i działam nieszablonowo – wszystko po to, aby efekty były długofalowe, spektakularne i wspierały Twoją energię życiową."
                 }
             ]
+        },
+        "collaboration": {
+            "heading": "Stwórzmy coś razem",
+            "questions": [
+                "Jesteś specjalistką lub specjalistą i szukasz holistycznej współpracy?",
+                "Masz pomysł na warsztaty, wyjazd lub wykład?",
+                "Szukasz rekomendacji dla swojego produktu?"
+            ],
+            "invite": "Podziel się ze mną swoim pomysłem – chętnie go poznam.",
+            "cta": "Napisz do mnie"
         }
     },
     "treatments": {

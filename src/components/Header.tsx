@@ -32,8 +32,8 @@ export default function Header() {
                 />
             </a>
             <BurgerMenu />
-            <div className="flex justify-center max-md:hidden">
-                <SectionLinks className="gap-[clamp(2.5rem,6vw,5.5rem)] text-button font-normal tracking-[0.2em]" />
+            <div className="flex justify-center max-lg:hidden">
+                <SectionLinks className="items-center gap-[clamp(2.5rem,6vw,5.5rem)] text-button font-normal tracking-[0.2em]" />
             </div>
         </header>
     )
