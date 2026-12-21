@@ -12,7 +12,7 @@ export function Section({ id, className, light, children }: SectionProps) {
             id={id}
             aria-labelledby={headingId}
             data-light={light || undefined}
-            className={`-scroll-mt-header ${className}`}
+            className={className}
         >
             <HeadingId value={headingId}>{children}</HeadingId>
         </section>

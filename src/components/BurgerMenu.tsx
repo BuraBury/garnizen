@@ -13,7 +13,7 @@ export default function BurgerMenu() {
 
     return (
         <div className="burger-menu">
-            <div className="flex justify-end md:hidden">
+            <div className="flex justify-end lg:hidden">
                 <MenuButton label={texts.menu.open} onClick={open} />
             </div>
             <dialog
@@ -24,10 +24,10 @@ export default function BurgerMenu() {
             >
                 <div className="glass fixed inset-0 -z-10 opacity-(--menu-open) [--glass-fill:--alpha(var(--color-surface)/70%)]" />
                 <MenuButton label={texts.menu.close} onClick={close} />
-                <div className="m-auto pb-11 opacity-[calc(var(--menu-open)*4-3)]">
+                <div className="my-auto w-full pb-11 opacity-[calc(var(--menu-open)*4-3)]">
                     <SectionLinks
                         onPick={close}
-                        className="flex-col gap-6 text-xl tracking-[0.2em]"
+                        className="flex-col items-start text-[2.5rem] leading-tight font-normal [&_a]:py-1 [&_a]:after:left-[0.35em] [&_a]:after:size-1.5 [&_a]:after:bottom-0.5"
                     />
                 </div>
             </dialog>

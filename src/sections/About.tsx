@@ -9,7 +9,7 @@ import { keepShortWords } from '../lib/keepShortWords.ts'
 import { revealOnView } from '../lib/revealOnView.ts'
 
 export default function About() {
-    const { heading, subtitle, lead, credo, who } = texts.about
+    const { heading, subtitle, lead, credo, who, collaboration } = texts.about
 
     return (
         <Section id="o-gabinecie" className="relative">
@@ -45,7 +45,7 @@ export default function About() {
                     ))}
                 </p>
             </div>
-            <div className="relative px-gutter py-section">
+            <div id="o-mnie" className="relative px-gutter py-section">
                 <Crown className="absolute inset-x-0 top-0 text-hairline" />
                 <PhotoIntro
                     heading={
@@ -66,6 +66,37 @@ export default function About() {
                         ))}
                     </div>
                 </PhotoIntro>
+            </div>
+            <div className="px-gutter pb-section">
+                <div
+                    id="wspolpraca"
+                    ref={revealOnView}
+                    className="fade-reveal mx-auto grid max-w-4xl scroll-my-6 gap-x-12 gap-y-8 rounded-3xl glass px-6 py-10 shadow-button [--glass-fill:var(--color-cta)] md:grid-cols-2 md:p-12"
+                >
+                    <div className="flex flex-col gap-4">
+                        <h3 className="font-display text-4xl text-balance text-porcelain md:text-5xl">
+                            {collaboration.heading}
+                        </h3>
+                        <p className="font-display text-xl text-pretty md:text-2xl">
+                            {keepShortWords(collaboration.invite)}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-8">
+                        <ul className="grid gap-4">
+                            {collaboration.questions.map((question) => (
+                                <li
+                                    key={question}
+                                    className="border-t border-accent/40 pt-4 font-normal text-pretty first:border-t-0 first:pt-0"
+                                >
+                                    {keepShortWords(question)}
+                                </li>
+                            ))}
+                        </ul>
+                        <ArrowLink href="#kontakt" className="w-60 [&:hover_svg]:text-accent">
+                            {collaboration.cta}
+                        </ArrowLink>
+                    </div>
+                </div>
             </div>
         </Section>
     )
