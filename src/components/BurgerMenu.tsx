@@ -5,7 +5,10 @@ import SectionLinks from './SectionLinks.tsx'
 
 export default function BurgerMenu() {
     const menu = useRef<HTMLDialogElement>(null)
-    const open = () => menu.current!.showModal()
+    const open = () => {
+        menu.current!.showModal()
+        menu.current!.focus()
+    }
     const close = () => menu.current!.close()
 
     return (
@@ -16,7 +19,8 @@ export default function BurgerMenu() {
             <dialog
                 ref={menu}
                 aria-label={texts.menu.label}
-                className="fixed inset-0 z-10 size-full max-h-none max-w-none flex-col items-end overflow-y-auto bg-transparent px-gutter pt-4 pb-8 text-foreground not-open:pointer-events-none backdrop:bg-transparent open:flex"
+                tabIndex={-1}
+                className="fixed inset-0 z-10 size-full max-h-none max-w-none flex-col items-end overflow-y-auto bg-transparent px-gutter pt-4 pb-8 text-foreground outline-none not-open:pointer-events-none backdrop:bg-transparent open:flex"
             >
                 <div className="glass fixed inset-0 -z-10 opacity-(--menu-open) [--glass-fill:--alpha(var(--color-surface)/70%)]" />
                 <MenuButton label={texts.menu.close} onClick={close} />
