@@ -6,9 +6,9 @@ import { useOverLight } from '../hooks/useOverLight.ts'
 import BurgerMenu from './BurgerMenu.tsx'
 import SectionLinks from './SectionLinks.tsx'
 
-export default function Header() {
+export default function Header({ alwaysShowLogo = false }: { alwaysShowLogo?: boolean }) {
     const header = useRef<HTMLElement>(null)
-    const logoPassed = useLogoPassed(header)
+    const logoPassed = useLogoPassed(header) || alwaysShowLogo
     const glassFill = useOverLight()
         ? '[--glass-fill:--alpha(var(--color-surface)/70%)]'
         : '[--glass-fill:--alpha(var(--color-foreground)/8%)]'

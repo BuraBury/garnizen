@@ -61,13 +61,15 @@ export default function Contact() {
                         </ArrowLink>
                     ))}
                 </address>
-                <div className="rise grid gap-5 border-t-[1.5px] border-current pt-4 md:col-start-2">
+                <div className="rise grid gap-5 border-t-[1.5px] border-current pt-4 md:col-start-2 lg:col-span-2 lg:col-start-1">
                     <h3 className="text-xs tracking-[0.32em] uppercase">{policy.heading}</h3>
-                    {policy.paragraphs.map((paragraph) => (
-                        <p key={paragraph} className="max-w-[60ch] font-normal text-pretty">
-                            {keepShortWords(paragraph)}
-                        </p>
-                    ))}
+                    <div className="grid gap-5 lg:grid-cols-3 lg:gap-x-column">
+                        {policy.paragraphs.map((paragraph) => (
+                            <p key={paragraph} className="max-w-[60ch] font-normal text-pretty">
+                                {keepShortWords(paragraph)}
+                            </p>
+                        ))}
+                    </div>
                     <div className="mt-3 grid gap-2">
                         <span className="text-xs tracking-[0.32em] uppercase">
                             {policy.bank.label}

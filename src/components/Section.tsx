@@ -1,6 +1,6 @@
 import { createContext, use, type ReactNode } from 'react'
 
-type SectionProps = { id: string; className: string; light?: boolean; children: ReactNode }
+type SectionProps = { id: string; className?: string; light?: boolean; children: ReactNode }
 
 const HeadingId = createContext<string | undefined>(undefined)
 

@@ -1,5 +1,5 @@
 import { RouterProvider } from '@tanstack/react-router'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { getRouter } from './router.tsx'
 
@@ -37,6 +37,25 @@ it('opens the home page with the logo, the booking link, the treatments and the 
     expect(screen.getAllByRole('link', { name: 'Zarezerwuj rytuał' })[0]).toBeVisible()
     expect(screen.getByRole('region', { name: 'Zabiegi' })).toHaveAttribute('id', 'zabiegi')
     expect(screen.getByRole('region', { name: 'Cennik' })).toHaveAttribute('id', 'cennik')
+})
+
+it('leads from the hirudotherapy card to its page', async () => {
+    await renderAt('/')
+    const card = screen.getByRole('heading', { name: 'Hirudoterapia' }).closest('li')!
+
+    expect(within(card).getByRole('link', { name: 'Więcej o zabiegu' })).toHaveAttribute(
+        'href',
+        '/hirudoterapia',
+    )
+})
+
+it('opens the hirudotherapy page with its details and the contact section', async () => {
+    await renderAt('/hirudoterapia')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Hirudoterapia' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Po zabiegu' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
 it('leads from an unknown address back to the home page', async () => {
