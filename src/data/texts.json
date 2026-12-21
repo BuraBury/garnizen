@@ -257,6 +257,41 @@
             ]
         }
     },
+    "voucher": {
+        "title": "Voucher | Garnizen, Gdańsk",
+        "description": "Voucher podarunkowy do gabinetu Garnizen w Gdańsku: czas na relaks i regenerację ciała i ducha, na wybraną kwotę lub wybrany zabieg.",
+        "heading": "Voucher",
+        "order": "Zamów voucher",
+        "lead": "Podaruj wybór, regenerację ciała i ducha oraz wartościowy czas z terapeutką – to zawsze trafiony prezent.",
+        "intro": [
+            "Gdyby ktoś zapytał Cię, jakie pozytywne wspomnienia najsilniej utkwiły Ci w pamięci, byłyby to zapewne beztroskie chwile, ciepła atmosfera i radość, która im towarzyszyła.",
+            "Gdy za pewien czas będziesz przywoływać najprzyjemniejsze momenty, z pewnością będą też dotyczyć budującego czasu dla siebie. Może będzie to relaks, odbudowa i regeneracja? A może poprawa zdrowia i nawiązanie kontaktu z własnym ciałem?",
+            "Przeżycia, w przeciwieństwie do przedmiotów, zostają z nami na zawsze. Jestem przekonana, że voucher podkreśli wyjątkowość okazji, uchwyci ulotność chwili i zachowa wartościowe wrażenia na dłużej.",
+            "Voucher Garnizen pozwala odnaleźć harmonię i w pełni odpocząć w kojących wnętrzach, podczas wyjątkowych zabiegów."
+        ],
+        "terms": {
+            "heading": "Regulamin",
+            "items": [
+                "Regulamin określa zasady sprzedaży i realizacji voucherów.",
+                "Wystawcą voucherów jest MOHO Therapy Justyna Połoczańska, NIP 592 209 11 72.",
+                "Wystawca ma w swojej ofercie voucher kwotowy i rodzajowy.",
+                "Voucher to bon towarowy, traktowany jako środek płatniczy. Należy go okazać w oryginale w trakcie realizacji rezerwacji.",
+                "Każdy voucher ma indywidualny numer identyfikacyjny ewidencjonowany przez wystawcę.",
+                "Voucher jest ważny 6 miesięcy od dnia zakupu, a termin ważności znajduje się na voucherze. Data ważności vouchera nie podlega przedłużeniu.",
+                "Wraz z otrzymaniem vouchera nabywca oświadcza, że zapoznał się z treścią regulaminu, akceptuje w całości jego postanowienia i zobowiązuje się do ich przestrzegania.",
+                "Voucher można nabyć u wystawcy po uprzednim umówieniu terminu odbioru lub na odległość, na podstawie uprzednio złożonego zlecenia.",
+                "Wystawca nie ponosi odpowiedzialności za utratę lub uszkodzenie vouchera od dnia jego przekazania nabywcy.",
+                "Nabywca lub posiadacz vouchera jest zobowiązany do uprzedniej rezerwacji usługi z co najmniej 30-dniowym wyprzedzeniem.",
+                "Voucher nie może zostać zamieniony na gotówkę.",
+                "Nabywcy i posiadaczowi nie przysługuje zwrot reszty, jeśli nie wykorzystają całej kwoty, na jaką wystawiono voucher.",
+                "Jeśli cena usługi przewyższa wartość vouchera, nabywca lub posiadacz vouchera jest zobowiązany do zapłaty różnicy.",
+                "Wystawca ma prawo odmówić realizacji vouchera, jeśli upłynął termin jego ważności, jego uszkodzenie uniemożliwia odczytanie indywidualnego numeru identyfikacyjnego lub usługa nie została wcześniej zarezerwowana.",
+                "Jeśli nabywca chce kupić voucher na odległość, wystawca informuje go o łącznej kwocie, na jaką będzie opiewać voucher, oraz o rodzaju związanych z nim świadczeń, a za dodatkową opłatą doręcza voucher na adres wskazany przez nabywcę.",
+                "Nabywcy nie przysługuje prawo do odstąpienia od umowy.",
+                "Za voucher można zapłacić gotówką lub z góry przelewem na wskazany przez wystawcę numer rachunku bankowego."
+            ]
+        }
+    },
     "prices": {
         "heading": "Cennik",
         "categories": "Kategorie zabiegów",

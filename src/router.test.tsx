@@ -71,6 +71,25 @@ it('opens the visceral therapy page with its price, details and the contact sect
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
+it('leads from the voucher sticker in the price list to the voucher page', async () => {
+    await renderAt('/')
+    const prices = screen.getByRole('region', { name: 'Cennik' })
+
+    expect(within(prices).getByRole('link', { name: 'Voucher' })).toHaveAttribute(
+        'href',
+        '/voucher',
+    )
+})
+
+it('opens the voucher page with its terms and the contact section', async () => {
+    await renderAt('/voucher')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Voucher' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Zamów voucher' })).toHaveAttribute('href', '#kontakt')
+    expect(screen.getByRole('region', { name: 'Regulamin' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
 it('leads from an unknown address back to the home page', async () => {
     await renderAt('/nie-istnieje')
 
