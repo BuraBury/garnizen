@@ -73,13 +73,105 @@
             },
             {
                 "name": "Hirudoterapia",
-                "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate."
+                "description": "Naturalna terapia pijawkami leczniczymi z certyfikowanych hodowli. Substancje zawarte w ich ślinie poprawiają krążenie i dotlenienie tkanek, wspierają regenerację oraz oczyszczanie organizmu.",
+                "href": "/hirudoterapia"
             },
             {
                 "name": "Terapia wisceralna",
                 "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error."
             }
         ]
+    },
+    "hirudotherapy": {
+        "title": "Hirudoterapia | Garnizen, Gdańsk",
+        "description": "Hirudoterapia w Gdańsku: naturalna terapia pijawkami leczniczymi, która poprawia krążenie, dotlenienie tkanek i wspiera regenerację organizmu.",
+        "heading": "Hirudoterapia",
+        "lead": "Naturalna metoda, w której pracuję z pijawkami leczniczymi pochodzącymi z certyfikowanych hodowli.",
+        "intro": [
+            "Hirudoterapia jest uznaną procedurą – w klasyfikacji ICD-9 figuruje pod kodem 99.991 jako „terapia pijawkami”. Jej działanie zawdzięczamy ślinie pijawki, z której wyodrębniono ponad sto biologicznie czynnych substancji.",
+            "Zabieg poprawia ukrwienie i dotlenienie tkanek, usprawnia krążenie, poszerza naczynia włosowate, pobudza regenerację i pomaga usuwać toksyny. Może też pozwolić ograniczyć ilość przyjmowanych leków.",
+            "Najlepsze efekty daje seria zabiegów. Po jej zakończeniu warto wracać na zabieg profilaktyczny raz w miesiącu."
+        ],
+        "saliva": {
+            "heading": "Co kryje ślina pijawki?",
+            "items": [
+                { "name": "Hirudyna", "text": "chroni przed udarami" },
+                { "name": "Saratyna", "text": "działa przeciwmiażdżycowo" },
+                { "name": "Hementeryna", "text": "rozpuszcza skrzepy i udrażnia naczynia" },
+                { "name": "Hementyna", "text": "rozkłada fibrynogen i fibrynę" },
+                {
+                    "name": "Destabilaza",
+                    "text": "działa przeciwkrzepliwie, przeciwbakteryjnie i chroni układ nerwowy"
+                },
+                { "name": "Arglaza", "text": "tworzy nowe naczynia włosowate" },
+                { "name": "Egliny", "text": "działają przeciwzapalnie" },
+                { "name": "Bdeliny", "text": "pobudzają wzrost i regenerację komórek nerwowych" },
+                { "name": "PC-LS", "text": "reguluje ciśnienie krwi" },
+                {
+                    "name": "Hialuronidaza",
+                    "text": "ułatwia plemnikom wniknięcie do komórki jajowej"
+                },
+                { "name": "Neuroprzekaźniki", "text": "usprawniają pracę układu nerwowego" },
+                { "name": "Antyelastaza", "text": "spowalnia procesy starzenia" },
+                { "name": "Bakterie symbiotyczne", "text": "działają przeciwbakteryjnie" }
+            ]
+        },
+        "indications": {
+            "heading": "Wskazania",
+            "items": [
+                "choroby wątroby",
+                "endometrioza, torbiele i mięśniaki",
+                "niepłodność",
+                "bóle kręgosłupa i stawów",
+                "reumatoidalne zapalenie stawów, rwa kulszowa, choroba zwyrodnieniowa",
+                "zakrzepowe zapalenie żył, żylaki, hemoroidy",
+                "miażdżyca i choroby układu krążenia",
+                "choroba niedokrwienna serca, stan po udarze",
+                "nadciśnienie i wysoki cholesterol",
+                "gojenie po zabiegach chirurgicznych i trudno gojące się rany",
+                "dolegliwości ortopedyczne i pourazowe",
+                "bóle głowy",
+                "paradontoza",
+                "przewlekłe zapalenie zatok, choroby górnych dróg oddechowych, bóle uszu",
+                "profilaktyka chorób neurodegeneracyjnych",
+                "stan po nieudanym zabiegu z kwasem hialuronowym",
+                "detoksykacja organizmu"
+            ]
+        },
+        "contraindications": {
+            "heading": "Przeciwwskazania",
+            "items": [
+                "hemofilia",
+                "anemia",
+                "nowotwór – do 5 lat od zakończenia leczenia",
+                "ciąża",
+                "alergia na białko",
+                "bardzo niskie ciśnienie krwi",
+                "przyjmowanie aspiryny, leków przeciwzakrzepowych, niesteroidowych leków przeciwzapalnych lub hamujących agregację płytek",
+                "pierwszy dzień miesiączki",
+                "brak współpracy z terapeutą"
+            ]
+        },
+        "aftercare": {
+            "heading": "Po zabiegu",
+            "items": [
+                "Nie zdejmuj opatrunku przez 12 godzin. Jeśli przesiąknie, zdejmij tylko wierzchnią warstwę i dołóż nową, żeby nie naruszyć skrzepu.",
+                "Po zdjęciu opatrunku sfotografuj go razem z ewentualnymi siniakami wokół ukąszeń – to dla mnie cenna wskazówka.",
+                "Delikatnie przemyj ranki wacikiem zwilżonym letnią wodą.",
+                "Nie używaj wody utlenionej, Octeniseptu, spirytusu, jodyny ani innych środków dezynfekujących.",
+                "Dopóki nosisz opatrunek, nie mocz go: zrezygnuj z kąpieli i prysznica.",
+                "Pij około 2 litrów płynów dziennie.",
+                "Nie drap i nie dotykaj ranek.",
+                "Następnego dnia odpocznij: unikaj ciężkiej pracy i sportu, zwłaszcza po zabiegu w obrębie układu ruchu.",
+                "Swędzenie wokół ranek po dobie jest naturalne. Nasila się przy diecie bogatej w cukier, węglowodany, drożdże i żywność przetworzoną.",
+                "Przez 48 godzin nie zwiększaj dawek leków.",
+                "Przez 72 godziny nie pij alkoholu.",
+                "Przez 7 dni unikaj sauny, basenu i słońca na miejsca ukąszeń.",
+                "Zaczerwienienie skóry wokół ranek to zwykle reakcja alergiczna, która mija w ciągu 7 dni. Daj mi wtedy znać.",
+                "Na blizny sprawdzi się olej tamanu, wybrane olejki eteryczne lub żel ze śluzu ślimaka."
+            ]
+        },
+        "price": "Cena zabiegu"
     },
     "prices": {
         "heading": "Cennik",
