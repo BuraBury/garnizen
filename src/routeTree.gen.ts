@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HirudoterapiaRouteImport } from './routes/hirudoterapia'
+import { Route as TerapiaWisceralnaRouteImport } from './routes/terapia-wisceralna'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const HirudoterapiaRoute = HirudoterapiaRouteImport.update({
   path: '/hirudoterapia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TerapiaWisceralnaRoute = TerapiaWisceralnaRouteImport.update({
+  id: '/terapia-wisceralna',
+  path: '/terapia-wisceralna',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/hirudoterapia': typeof HirudoterapiaRoute
+  '/terapia-wisceralna': typeof TerapiaWisceralnaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/hirudoterapia': typeof HirudoterapiaRoute
+  '/terapia-wisceralna': typeof TerapiaWisceralnaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/hirudoterapia': typeof HirudoterapiaRoute
+  '/terapia-wisceralna': typeof TerapiaWisceralnaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/hirudoterapia'
+  fullPaths: '/' | '/hirudoterapia' | '/terapia-wisceralna'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/hirudoterapia'
-  id: '__root__' | '/' | '/hirudoterapia'
+  to: '/' | '/hirudoterapia' | '/terapia-wisceralna'
+  id: '__root__' | '/' | '/hirudoterapia' | '/terapia-wisceralna'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HirudoterapiaRoute: typeof HirudoterapiaRoute
+  TerapiaWisceralnaRoute: typeof TerapiaWisceralnaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HirudoterapiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terapia-wisceralna': {
+      id: '/terapia-wisceralna'
+      path: '/terapia-wisceralna'
+      fullPath: '/terapia-wisceralna'
+      preLoaderRoute: typeof TerapiaWisceralnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HirudoterapiaRoute: HirudoterapiaRoute,
+  TerapiaWisceralnaRoute: TerapiaWisceralnaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
