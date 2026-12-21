@@ -21,7 +21,8 @@
     "opensInNewTab": "(otwiera się w nowej karcie)",
     "home": {
         "title": "Garnizen | Justyna Połoczańska, Gdańsk",
-        "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem."
+        "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem.",
+        "photoAlt": "Łazienka gabinetu: bordowe kafle i marmur, kwiatowa tapeta, różowa umywalka i lustro w falistej ramie"
     },
     "about": {
         "heading": "O gabinecie",
@@ -71,7 +72,8 @@
         "items": [
             {
                 "name": "Pielęgnacja",
-                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris."
+                "description": "Zabiegi na twarz z kosmetykami marek Natinuel, Skendor, Biologique Recherche i Medik8. Koją skórę wrażliwą, nawilżają, wyrównują koloryt i redukują oznaki starzenia.",
+                "href": "/pielegnacja"
             },
             {
                 "name": "Hirudoterapia",
@@ -84,6 +86,124 @@
                 "href": "/terapia-wisceralna"
             }
         ]
+    },
+    "skincare": {
+        "title": "Pielęgnacja | Garnizen, Gdańsk",
+        "description": "Zabiegi pielęgnacyjne na twarz w Gdańsku z kosmetykami Natinuel, Skendor, Biologique Recherche i Medik8: dla skóry wrażliwej, odwodnionej, trądzikowej i dojrzałej.",
+        "heading": "Pielęgnacja",
+        "lead": "Zabiegi na twarz z profesjonalnymi kosmetykami czterech marek, dobrane do tego, czego Twoja skóra potrzebuje.",
+        "intro": [
+            "Pracuję z kosmetykami Natinuel, Skendor, Biologique Recherche i Medik8. Każdy zabieg ma swoje zadanie: koi skórę wrażliwą i naczyniową, nawilża, wyrównuje koloryt, łagodzi stany zapalne albo redukuje oznaki starzenia."
+        ],
+        "brands": {
+            "heading": "Zabiegi pielęgnacyjne",
+            "contents": "Marki",
+            "items": [
+                {
+                    "id": "natinuel",
+                    "name": "Natinuel",
+                    "treatments": [
+                        {
+                            "name": "Homeo",
+                            "text": "Dermokuracja dla skóry naczyniowej i wrażliwej. Wzmacnia, uszczelnia oraz uelastycznia ściany naczyń krwionośnych i eliminuje zaczerwienienia naskórka. Wyraźnie poprawia wygląd skóry z popękanymi naczynkami. Przeciwdziała stanom zapalnym naczyniowym i neurogenicznym. Terapia celowana przy zwalczaniu objawów trądziku różowatego."
+                        },
+                        {
+                            "name": "Mando40",
+                            "text": "Bioceutyczna regeneracja odbudowująca i redukująca oznaki starzenia. Działa rozświetlająco, nawilża, usuwa przebarwienia oraz wzmacnia DNA komórek. Zabieg wyrównujący, antyoksydacyjny i optymalizujący koloryt skóry i opalenizny. Terapia całoroczna, szczególnie wskazana osobom planującym ekspozycję słoneczną."
+                        },
+                        {
+                            "name": "RX Carboxy",
+                            "text": "Wielofunkcyjny dwufazowy zabieg estetyczny. Zwalcza stany zapalne, zapobiega oksydacji komórkowej i stymuluje mechanizmy regeneracyjne skóry. Przeciwdziała pierwszym widocznym oznakom starzenia, pobudza mikrokrążenie i produkcję kolagenu."
+                        },
+                        {
+                            "name": "Rx 50",
+                            "text": "Wyjątkowy oleisty peeling, który umożliwia połączenie zabiegu z masażem rewitalizującym. Wskazany dla skóry z oznakami starzenia i wymagającej regeneracji. Dzięki połączeniu proliny, lizyny, kwasu fitowego i bursztynowego wspomaga przywrócenie równowagi pomiędzy reakcjami biochemicznymi zachodzącymi w skórze. Rewitalizuje naskórkową wymianę komórkową, zwiększa poziom energii komórkowej, optymalizuje produkcję kolagenu i elastyny."
+                        },
+                        {
+                            "name": "Revinol",
+                            "text": "Innowacyjna kuracja złuszczająca, odmładzająca i regenerująca skórę, której celem jest poprawa ogólnego efektu estetycznego. Skutecznie wspomaga odbudowę komórkową poprzez delikatną i równomierną eksfoliację, usuwa uszkodzenia spowodowane przez wolne rodniki, redukuje pierwsze oznaki starzenia się skóry i wspomaga eliminację przebarwień. Rezultatem serii zabiegów jest wygładzenie, rozświetlenie, zagęszczenie i wyrównanie naturalnego kolorytu cery."
+                        }
+                    ]
+                },
+                {
+                    "id": "skendor",
+                    "name": "Skendor",
+                    "treatments": [
+                        {
+                            "name": "Eternal",
+                            "text": "Intensywna pielęgnacja anti-age zainspirowana najnowszymi badaniami inżynierii genetycznej. Dostarczane za pomocą liposomów komórki macierzyste ze szwajcarskiej jabłoni Uttwiler Spätlauber zapewniają natychmiastową odnowę i regenerację skóry. Dodatek krzemu, kwasu hialuronowego i peptydów pozwala przywrócić skórze gęstość, jędrność i głębokie nawilżenie. Zabieg dedykowany skórze odwodnionej i pozbawionej witalności."
+                        },
+                        {
+                            "name": "Corrective",
+                            "text": "Zabieg botox-like stanowiący alternatywę dla zabiegów medycyny estetycznej. Bogactwo stymulujących peptydów, substancji wypełniających oraz głęboko nawilżających zapewnia natychmiastową poprawę konturów twarzy, zwiększenie elastyczności skóry i wyraźne spłycenie zmarszczek. Zabieg polecany szczególnie dla skóry z pierwszymi oznakami starzenia, z widocznymi zmarszczkami mimicznymi i statycznymi."
+                        }
+                    ]
+                },
+                {
+                    "id": "biologique-recherche",
+                    "name": "Biologique Recherche",
+                    "treatments": [
+                        {
+                            "name": "Corrective",
+                            "text": "Zabieg radykalnie zmniejszający wrażliwość skóry, oparty o składniki aktywne stosowane w dermatologii. Koi podrażnienia i zaczerwienienia skóry, łagodzi reakcje alergiczne oraz rumień. Polecany po zabiegach medycyny estetycznej i chirurgii plastycznej."
+                        },
+                        {
+                            "name": "Vivant",
+                            "text": "Lecznicza terapia przeciwtrądzikowa, która łączy oczyszczające działanie wyciągu z drożdży, przeciwzapalne działanie wyciągu z oczaru wirginijskiego oraz przeciwbakteryjne i zwężające pory działanie kompleksu z mirry, mirtu i cebuli. Wyraźnie przyspiesza gojenie stanów zapalnych, zapobiega ich nawrotom i głęboko nawilża skórę."
+                        },
+                        {
+                            "name": "Dermo RL",
+                            "text": "Kuracja odżywcza, która łączy działanie naprawcze glikoprotein wytwarzanych przez mikroorganizmy bytujące w wodach arktycznych oraz relipidującego masła shea. Przywraca prawidłowy poziom lipidów w skórze, widocznie poprawia jej elastyczność, eliminuje uczucie szorstkości oraz nieprzyjemnego ściągnięcia. Hamuje, a nawet odwraca procesy starzenia skóry, sprawiając, że cera odzyskuje świeży wygląd."
+                        },
+                        {
+                            "name": "Soin Lissant",
+                            "text": "Intensywny zabieg wygładzający, poprawiający gęstość skóry oraz modelujący kontury twarzy, oparty o autorską metodę aplikacji wysoko stężonych substancji aktywnych o działaniu głęboko nawilżającym, uelastyczniającym, poprawiającym strukturę, a także kojącym wszelkiego typu podrażnienia i zaczerwienienia."
+                        }
+                    ]
+                },
+                {
+                    "id": "medik8",
+                    "name": "Medik8",
+                    "treatments": [
+                        {
+                            "name": "Pore Refining",
+                            "text": "Zabieg oczyszczająco-detoksykujący, wzbogacony o pochłaniające nadmiar sebum glinki oraz głęboko oczyszczający ekstrakt moringa, dzięki czemu pozostawia skórę miękką, elastyczną i oczyszczoną. Ukierunkowane substancje aktywne i delikatne działanie złuszczające pozwalają na złagodzenie stanów zapalnych i osiągnięcie gładszej, zdrowo wyglądającej cery. Kuracja rekomendowana dla osób z problemem nadmiernie rozszerzonych ujść mieszków włosowych, tzw. porów."
+                        },
+                        {
+                            "name": "Deep Hydration",
+                            "text": "Rytuał przywracający witalność skórze matowej, suchej i podrażnionej. Początkowa procedura delikatnego złuszczenia martwego naskórka i bogate składniki aktywne działają synergicznie, aby zapewnić nawilżenie i poprawić komfort suchej skóry. Przeznaczony do każdego typu cery, w szczególności odwodnionej, z odczuwalnym efektem ściągnięcia i wymagającej optycznego wypełnienia."
+                        },
+                        {
+                            "name": "Platinium",
+                            "text": "Terapia relaksująco-odmładzająca z kompresyjną platynową maską. Widocznie liftinguje i ujędrnia skórę, zapewniając jej młodzieńczy wygląd. Połączenie witamin i polisacharydów wspomaga skórę, zagęszczając ją oraz przywracając jej napięcie i elastyczność. Po zabiegu drobne zmarszczki są wygładzone, cera nabiera blasku, rysy twarzy są młodsze, a owal poprawiony. Platinium jest idealnym rozwiązaniem dla osób, które szukają połączenia znakomitych efektów zabiegowych z odprężającym relaksem."
+                        }
+                    ]
+                }
+            ]
+        },
+        "contraindications": {
+            "heading": "Przeciwwskazania",
+            "items": [
+                "przerwanie ciągłości skóry w obszarze zabiegu",
+                "zmiany skórne niewiadomego pochodzenia w polu zabiegowym",
+                "świeże blizny",
+                "stany zapalne (przeziębienie, podwyższona temperatura)",
+                "nowotwór",
+                "stan ogólnego wyniszczenia",
+                "choroby bakteryjne",
+                "choroby wirusowe (opryszczka)",
+                "choroby grzybicze",
+                "choroby pasożytnicze",
+                "alergia",
+                "aktywna choroba skóry (łuszczyca, egzema, owrzodzenia)",
+                "liczne znamiona barwnikowe",
+                "stan po ekstrakcji zęba",
+                "aktywna choroba oczu",
+                "stan po wykonaniu makijażu permanentnego",
+                "stan po zagęszczaniu rzęs",
+                "stan po zabiegach estetycznych"
+            ]
+        }
     },
     "hirudotherapy": {
         "title": "Hirudoterapia | Garnizen, Gdańsk",

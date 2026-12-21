@@ -14,6 +14,11 @@
     --color-dusty-pink: #d1a5a0;
     --color-cta: rgb(232 223 209 / 12%);
     --color-cta-hover: rgb(232 223 209 / 4%);
+    /* Lines, markers and links that [data-light] sections recolour. */
+    --color-rule: var(--color-hairline);
+    --color-marker: var(--color-accent);
+    --color-link: var(--color-foreground-muted);
+    --color-link-hover: var(--color-foreground);
 
     --font-sans: 'Jost Variable', sans-serif;
     --font-display: 'Cormorant Garamond', serif;
@@ -96,6 +101,13 @@
 
     body {
         @apply bg-surface font-sans font-light text-foreground antialiased;
+    }
+
+    [data-light] {
+        --color-rule: color-mix(in oklab, var(--color-surface) 25%, transparent);
+        --color-marker: var(--color-surface);
+        --color-link: color-mix(in oklab, var(--color-surface) 70%, transparent);
+        --color-link-hover: var(--color-surface);
     }
 
     :focus-visible {
