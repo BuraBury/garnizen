@@ -1,4 +1,5 @@
-import PhotoPlaceholder from '../components/PhotoPlaceholder.tsx'
+import studioBathroom from '../assets/studio-bathroom.jpg'
+import texts from '../data/texts.json'
 import About from '../sections/About.tsx'
 import Hero from '../sections/Hero.tsx'
 import Prices from '../sections/Prices.tsx'
@@ -12,7 +13,14 @@ export default function HomePage() {
             <About />
             <Treatments />
             <Prices />
-            <PhotoPlaceholder className="aspect-4/5 w-full md:aspect-auto md:h-svh" />
+            <img
+                src={studioBathroom}
+                alt={texts.home.photoAlt}
+                width={1163}
+                height={941}
+                loading="lazy"
+                className="aspect-4/5 w-full object-cover md:aspect-auto md:h-svh"
+            />
         </PageLayout>
     )
 }

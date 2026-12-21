@@ -40,6 +40,7 @@ it('opens the home page with the logo, the booking link, the treatments and the 
 })
 
 it.each([
+    ['Pielęgnacja', '/pielegnacja'],
     ['Hirudoterapia', '/hirudoterapia'],
     ['Terapia wisceralna', '/terapia-wisceralna'],
 ])('leads from the %s card to its page', async (name, href) => {
@@ -50,6 +51,27 @@ it.each([
         'href',
         href,
     )
+})
+
+it('opens the skincare page with its treatments by brand, contraindications and the contact section', async () => {
+    await renderAt('/pielegnacja')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Pielęgnacja' })).toBeVisible()
+    const treatments = screen.getByRole('region', { name: 'Zabiegi pielęgnacyjne' })
+    expect(within(treatments).getByRole('region', { name: 'Medik8' })).toHaveTextContent(
+        'Platinium',
+    )
+    const accordions = within(treatments).getAllByRole('group')
+    expect(accordions).toHaveLength(4)
+    for (const accordion of accordions) expect(accordion).toHaveAttribute('name', 'pielegnacja')
+    const contents = within(treatments).getByRole('navigation', { name: 'Marki' })
+    expect(within(contents).getByRole('link', { name: 'Medik8' })).toHaveAttribute(
+        'href',
+        '#medik8',
+    )
+    expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Wskazania' })).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
 it('opens the hirudotherapy page with its details and the contact section', async () => {

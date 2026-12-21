@@ -4,26 +4,29 @@ import { Section, SectionHeading } from './Section.tsx'
 
 type ConditionList = { heading: string; items: string[] }
 
-type Props = { indications: ConditionList; contraindications: ConditionList }
+type Props = { indications?: ConditionList; contraindications: ConditionList }
 
 export default function TreatmentConditions({ indications, contraindications }: Props) {
+    const contraindicationList = { id: 'przeciwwskazania', ...contraindications }
+    const lists = indications
+        ? [{ id: 'wskazania', ...indications }, contraindicationList]
+        : [contraindicationList]
+    const wide = !indications
+
     return (
         <div className="relative px-gutter py-section">
             <Crown className="text-hairline" />
             <div className="page-width grid gap-x-column gap-y-section md:grid-cols-2">
-                {[
-                    { id: 'wskazania', ...indications },
-                    { id: 'przeciwwskazania', ...contraindications },
-                ].map(({ id, heading, items }) => (
-                    <Section key={id} id={id}>
+                {lists.map(({ id, heading, items }) => (
+                    <Section key={id} id={id} className={wide ? 'md:col-span-2' : undefined}>
                         <SectionHeading>
                             <span className="text-accent">{heading}</span>
                         </SectionHeading>
-                        <ul className="mt-10 divide-y divide-hairline">
+                        <ul className={`mt-10 ${wide ? 'grid gap-x-column md:grid-cols-2' : ''}`}>
                             {items.map((item) => (
                                 <li
                                     key={item}
-                                    className="rise py-3 font-normal text-pretty first:pt-0"
+                                    className={`rise border-t border-hairline py-3 font-normal text-pretty first:border-t-0 first:pt-0 ${wide ? 'md:nth-2:border-t-0 md:nth-2:pt-0' : ''}`}
                                 >
                                     {keepShortWords(item)}
                                 </li>
