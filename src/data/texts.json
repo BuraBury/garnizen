@@ -61,6 +61,7 @@
         "heading": "Zabiegi",
         "question": "Której rzeczy najbardziej dzisiaj potrzebujesz?",
         "more": "Więcej o zabiegu",
+        "price": "Cena zabiegu",
         "intro": [
             "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
             "Właśnie dlatego, że rozumiem, jak różne mogą być Twoje doświadczenia i potrzeby, nie proponuję Ci szablonowych rozwiązań. Moje terapie są jak podróże – dostosowane do Ciebie, zawsze we właściwym kierunku: prozdrowotne, upiększające i witalne.",
@@ -78,7 +79,8 @@
             },
             {
                 "name": "Terapia wisceralna",
-                "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error."
+                "description": "Osteopatyczna praca z narządami wewnętrznymi przez powłoki brzucha, wyrosła ze starosłowiańskiego masażu. Poprawia krążenie krwi i limfy, pobudza pracę jelit i wspiera regenerację całego organizmu.",
+                "href": "/terapia-wisceralna"
             }
         ]
     },
@@ -170,8 +172,89 @@
                 "Zaczerwienienie skóry wokół ranek to zwykle reakcja alergiczna, która mija w ciągu 7 dni. Daj mi wtedy znać.",
                 "Na blizny sprawdzi się olej tamanu, wybrane olejki eteryczne lub żel ze śluzu ślimaka."
             ]
+        }
+    },
+    "visceralTherapy": {
+        "title": "Terapia wisceralna | Garnizen, Gdańsk",
+        "description": "Terapia wisceralna w Gdańsku: osteopatyczna praca z narządami wewnętrznymi przez powłoki brzucha, która poprawia krążenie, trawienie i wspiera regenerację organizmu.",
+        "heading": "Terapia wisceralna",
+        "priceName": "Wisceralna terapia brzucha",
+        "lead": "Osteopatyczna korekcja narządów wewnętrznych, która wyrosła ze starosłowiańskiego masażu brzucha.",
+        "intro": [
+            "Praktykę przekazywaną od pokoleń uzupełnia dziś dogłębna wiedza z anatomii i fizjologii. Pracuję z narządami wewnętrznymi przez odpowiedni ucisk powłok brzucha i usuwam blokady w narządach oraz w przestrzeniach wokół nich.",
+            "Szukam przyczyny dolegliwości, a nie tylko łagodzę objawy. Metoda łączy centrację biologiczną, zachodnią fizjologię, medycynę naturalną, tradycyjną medycynę chińską i starosłowiańskie metody pracy z ciałem.",
+            "Najlepsze efekty daje regularny masaż brzucha: krok po kroku przywraca narządom prawidłową pracę, a z nimi całemu organizmowi."
+        ],
+        "effects": {
+            "heading": "Jak działa terapia?",
+            "items": [
+                {
+                    "name": "Krew i limfa",
+                    "text": "lepiej krążą w jamie brzusznej, a odruchowo także w całym ciele"
+                },
+                { "name": "Jelita", "text": "zaczynają pracować sprawniej" },
+                { "name": "Narządy", "text": "lepiej funkcjonują i współpracują ze sobą" },
+                {
+                    "name": "Regeneracja",
+                    "text": "wracają prawidłowe czynności fizjologiczne, a organizm się odnawia"
+                },
+                {
+                    "name": "Samopoczucie",
+                    "text": "poprawia się ogólny stan zdrowia, a także stan psychiczny i emocjonalny"
+                }
+            ]
         },
-        "price": "Cena zabiegu"
+        "posture": {
+            "heading": "Ciało i narządy",
+            "text": "Napięcia w powłokach ciała i w układzie ruchu wpływają na narządy wewnętrzne. Działa to też w drugą stronę: osłabiony narząd zmienia postawę.",
+            "items": [
+                "Skolioza odcinka lędźwiowego napina mięśnie, które przemieszczają narządy w tym obszarze i zmieniają ich współpracę z innymi.",
+                "Przewlekła choroba nerek unosi bark po tej samej stronie.",
+                "Przewlekła choroba płuc sprzyja kifozie w odcinku piersiowym kręgosłupa."
+            ]
+        },
+        "indications": {
+            "heading": "Wskazania",
+            "items": [
+                "złogi w pęcherzyku żółciowym",
+                "wspomaganie trawienia",
+                "bóle głowy",
+                "zaburzenia miesiączkowania",
+                "choroby narządów rozrodczych",
+                "bóle i zwyrodnienia stawów",
+                "stres",
+                "alergie",
+                "podatność na infekcje",
+                "przewlekłe zapalenie trzustki",
+                "cukrzyca",
+                "choroby wątroby",
+                "zapalenie oskrzeli",
+                "choroba wrzodowa żołądka i dwunastnicy",
+                "zapalenia jelit",
+                "przewlekłe zaparcia",
+                "choroby zastoinowe nerek",
+                "zaburzenia pracy płuc i serca",
+                "choroby tarczycy"
+            ]
+        },
+        "contraindications": {
+            "heading": "Przeciwwskazania",
+            "items": [
+                "nowotwory",
+                "ostre infekcje z wysoką gorączką",
+                "krwotoki wewnętrzne",
+                "ciąża",
+                "urazy mechaniczne i obrażenia ciała",
+                "tasiemiec",
+                "stan po przeszczepach",
+                "podejrzenie tętniaka aorty",
+                "siatka przepuklinowa po operacji",
+                "siatka podtrzymująca po plastyce brzucha",
+                "upojenie alkoholowe lub narkotykowe",
+                "gruźlica",
+                "brak otwartości na tę metodę"
+            ]
+        }
     },
     "prices": {
         "heading": "Cennik",
