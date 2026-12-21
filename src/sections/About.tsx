@@ -26,6 +26,7 @@ export default function About() {
                         </SectionHeading>
                     }
                     text={lead}
+                    layout="landscape"
                     photo={
                         <img
                             src={studioRoom}
@@ -51,13 +52,14 @@ export default function About() {
                     ))}
                 </p>
             </div>
-            <div id="o-mnie" className="relative px-gutter py-section">
+            <div id="o-mnie" className="relative @container px-gutter py-section">
                 <Crown className="text-hairline" />
                 <PhotoIntro
                     heading={
                         <h3 className="font-display text-display text-accent">{who.heading}</h3>
                     }
                     text={who.intro}
+                    layout="portrait"
                 >
                     <div className="grid gap-12">
                         {who.steps.map(({ title, text }) => (
