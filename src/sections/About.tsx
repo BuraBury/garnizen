@@ -5,6 +5,7 @@ import { Section, SectionHeading } from '../components/Section.tsx'
 import { creamField } from '../data/glows.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
+import { revealOnView } from '../lib/revealOnView.ts'
 
 export default function About() {
     const { heading, subtitle, lead, credo, who } = texts.about
@@ -27,7 +28,10 @@ export default function About() {
             </div>
             <div data-light className="relative isolate px-gutter py-section text-surface">
                 <GrainGradient field={creamField} />
-                <p className="page-width text-center font-display text-4xl md:text-5xl">
+                <p
+                    ref={revealOnView}
+                    className="fade-reveal page-width text-center font-display text-4xl md:text-5xl"
+                >
                     {credo.map((line) => (
                         <span key={line} className="block py-1 text-balance">
                             {keepShortWords(line)}
@@ -45,7 +49,7 @@ export default function About() {
                 >
                     <div className="grid gap-12">
                         {who.steps.map(({ title, text }) => (
-                            <div key={title} className="border-t border-hairline pt-8">
+                            <div key={title} className="rise border-t border-hairline pt-8">
                                 <h4 className="font-display text-2xl text-balance text-accent md:text-3xl">
                                     {keepShortWords(title)}
                                 </h4>
