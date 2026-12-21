@@ -1,0 +1,60 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, it } from 'vitest'
+import SectionLinks from './SectionLinks.tsx'
+
+const screenMiddle = innerHeight / 2
+
+function placeSections(tops: Record<string, number>) {
+    for (const [id, top] of Object.entries(tops)) {
+        const section = document.createElement('section')
+        section.id = id
+        section.getBoundingClientRect = () => ({ top }) as DOMRect
+        document.body.append(section)
+    }
+}
+
+const currentLinks = () =>
+    screen.queryAllByRole('link').filter((link) => link.getAttribute('aria-current'))
+
+afterEach(() => {
+    document.body.replaceChildren()
+    history.replaceState(null, '', '/')
+})
+
+it('marks no link before the first section reaches the middle of the screen', () => {
+    placeSections({ 'o-gabinecie': screenMiddle + 1, cennik: 2000 })
+    render(<SectionLinks className="" />)
+
+    expect(currentLinks()).toEqual([])
+})
+
+it('marks the last section that has reached the middle of the screen', () => {
+    placeSections({
+        'o-gabinecie': -2000,
+        'o-mnie': -1500,
+        wspolpraca: -800,
+        zabiegi: -400,
+        cennik: screenMiddle - 1,
+        kontakt: 900,
+    })
+    render(<SectionLinks className="" />)
+
+    expect(currentLinks()).toEqual([screen.getByRole('link', { name: 'Cennik' })])
+})
+
+it('follows the scroll to the next section', () => {
+    placeSections({ zabiegi: -400, cennik: 100, kontakt: 900 })
+    render(<SectionLinks className="" />)
+    document.getElementById('kontakt')!.getBoundingClientRect = () => ({ top: 0 }) as DOMRect
+    fireEvent.scroll(window)
+
+    expect(currentLinks()).toEqual([screen.getByRole('link', { name: 'Kontakt' })])
+})
+
+it('marks nothing on a page whose sections the links do not point to', () => {
+    history.replaceState(null, '', '/hirudoterapia')
+    placeSections({ kontakt: 0 })
+    render(<SectionLinks className="" />)
+
+    expect(currentLinks()).toEqual([])
+})

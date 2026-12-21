@@ -27,7 +27,7 @@ export default function BurgerMenu() {
                 <div className="my-auto w-full pb-11 opacity-[calc(var(--menu-open)*4-3)]">
                     <SectionLinks
                         onPick={close}
-                        className="flex-col items-start text-[2.5rem] leading-tight font-normal [&_a]:py-1 [&_a]:after:left-[0.35em] [&_a]:after:size-1.5 [&_a]:after:bottom-0.5"
+                        className="flex-col items-start text-[2.5rem] leading-tight font-normal [&_a]:py-1 [&_a]:after:inset-x-0 [&_a]:after:bottom-0 [&_a]:after:h-0.5 [&_a]:after:w-auto [&_a]:after:translate-x-0"
                     />
                 </div>
             </dialog>
