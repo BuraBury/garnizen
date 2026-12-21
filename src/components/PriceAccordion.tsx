@@ -1,8 +1,8 @@
+import type { PriceCategory } from '../data/prices.ts'
 import { keepShortWords } from '../lib/keepShortWords.ts'
-import type { Group } from './PriceGroup.tsx'
 import PriceList from './PriceList.tsx'
 
-export default function PriceAccordion({ name, note, items }: Group) {
+export default function PriceAccordion({ name, note, items }: PriceCategory) {
     return (
         <details name="cennik" className="accordion group border-b border-hairline">
             <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">

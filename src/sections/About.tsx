@@ -1,4 +1,4 @@
-import ArrowLink from '../components/ArrowLink.tsx'
+import BookingLink from '../components/BookingLink.tsx'
 import Crown from '../components/Crown.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
@@ -13,7 +13,7 @@ export default function About() {
 
     return (
         <Section id="o-gabinecie" className="relative">
-            <Crown className="absolute inset-x-0 top-0 text-hairline" />
+            <Crown className="text-hairline" />
             <div className="px-gutter py-section">
                 <PhotoIntro
                     heading={
@@ -25,11 +25,7 @@ export default function About() {
                         </SectionHeading>
                     }
                     text={lead}
-                    body={
-                        <ArrowLink href="#kontakt" className="mt-5 w-60 [&:hover_svg]:text-accent">
-                            {texts.book}
-                        </ArrowLink>
-                    }
+                    body={<BookingLink className="mt-5 w-60" />}
                 />
             </div>
             <div data-light className="relative isolate px-gutter py-section text-surface">
@@ -46,7 +42,7 @@ export default function About() {
                 </p>
             </div>
             <div id="o-mnie" className="relative px-gutter py-section">
-                <Crown className="absolute inset-x-0 top-0 text-hairline" />
+                <Crown className="text-hairline" />
                 <PhotoIntro
                     heading={
                         <h3 className="font-display text-display text-accent">{who.heading}</h3>
@@ -82,19 +78,17 @@ export default function About() {
                         </p>
                     </div>
                     <div className="flex flex-col gap-8">
-                        <ul className="grid gap-4">
+                        <ul className="grid gap-4 divide-y divide-accent/40">
                             {collaboration.questions.map((question) => (
                                 <li
                                     key={question}
-                                    className="border-t border-accent/40 pt-4 font-normal text-pretty first:border-t-0 first:pt-0"
+                                    className="pb-4 font-normal text-pretty last:pb-0"
                                 >
                                     {keepShortWords(question)}
                                 </li>
                             ))}
                         </ul>
-                        <ArrowLink href="#kontakt" className="w-60 [&:hover_svg]:text-accent">
-                            {collaboration.cta}
-                        </ArrowLink>
+                        <BookingLink>{collaboration.cta}</BookingLink>
                     </div>
                 </div>
             </div>

@@ -3,6 +3,7 @@ import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import ArrowLink from './ArrowLink.tsx'
 import GrainGradient from './GrainGradient.tsx'
+import NumberBadge from './NumberBadge.tsx'
 import PhotoPlaceholder from './PhotoPlaceholder.tsx'
 
 type Props = {
@@ -22,12 +23,7 @@ export default function TreatmentCard({ number, name, description, href, look, f
             {field && <GrainGradient field={field} />}
             <div className="page-width flex flex-col gap-8 md:flex-row md:justify-between md:gap-16">
                 <div className="flex flex-col md:max-w-md">
-                    <span
-                        aria-hidden="true"
-                        className="grid size-12 place-items-center rounded-full border border-current font-display text-xl lining-nums"
-                    >
-                        {number}
-                    </span>
+                    <NumberBadge number={number} className="size-12 text-xl" />
                     <h3 className="mt-5 font-display text-4xl text-balance md:text-5xl">{name}</h3>
                     <p className="mt-5 font-normal text-pretty md:mt-8">
                         {keepShortWords(description)}

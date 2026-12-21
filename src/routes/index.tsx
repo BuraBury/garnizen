@@ -1,17 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import texts from '../data/texts.json'
+import { pageHead } from '../lib/pageHead.ts'
 import HomePage from '../pages/HomePage.tsx'
 
-const { title, description } = texts.home
-
 export const Route = createFileRoute('/')({
-    head: () => ({
-        meta: [
-            { title },
-            { name: 'description', content: description },
-            { property: 'og:title', content: title },
-            { property: 'og:description', content: description },
-        ],
-    }),
+    head: pageHead(texts.home),
     component: HomePage,
 })

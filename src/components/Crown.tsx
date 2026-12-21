@@ -11,7 +11,7 @@ export default function Crown({ className }: { className: string }) {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className={className}
+            className={`absolute inset-x-0 top-0 ${className}`}
         >
             <defs>
                 <pattern id={dentils} width="36" height="80" patternUnits="userSpaceOnUse">

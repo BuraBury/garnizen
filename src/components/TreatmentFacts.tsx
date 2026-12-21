@@ -7,7 +7,7 @@ type Props = { id: string; heading: string; items: { name: string; text: string 
 export default function TreatmentFacts({ id, heading, items }: Props) {
     return (
         <Section id={id} light className="relative bg-foreground px-gutter py-section text-surface">
-            <Crown className="absolute inset-x-0 top-0 text-card-linen" />
+            <Crown className="text-card-linen" />
             <div className="page-width">
                 <SectionHeading>{heading}</SectionHeading>
                 <dl className="mt-12 grid gap-x-column gap-y-8 md:grid-cols-2 lg:grid-cols-3">
