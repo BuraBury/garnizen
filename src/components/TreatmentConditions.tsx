@@ -7,15 +7,11 @@ type ConditionList = { heading: string; items: string[] }
 type Props = { indications?: ConditionList; contraindications: ConditionList }
 
 export default function TreatmentConditions({ indications, contraindications }: Props) {
-    const lists = [
-        indications && { id: 'wskazania', ...indications },
-        { id: 'przeciwwskazania', ...contraindications },
-    ].filter((list) => list !== undefined)
-    const wide = lists.length === 1
-    const listLayout = wide ? 'grid gap-x-column md:grid-cols-2' : 'divide-y divide-hairline'
-    const itemBorder = wide
-        ? 'border-t border-hairline first:border-t-0 md:nth-2:border-t-0 md:nth-2:pt-0'
-        : ''
+    const contraindicationList = { id: 'przeciwwskazania', ...contraindications }
+    const lists = indications
+        ? [{ id: 'wskazania', ...indications }, contraindicationList]
+        : [contraindicationList]
+    const wide = !indications
 
     return (
         <div className="relative px-gutter py-section">
@@ -26,11 +22,11 @@ export default function TreatmentConditions({ indications, contraindications }: 
                         <SectionHeading>
                             <span className="text-accent">{heading}</span>
                         </SectionHeading>
-                        <ul className={`mt-10 ${listLayout}`}>
+                        <ul className={`mt-10 ${wide ? 'grid gap-x-column md:grid-cols-2' : ''}`}>
                             {items.map((item) => (
                                 <li
                                     key={item}
-                                    className={`rise py-3 font-normal text-pretty first:pt-0 ${itemBorder}`}
+                                    className={`rise border-t border-hairline py-3 font-normal text-pretty first:border-t-0 first:pt-0 ${wide ? 'md:nth-2:border-t-0 md:nth-2:pt-0' : ''}`}
                                 >
                                     {keepShortWords(item)}
                                 </li>

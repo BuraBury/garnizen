@@ -1,20 +1,13 @@
 import type { ReactNode } from 'react'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 
-const tones = {
-    dark: { border: 'border-hairline', marker: 'text-accent' },
-    light: { border: 'border-surface/25', marker: 'text-surface' },
-}
+type Props = { name: string; title: string; children: ReactNode }
 
-type Props = { group: string; title: string; tone?: keyof typeof tones; children: ReactNode }
-
-export default function Accordion({ group, title, tone = 'dark', children }: Props) {
-    const { border, marker } = tones[tone]
-
+export default function Accordion({ name, title, children }: Props) {
     return (
-        <details name={group} className={`accordion group border-b ${border}`}>
+        <details name={name} className="accordion group border-b border-rule">
             <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
-                <PlusIcon className={marker} />
+                <PlusIcon />
                 <span className="font-display text-xl/tight text-pretty lining-nums">
                     {keepShortWords(title)}
                 </span>
@@ -24,9 +17,9 @@ export default function Accordion({ group, title, tone = 'dark', children }: Pro
     )
 }
 
-function PlusIcon({ className }: { className: string }) {
+function PlusIcon() {
     return (
-        <span aria-hidden="true" className={`relative size-4 shrink-0 ${className}`}>
+        <span aria-hidden="true" className="relative size-4 shrink-0 text-marker">
             <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
             <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current transition-transform duration-500 group-open:rotate-90" />
         </span>

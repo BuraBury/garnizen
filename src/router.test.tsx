@@ -61,6 +61,9 @@ it('opens the skincare page with its treatments by brand, contraindications and 
     expect(within(treatments).getByRole('region', { name: 'Medik8' })).toHaveTextContent(
         'Platinium',
     )
+    const accordions = within(treatments).getAllByRole('group')
+    expect(accordions).toHaveLength(4)
+    for (const accordion of accordions) expect(accordion).toHaveAttribute('name', 'pielegnacja')
     const contents = within(treatments).getByRole('navigation', { name: 'Marki' })
     expect(within(contents).getByRole('link', { name: 'Medik8' })).toHaveAttribute(
         'href',

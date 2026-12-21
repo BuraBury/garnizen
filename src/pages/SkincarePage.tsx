@@ -1,6 +1,9 @@
 import Accordion from '../components/Accordion.tsx'
+import ContentsNav from '../components/ContentsNav.tsx'
 import Crown from '../components/Crown.tsx'
+import ListGroup from '../components/ListGroup.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
+import SidebarLayout from '../components/SidebarLayout.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
 import texts from '../data/texts.json'
@@ -29,53 +32,36 @@ function Brands() {
             className="relative bg-foreground px-gutter py-section text-surface"
         >
             <Crown className="text-card-linen" />
-            <div className="page-width grid gap-x-column gap-y-12 md:grid-cols-[3fr_7fr]">
-                <div className="md:self-start md:top-[calc(var(--spacing-header)+2.5rem)] md:[@media(min-height:54rem)]:sticky">
-                    <SectionHeading>{brands.heading}</SectionHeading>
-                    <nav aria-label={brands.contents} className="mt-6 max-md:hidden">
-                        <ul>
-                            {brands.items.map(({ id, name }) => (
-                                <li key={id}>
-                                    <a
-                                        href={`#${id}`}
-                                        className="block py-1.5 text-surface/70 transition-colors duration-600 hover:text-surface"
-                                    >
-                                        {name}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                </div>
+            <SidebarLayout
+                sidebar={
+                    <>
+                        <SectionHeading>{brands.heading}</SectionHeading>
+                        <ContentsNav
+                            label={brands.contents}
+                            items={brands.items}
+                            className="mt-6 max-md:hidden"
+                        />
+                    </>
+                }
+            >
                 <div className="flex flex-col gap-16 max-md:hidden">
                     {brands.items.map(({ id, name, treatments }) => (
-                        <section
-                            key={id}
-                            id={id}
-                            aria-labelledby={`${id}-name`}
-                            className="scroll-mt-10"
-                        >
-                            <h3
-                                id={`${id}-name`}
-                                className="text-button font-normal tracking-[0.2em] text-balance uppercase"
-                            >
-                                {name}
-                            </h3>
+                        <ListGroup key={id} id={id} name={name}>
                             <TreatmentList
                                 treatments={treatments}
-                                className="mt-4 divide-y divide-surface/25 border-y border-surface/25"
+                                className="mt-4 divide-y divide-rule border-y border-rule"
                             />
-                        </section>
+                        </ListGroup>
                     ))}
                 </div>
                 <div className="md:hidden">
                     {brands.items.map(({ id, name, treatments }) => (
-                        <Accordion key={id} group="pielegnacja" title={name} tone="light">
+                        <Accordion key={id} name="pielegnacja" title={name}>
                             <TreatmentList treatments={treatments} compact />
                         </Accordion>
                     ))}
                 </div>
-            </div>
+            </SidebarLayout>
         </Section>
     )
 }
