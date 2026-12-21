@@ -175,6 +175,7 @@
     },
     "prices": {
         "heading": "Cennik",
+        "categories": "Kategorie zabiegów",
         "groups": [
             {
                 "id": "konsultacja",
