@@ -36,6 +36,15 @@
 }
 
 @layer base {
+    :root {
+        --screen-height: 100lvh;
+
+        /* iOS Safari shows the page below 100lvh, behind its floating toolbar. */
+        @supports (-webkit-touch-callout: none) {
+            --screen-height: calc(100lvh + 4rem);
+        }
+    }
+
     html {
         scroll-padding-top: var(--spacing-header);
     }
