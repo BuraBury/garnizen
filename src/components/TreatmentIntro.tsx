@@ -9,9 +9,10 @@ type Props = {
     lead: string
     paragraphs: string[]
     price?: string
+    cta?: string
 }
 
-export default function TreatmentIntro({ id, heading, lead, paragraphs, price }: Props) {
+export default function TreatmentIntro({ id, heading, lead, paragraphs, price, cta }: Props) {
     return (
         <section
             aria-labelledby={id}
@@ -37,7 +38,7 @@ export default function TreatmentIntro({ id, heading, lead, paragraphs, price }:
                                 <dd className="font-display text-3xl lining-nums">{price}</dd>
                             </dl>
                         )}
-                        <BookingLink className="mt-5 w-60" />
+                        <BookingLink className="mt-5 w-60">{cta}</BookingLink>
                     </>
                 }
             />
