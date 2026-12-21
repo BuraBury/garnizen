@@ -16,6 +16,7 @@
         "contact": "Kontakt"
     },
     "book": "Zarezerwuj rytuał",
+    "opensInNewTab": "(otwiera się w nowej karcie)",
     "home": {
         "title": "Garnizen | Justyna Połoczańska, Gdańsk",
         "description": "Miejsce, w którym wiedza spotyka się z uważnością, a troska o ciało staje się doświadczeniem."
@@ -273,6 +274,38 @@
                 ]
             }
         ]
+    },
+    "contact": {
+        "heading": "Kontakt",
+        "instagram": "Instagram: mohotherapy",
+        "facebook": "Facebook: MOHO Therapy",
+        "google": "Google: MOHO Therapy",
+        "phone": {
+            "label": "Telefon",
+            "value": "+48 797 51 51 05"
+        },
+        "email": {
+            "label": "E-mail",
+            "value": "mohotherapy@gmail.com"
+        },
+        "address": {
+            "label": "Adres",
+            "lines": ["ul. Mariana Kołodzieja", "80-180 Gdańsk"]
+        },
+        "policy": {
+            "heading": "Zasady rezerwacji",
+            "paragraphs": [
+                "Z troski o dobre relacje, z szacunku do mojej pracy i z myślą o osobach oczekujących na zabiegi informuję, że pacjent, który mimo potwierdzenia wizyty, nie skorzysta z umówionego terminu, bądź spóźni się więcej niż 15 minut, zobowiązany jest do uiszczenia pełnej kwoty za zaplanowaną, choć niewykorzystaną terapię.",
+                "Nowych klientów po ustaleniu terminu pierwszej wizyty proszę o wpłatę zaliczki w wysokości 100 zł. na wskazane niżej konto w ciągu 2 dni roboczych.",
+                "Rozumiem, że życie bywa nieprzewidywalne, a plany ulegają zmianie. W razie potrzeby zaliczka może zostać przeniesiona na inny termin lub zwrócona, o ile otrzymam informację o chęci przesunięcia lub rezygnacji co najmniej 24 godziny przed planowanym spotkaniem."
+            ],
+            "bank": {
+                "label": "Rachunek bankowy",
+                "number": "45 1140 2004 0000 3702 7571 9479",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano"
+            }
+        }
     },
     "notFound": {
         "title": "Nie ma takiej strony",
