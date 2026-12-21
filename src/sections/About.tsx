@@ -47,14 +47,11 @@ export default function About() {
                     </p>
                     <div className="mt-4 grid gap-12 max-md:order-2 md:col-span-2 md:mt-12">
                         {who.steps.map(({ title, text }) => (
-                            <div
-                                key={title}
-                                className="border-t border-hairline pt-8 md:grid md:grid-cols-2 md:gap-x-[clamp(2.5rem,6vw,6rem)]"
-                            >
-                                <h4 className="font-display text-2xl text-balance text-accent md:col-span-2 md:text-3xl">
+                            <div key={title} className="border-t border-hairline pt-8">
+                                <h4 className="font-display text-2xl text-balance text-accent md:text-3xl">
                                     {keepShortWords(title)}
                                 </h4>
-                                <p className="mt-4 font-normal text-pretty md:col-start-2 md:mt-6">
+                                <p className="mt-4 font-normal text-pretty">
                                     {keepShortWords(text)}
                                 </p>
                             </div>
