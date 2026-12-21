@@ -75,11 +75,13 @@
     }
 
     .burger-menu {
-        --menu-transition: 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+        --menu-duration: 0.8s;
+        --menu-transition: var(--menu-duration) cubic-bezier(0.45, 0, 0.2, 1);
         transition: --menu-open var(--menu-transition);
 
         &:has(dialog[open]) {
             --menu-open: 1;
+            --menu-duration: 0.45s;
         }
 
         dialog {
