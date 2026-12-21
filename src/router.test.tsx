@@ -58,6 +58,26 @@ it('opens the hirudotherapy page with its details and the contact section', asyn
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
+it('leads from the visceral therapy card to its page', async () => {
+    await renderAt('/')
+    const card = screen.getByRole('heading', { name: 'Terapia wisceralna' }).closest('li')!
+
+    expect(within(card).getByRole('link', { name: 'Więcej o zabiegu' })).toHaveAttribute(
+        'href',
+        '/terapia-wisceralna',
+    )
+})
+
+it('opens the visceral therapy page with its price, details and the contact section', async () => {
+    await renderAt('/terapia-wisceralna')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Terapia wisceralna' })).toBeVisible()
+    expect(screen.getByText('360 zł')).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Jak działa terapia?' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
 it('leads from an unknown address back to the home page', async () => {
     await renderAt('/nie-istnieje')
 
