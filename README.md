@@ -1,6 +1,6 @@
 # Garnizen
 
-The website of Garnizen, private beauty and body-therapy studio in Gdańsk. In Polish.
+The website of Garnizen, private beauty and body-therapy studio in Gdańsk, at [garnizen.com](https://garnizen.com). In Polish.
 
 Built with React, TypeScript, [TanStack Start](https://tanstack.com/start) and Tailwind CSS. Runs on Cloudflare Workers.
 
@@ -32,7 +32,7 @@ A new page is a new file in `src/routes`, named after its address: `src/routes/k
 
 ## Releasing
 
-Work lands on `dev`, and `main` only changes with a release. Cloudflare isn't connected yet. Once it is, every push to `main` goes live.
+Work lands on `dev`, and `main` only changes with a release. Every push to `main` goes live on [garnizen.com](https://garnizen.com): Cloudflare builds it and runs `npx wrangler deploy`, which uploads the Worker together with the prerendered pages.
 
 1. On a branch from `dev`, run `npm version <number> --no-git-tag-version` and merge it back.
 2. Open a pull request from `dev` into `main` and merge it once its check has passed.
