@@ -1,36 +1,29 @@
-import Header from '../components/Header.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentFacts from '../components/TreatmentFacts.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
+import { findPrice } from '../data/prices.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
-import Contact from '../sections/Contact.tsx'
+import PageLayout from './PageLayout.tsx'
 
 const { heading, priceName, lead, intro, effects, posture, indications, contraindications } =
     texts.visceralTherapy
 
 export default function VisceralTherapyPage() {
     return (
-        <>
-            <Header alwaysShowLogo />
-            <main>
-                <TreatmentIntro
-                    id="terapia-wisceralna"
-                    heading={heading}
-                    lead={lead}
-                    paragraphs={intro}
-                    priceName={priceName}
-                />
-                <TreatmentFacts id="dzialanie" {...effects} />
-                <Posture />
-                <TreatmentConditions
-                    indications={indications}
-                    contraindications={contraindications}
-                />
-                <Contact />
-            </main>
-        </>
+        <PageLayout alwaysShowLogo>
+            <TreatmentIntro
+                id="terapia-wisceralna"
+                heading={heading}
+                lead={lead}
+                paragraphs={intro}
+                price={findPrice(priceName)}
+            />
+            <TreatmentFacts id="dzialanie" {...effects} />
+            <Posture />
+            <TreatmentConditions indications={indications} contraindications={contraindications} />
+        </PageLayout>
     )
 }
 
@@ -48,12 +41,9 @@ function Posture() {
                         {keepShortWords(posture.text)}
                     </p>
                 </div>
-                <ul className="md:self-end">
+                <ul className="divide-y divide-surface/25 md:self-end">
                     {posture.items.map((item) => (
-                        <li
-                            key={item}
-                            className="rise border-t border-surface/25 py-4 font-normal text-pretty first:border-t-0 first:pt-0"
-                        >
+                        <li key={item} className="rise py-4 font-normal text-pretty first:pt-0">
                             {keepShortWords(item)}
                         </li>
                     ))}

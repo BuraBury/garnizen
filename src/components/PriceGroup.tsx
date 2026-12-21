@@ -1,9 +1,8 @@
+import type { PriceCategory } from '../data/prices.ts'
 import { keepShortWords } from '../lib/keepShortWords.ts'
-import PriceList, { type PriceItem } from './PriceList.tsx'
+import PriceList from './PriceList.tsx'
 
-export type Group = { id: string; name: string; note?: string; items: PriceItem[] }
-
-export default function PriceGroup({ id, name, note, items }: Group) {
+export default function PriceGroup({ id, name, note, items }: PriceCategory) {
     return (
         <section id={id} aria-labelledby={`${id}-name`} className="scroll-mt-10">
             <h3

@@ -1,36 +1,30 @@
-import Header from '../components/Header.tsx'
+import NumberBadge from '../components/NumberBadge.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentFacts from '../components/TreatmentFacts.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
+import { findPrice } from '../data/prices.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
-import Contact from '../sections/Contact.tsx'
+import PageLayout from './PageLayout.tsx'
 
 const { heading, lead, intro, saliva, indications, contraindications, aftercare } =
     texts.hirudotherapy
 
 export default function HirudotherapyPage() {
     return (
-        <>
-            <Header alwaysShowLogo />
-            <main>
-                <TreatmentIntro
-                    id="hirudoterapia"
-                    heading={heading}
-                    lead={lead}
-                    paragraphs={intro}
-                    priceName={heading}
-                />
-                <TreatmentFacts id="slina" {...saliva} />
-                <TreatmentConditions
-                    indications={indications}
-                    contraindications={contraindications}
-                />
-                <Aftercare />
-                <Contact />
-            </main>
-        </>
+        <PageLayout alwaysShowLogo>
+            <TreatmentIntro
+                id="hirudoterapia"
+                heading={heading}
+                lead={lead}
+                paragraphs={intro}
+                price={findPrice(heading)}
+            />
+            <TreatmentFacts id="slina" {...saliva} />
+            <TreatmentConditions indications={indications} contraindications={contraindications} />
+            <Aftercare />
+        </PageLayout>
     )
 }
 
@@ -39,7 +33,7 @@ function Aftercare() {
         <Section
             id="po-zabiegu"
             light
-            className="relative bg-card-linen px-gutter py-16 text-surface md:py-20"
+            className="bg-card-linen px-gutter py-16 text-surface md:py-20"
         >
             <div className="page-width">
                 <SectionHeading>{aftercare.heading}</SectionHeading>
@@ -49,12 +43,7 @@ function Aftercare() {
                             key={item}
                             className="rise mb-4 flex break-inside-avoid gap-5 last:mb-0"
                         >
-                            <span
-                                aria-hidden="true"
-                                className="grid size-10 shrink-0 place-items-center rounded-full border border-current font-display text-lg lining-nums"
-                            >
-                                {index + 1}
-                            </span>
+                            <NumberBadge number={index + 1} className="size-10 text-lg" />
                             <p className="pt-1.5 font-normal text-pretty">{keepShortWords(item)}</p>
                         </li>
                     ))}

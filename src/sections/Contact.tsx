@@ -27,7 +27,7 @@ export default function Contact() {
 
     return (
         <Section id="kontakt" className="relative bg-plum px-gutter py-section text-dusty-pink">
-            <Crown className="absolute inset-x-0 top-0 text-dusty-pink/30" />
+            <Crown className="text-dusty-pink/30" />
             <div className="page-width grid gap-x-column gap-y-12 md:grid-cols-[3fr_7fr]">
                 <div className="contents md:block">
                     <SectionHeading>{heading}</SectionHeading>
@@ -43,13 +43,9 @@ export default function Contact() {
                 </div>
                 <address className="grid gap-10 not-italic">
                     {rows.map(({ label, href, lines }) => (
-                        <ArrowLink
-                            key={label}
-                            href={href}
-                            className="rise first:border-t-0 [&:hover_svg]:text-accent"
-                        >
+                        <ArrowLink key={label} href={href} accent className="rise first:border-t-0">
                             <span className="grid gap-3 pt-3">
-                                <span className="text-xs tracking-[0.32em] uppercase">{label}</span>
+                                <span className="eyebrow">{label}</span>
                                 <span className="font-display text-3xl font-normal break-words text-porcelain md:text-4xl">
                                     {lines.map((line) => (
                                         <span key={line} className="block">
@@ -62,7 +58,7 @@ export default function Contact() {
                     ))}
                 </address>
                 <div className="rise grid gap-5 border-t-[1.5px] border-current pt-4 md:col-start-2 lg:col-span-2 lg:col-start-1">
-                    <h3 className="text-xs tracking-[0.32em] uppercase">{policy.heading}</h3>
+                    <h3 className="eyebrow">{policy.heading}</h3>
                     <div className="grid gap-5 lg:grid-cols-3 lg:gap-x-column">
                         {policy.paragraphs.map((paragraph) => (
                             <p key={paragraph} className="max-w-[60ch] font-normal text-pretty">
@@ -71,9 +67,7 @@ export default function Contact() {
                         ))}
                     </div>
                     <div className="mt-3 grid gap-2">
-                        <span className="text-xs tracking-[0.32em] uppercase">
-                            {policy.bank.label}
-                        </span>
+                        <span className="eyebrow">{policy.bank.label}</span>
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                             <span className="font-display text-2xl font-normal tabular-nums md:text-3xl">
                                 {policy.bank.number}
