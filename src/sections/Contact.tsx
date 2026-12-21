@@ -13,6 +13,17 @@ import { keepShortWords } from '../lib/keepShortWords.ts'
 const mapUrl = (lines: string[]) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`
 
+function breakAfterAt(line: string) {
+    const [user, domain] = line.split('@')
+    if (!domain) return line
+    return (
+        <>
+            {user}@<wbr />
+            {domain}
+        </>
+    )
+}
+
 export default function Contact() {
     const { heading, instagram, facebook, google, phone, email, address, policy } = texts.contact
     const rows = [
@@ -46,10 +57,10 @@ export default function Contact() {
                         <ArrowLink key={label} href={href} accent className="rise first:border-t-0">
                             <span className="grid gap-3 pt-3">
                                 <span className="eyebrow">{label}</span>
-                                <span className="font-display text-3xl font-normal break-words text-porcelain md:text-4xl">
+                                <span className="font-display text-3xl font-normal wrap-anywhere text-porcelain md:text-4xl">
                                     {lines.map((line) => (
                                         <span key={line} className="block">
-                                            {line}
+                                            {breakAfterAt(line)}
                                         </span>
                                     ))}
                                 </span>
