@@ -1,3 +1,4 @@
+import ArrowLink from '../components/ArrowLink.tsx'
 import Crown from '../components/Crown.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
@@ -24,6 +25,14 @@ export default function About() {
                         </SectionHeading>
                     }
                     text={lead}
+                    body={
+                        <ArrowLink
+                            href="#rezerwacja"
+                            className="mt-5 w-60 [&:hover_svg]:text-accent"
+                        >
+                            {texts.book}
+                        </ArrowLink>
+                    }
                 />
             </div>
             <div data-light className="relative isolate px-gutter py-section text-surface">

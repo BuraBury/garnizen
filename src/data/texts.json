@@ -47,6 +47,7 @@
     "treatments": {
         "heading": "Zabiegi",
         "question": "Której rzeczy najbardziej dzisiaj potrzebujesz?",
+        "more": "Więcej o zabiegu",
         "intro": [
             "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
             "Właśnie dlatego, że rozumiem, jak różne mogą być Twoje doświadczenia i potrzeby, nie proponuję Ci szablonowych rozwiązań. Moje terapie są jak podróże – dostosowane do Ciebie, zawsze we właściwym kierunku: prozdrowotne, upiększające i witalne.",
@@ -69,7 +70,6 @@
     },
     "prices": {
         "heading": "Cennik",
-        "categories": "Kategorie zabiegów",
         "groups": [
             {
                 "id": "konsultacja",
