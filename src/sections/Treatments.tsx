@@ -30,7 +30,7 @@ export default function Treatments() {
                     ))}
                     sticker={
                         <MirrorSticker
-                            href="#rezerwacja"
+                            href="#kontakt"
                             className="absolute -top-6 -right-2 md:top-auto md:-right-7 md:-bottom-10"
                         >
                             {texts.book}
