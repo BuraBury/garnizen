@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HirudoterapiaRouteImport } from './routes/hirudoterapia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HirudoterapiaRoute = HirudoterapiaRouteImport.update({
+  id: '/hirudoterapia',
+  path: '/hirudoterapia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hirudoterapia': typeof HirudoterapiaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hirudoterapia': typeof HirudoterapiaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hirudoterapia': typeof HirudoterapiaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/hirudoterapia'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/hirudoterapia'
+  id: '__root__' | '/' | '/hirudoterapia'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HirudoterapiaRoute: typeof HirudoterapiaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hirudoterapia': {
+      id: '/hirudoterapia'
+      path: '/hirudoterapia'
+      fullPath: '/hirudoterapia'
+      preLoaderRoute: typeof HirudoterapiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HirudoterapiaRoute: HirudoterapiaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

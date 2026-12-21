@@ -9,11 +9,12 @@ type Props = {
     number: number
     name: string
     description: string
+    href?: string
     look: string
     field?: GlowField
 }
 
-export default function TreatmentCard({ number, name, description, look, field }: Props) {
+export default function TreatmentCard({ number, name, description, href, look, field }: Props) {
     return (
         <li
             className={`relative isolate flex min-h-136 px-gutter py-10 md:py-14 [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-header ${look}`}
@@ -31,7 +32,9 @@ export default function TreatmentCard({ number, name, description, look, field }
                     <p className="mt-5 font-normal text-pretty md:mt-8">
                         {keepShortWords(description)}
                     </p>
-                    <ArrowLink className="mt-10 w-60 md:mt-auto">{texts.treatments.more}</ArrowLink>
+                    <ArrowLink href={href} className="mt-10 w-60 md:mt-auto">
+                        {texts.treatments.more}
+                    </ArrowLink>
                 </div>
                 <PhotoPlaceholder className="min-h-40 grow md:aspect-square md:max-w-108 md:basis-2/5 md:grow-0 md:self-start" />
             </div>
