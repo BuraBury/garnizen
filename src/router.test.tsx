@@ -112,6 +112,17 @@ it('opens the voucher page with its terms and the contact section', async () => 
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
+it.each(['/', '/voucher'])('shares %s with the logo on the plum link preview', async (path) => {
+    await renderAt(path)
+    const content = (property: string) =>
+        document.querySelector(`meta[property="${property}"]`)?.getAttribute('content')
+
+    expect(content('og:image')).toBe('https://garnizen.com/link-preview.jpg')
+    expect(content('og:image:width')).toBe('1200')
+    expect(content('og:image:height')).toBe('630')
+    expect(content('og:image:alt')).toBe('Garnizen — Justyna Połoczańska')
+})
+
 it('leads from an unknown address back to the home page', async () => {
     await renderAt('/nie-istnieje')
 
