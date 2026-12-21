@@ -1,13 +1,22 @@
+import type { GlowField } from '../data/glows.ts'
 import { keepShortWords } from '../lib/keepShortWords.ts'
-import { stillGradient } from '../lib/stillGradient.ts'
+import GrainGradient from './GrainGradient.tsx'
+import PhotoPlaceholder from './PhotoPlaceholder.tsx'
 
-type Props = { number: number; name: string; description: string; look: string }
+type Props = {
+    number: number
+    name: string
+    description: string
+    look: string
+    field?: GlowField
+}
 
-export default function TreatmentCard({ number, name, description, look }: Props) {
+export default function TreatmentCard({ number, name, description, look, field }: Props) {
     return (
         <li
-            className={`relative flex min-h-136 px-gutter py-10 md:py-14 [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-header ${look}`}
+            className={`relative isolate flex min-h-136 px-gutter py-10 md:py-14 [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-header ${look}`}
         >
+            {field && <GrainGradient field={field} />}
             <div className="page-width flex flex-col gap-8 md:flex-row md:justify-between md:gap-16">
                 <div className="md:max-w-md">
                     <span
@@ -21,11 +30,7 @@ export default function TreatmentCard({ number, name, description, look }: Props
                         {keepShortWords(description)}
                     </p>
                 </div>
-                <div
-                    aria-hidden="true"
-                    className="min-h-40 grow md:aspect-square md:max-w-108 md:basis-2/5 md:grow-0 md:self-start"
-                    style={{ background: stillGradient }}
-                />
+                <PhotoPlaceholder className="min-h-40 grow md:aspect-square md:max-w-108 md:basis-2/5 md:grow-0 md:self-start" />
             </div>
         </li>
     )
