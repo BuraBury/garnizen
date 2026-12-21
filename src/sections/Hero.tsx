@@ -10,7 +10,7 @@ export default function Hero() {
                 <div className="grid w-full grow place-items-center pb-[min(4.5rem,9svh)] motion-safe:animate-logo-in">
                     <Logo />
                 </div>
-                <ButtonLink href="#rezerwacja" className="motion-safe:animate-button-in">
+                <ButtonLink href="#kontakt" className="motion-safe:animate-button-in">
                     {texts.book}
                 </ButtonLink>
             </div>

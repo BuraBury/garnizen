@@ -16,7 +16,7 @@ export default function Prices() {
                         <span className="text-accent">{texts.prices.heading}</span>
                     </SectionHeading>
                     <ArrowLink
-                        href="#rezerwacja"
+                        href="#kontakt"
                         className="w-full [&:hover_svg]:text-accent max-md:order-last max-md:max-w-60 md:mt-10"
                     >
                         {texts.book}

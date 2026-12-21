@@ -26,10 +26,7 @@ export default function About() {
                     }
                     text={lead}
                     body={
-                        <ArrowLink
-                            href="#rezerwacja"
-                            className="mt-5 w-60 [&:hover_svg]:text-accent"
-                        >
+                        <ArrowLink href="#kontakt" className="mt-5 w-60 [&:hover_svg]:text-accent">
                             {texts.book}
                         </ArrowLink>
                     }
