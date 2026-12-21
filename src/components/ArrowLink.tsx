@@ -15,7 +15,7 @@ export default function ArrowLink({ href, className = '', children }: Props) {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.25"
-                className="size-7 shrink-0 transition-[rotate,color] duration-600 group-hover:rotate-45"
+                className="size-7 shrink-0 transition-[rotate,color] duration-200 group-hover:rotate-45"
             >
                 <path d="M6 18 18 6M8 6h10v10" />
             </svg>
