@@ -21,7 +21,7 @@ export default function Header({ alwaysShowLogo = false }: { alwaysShowLogo?: bo
             />
             <a
                 href="/#top"
-                className={`absolute left-[max(var(--spacing-gutter),calc(50%-36rem))] transition-[opacity,visibility] duration-500 ${logoPassed ? '' : 'invisible opacity-0'}`}
+                className={`absolute left-[max(var(--spacing-gutter),calc(50%-var(--container-page)/2))] transition-[opacity,visibility] duration-500 ${logoPassed ? '' : 'invisible opacity-0'}`}
             >
                 <img
                     src={signet}

@@ -1,6 +1,5 @@
+import type { PriceItem } from '../data/prices.ts'
 import { keepShortWords } from '../lib/keepShortWords.ts'
-
-export type PriceItem = { name: string; price: string; description?: string }
 
 type Props = { items: PriceItem[]; compact?: boolean; className?: string }
 

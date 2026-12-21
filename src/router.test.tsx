@@ -39,13 +39,16 @@ it('opens the home page with the logo, the booking link, the treatments and the 
     expect(screen.getByRole('region', { name: 'Cennik' })).toHaveAttribute('id', 'cennik')
 })
 
-it('leads from the hirudotherapy card to its page', async () => {
+it.each([
+    ['Hirudoterapia', '/hirudoterapia'],
+    ['Terapia wisceralna', '/terapia-wisceralna'],
+])('leads from the %s card to its page', async (name, href) => {
     await renderAt('/')
-    const card = screen.getByRole('heading', { name: 'Hirudoterapia' }).closest('li')!
+    const card = screen.getByRole('heading', { name }).closest('li')!
 
     expect(within(card).getByRole('link', { name: 'Więcej o zabiegu' })).toHaveAttribute(
         'href',
-        '/hirudoterapia',
+        href,
     )
 })
 
@@ -56,16 +59,6 @@ it('opens the hirudotherapy page with its details and the contact section', asyn
     expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Po zabiegu' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
-})
-
-it('leads from the visceral therapy card to its page', async () => {
-    await renderAt('/')
-    const card = screen.getByRole('heading', { name: 'Terapia wisceralna' }).closest('li')!
-
-    expect(within(card).getByRole('link', { name: 'Więcej o zabiegu' })).toHaveAttribute(
-        'href',
-        '/terapia-wisceralna',
-    )
 })
 
 it('opens the visceral therapy page with its price, details and the contact section', async () => {

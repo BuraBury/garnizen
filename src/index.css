@@ -100,6 +100,10 @@
     }
 }
 
+@utility eyebrow {
+    @apply text-xs tracking-[0.32em] uppercase;
+}
+
 @layer components {
     .page-width {
         @apply mx-auto w-full max-w-page;

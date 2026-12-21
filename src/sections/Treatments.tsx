@@ -18,7 +18,7 @@ export default function Treatments() {
 
     return (
         <Section id="zabiegi" light className="relative bg-foreground text-surface">
-            <Crown className="absolute inset-x-0 top-0 text-card-linen" />
+            <Crown className="text-card-linen" />
             <div className="px-gutter py-section">
                 <PhotoIntro
                     heading={<SectionHeading>{heading}</SectionHeading>}
