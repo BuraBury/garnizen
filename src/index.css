@@ -27,6 +27,10 @@
     --spacing-header: 4.75rem;
     --spacing-section: 7rem;
     --spacing-column: clamp(2.5rem, 6vw, 6rem);
+    /* From inside .page-width to the screen edge; needs an @container that spans the gutter. */
+    --spacing-bleed: calc(
+        (100cqw - min(100cqw, var(--container-page))) / 2 + var(--spacing-gutter)
+    );
     --container-page: 72rem;
     --radius-button: 0.625rem;
     --shadow-button: inset 0 1px 0 rgb(232 223 209 / 28%), 0 8px 32px rgb(23 22 21 / 25%);
