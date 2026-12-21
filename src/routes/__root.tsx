@@ -5,6 +5,7 @@ import '@fontsource/cormorant-garamond/400.css'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { heroField } from '../data/glows.ts'
+import { siteUrl } from '../data/links.ts'
 import texts from '../data/texts.json'
 import '../index.css'
 import NotFoundPage from '../pages/NotFoundPage.tsx'
@@ -27,6 +28,12 @@ export const Route = createRootRoute({
             { property: 'og:type', content: 'website' },
             { property: 'og:site_name', content: texts.brand.short },
             { property: 'og:locale', content: 'pl_PL' },
+            { property: 'og:image', content: `${siteUrl}/link-preview.jpg` },
+            { property: 'og:image:type', content: 'image/jpeg' },
+            { property: 'og:image:width', content: '1200' },
+            { property: 'og:image:height', content: '630' },
+            { property: 'og:image:alt', content: texts.brand.full },
+            { name: 'twitter:card', content: 'summary_large_image' },
             { title: `${texts.notFound.title} | ${texts.brand.short}` },
         ],
         links: [
