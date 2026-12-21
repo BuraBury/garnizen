@@ -1,4 +1,6 @@
 import Crown from '../components/Crown.tsx'
+import MirrorSticker from '../components/MirrorSticker.tsx'
+import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import { oliveField } from '../data/glows.ts'
@@ -18,17 +20,23 @@ export default function Treatments() {
         <Section id="zabiegi" light className="relative bg-foreground text-surface">
             <Crown className="absolute inset-x-0 top-0 text-card-linen" />
             <div className="px-gutter py-section">
-                <div className="page-width grid gap-x-column gap-y-8 md:grid-cols-[3fr_7fr]">
-                    <SectionHeading>{heading}</SectionHeading>
-                    <div className="flex max-w-[60ch] flex-col gap-5 font-normal text-pretty">
-                        <p className="font-display text-3xl text-balance md:text-4xl">
-                            {keepShortWords(question)}
+                <PhotoIntro
+                    heading={<SectionHeading>{heading}</SectionHeading>}
+                    text={question}
+                    body={intro.map((paragraph) => (
+                        <p key={paragraph} className="font-normal text-pretty">
+                            {keepShortWords(paragraph)}
                         </p>
-                        {intro.map((paragraph) => (
-                            <p key={paragraph}>{keepShortWords(paragraph)}</p>
-                        ))}
-                    </div>
-                </div>
+                    ))}
+                    sticker={
+                        <MirrorSticker
+                            href="#rezerwacja"
+                            className="absolute -top-6 -right-2 md:top-auto md:-right-7 md:-bottom-10"
+                        >
+                            {texts.book}
+                        </MirrorSticker>
+                    }
+                />
             </div>
             <ol>
                 {items.map((item, index) => (
