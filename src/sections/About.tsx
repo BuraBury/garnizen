@@ -1,10 +1,8 @@
 import ArrowLink from '../components/ArrowLink.tsx'
 import BookingLink from '../components/BookingLink.tsx'
-import Crown from '../components/Crown.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
-import StudioPhoto from '../components/StudioPhoto.tsx'
 import { creamField } from '../data/glows.ts'
 import { instagramUrl } from '../data/links.ts'
 import texts from '../data/texts.json'
@@ -15,23 +13,20 @@ export default function About() {
     const { heading, subtitle, lead, credo, who, collaboration } = texts.about
 
     return (
-        <Section id="o-gabinecie" className="relative">
-            <Crown className="text-hairline" />
-            <div className="@container px-gutter py-section">
-                <PhotoIntro
-                    heading={
-                        <SectionHeading>
-                            <span className="text-accent">{heading}</span>
-                            <span className="mt-6 block font-sans text-base tracking-[0.32em] uppercase md:text-lg">
-                                {subtitle}
-                            </span>
-                        </SectionHeading>
-                    }
-                    text={lead}
-                    photo={<StudioPhoto />}
-                    body={<BookingLink className="mt-5 w-60" />}
-                />
-            </div>
+        <Section id="o-gabinecie">
+            <PhotoIntro
+                heading={
+                    <SectionHeading>
+                        <span className="text-accent">{heading}</span>
+                        <span className="mt-6 block font-sans text-base tracking-[0.32em] uppercase md:text-lg">
+                            {subtitle}
+                        </span>
+                    </SectionHeading>
+                }
+                lead={lead}
+            >
+                <BookingLink className="mt-5 w-60" />
+            </PhotoIntro>
             <div data-light className="relative isolate px-gutter py-section text-surface">
                 <GrainGradient field={creamField} />
                 <p
@@ -45,22 +40,17 @@ export default function About() {
                     ))}
                 </p>
             </div>
-            <div id="o-mnie" className="relative">
-                <Crown className="text-hairline" />
-                <div className="@container px-gutter py-section">
-                    <PhotoIntro
-                        heading={
-                            <h3 className="font-display text-display text-accent">{who.heading}</h3>
-                        }
-                        text={who.intro}
-                        photo={<StudioPhoto />}
-                        body={
-                            <ArrowLink href={instagramUrl} newTab accent className="mt-5 w-60">
-                                {who.follow}
-                            </ArrowLink>
-                        }
-                    />
-                </div>
+            <div id="o-mnie">
+                <PhotoIntro
+                    heading={
+                        <h3 className="font-display text-display text-accent">{who.heading}</h3>
+                    }
+                    lead={who.intro}
+                >
+                    <ArrowLink href={instagramUrl} newTab accent className="mt-5 w-60">
+                        {who.follow}
+                    </ArrowLink>
+                </PhotoIntro>
                 <div className="px-gutter py-section">
                     <div className="page-width grid gap-12">
                         {who.steps.map(({ title, text }) => (
