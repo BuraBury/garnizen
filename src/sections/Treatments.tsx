@@ -2,6 +2,7 @@ import Crown from '../components/Crown.tsx'
 import MirrorSticker from '../components/MirrorSticker.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
+import StudioPhoto from '../components/StudioPhoto.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import { oliveField } from '../data/glows.ts'
 import texts from '../data/texts.json'
@@ -19,10 +20,11 @@ export default function Treatments() {
     return (
         <Section id="zabiegi" light className="relative bg-foreground text-surface">
             <Crown className="text-card-linen" />
-            <div className="px-gutter py-section">
+            <div className="@container px-gutter py-section">
                 <PhotoIntro
                     heading={<SectionHeading>{heading}</SectionHeading>}
                     text={question}
+                    photo={<StudioPhoto />}
                     body={intro.map((paragraph) => (
                         <p key={paragraph} className="font-normal text-pretty">
                             {keepShortWords(paragraph)}
@@ -31,7 +33,7 @@ export default function Treatments() {
                     sticker={
                         <MirrorSticker
                             href="#kontakt"
-                            className="absolute -top-6 -right-2 md:top-auto md:-right-7 md:-bottom-10"
+                            className="absolute -top-6 right-gutter xl:top-auto xl:-right-11 xl:bottom-4"
                         >
                             {texts.book}
                         </MirrorSticker>

@@ -1,16 +1,18 @@
-import studioRoom from '../assets/studio-room.jpg'
+import ArrowLink from '../components/ArrowLink.tsx'
 import BookingLink from '../components/BookingLink.tsx'
 import Crown from '../components/Crown.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
+import StudioPhoto from '../components/StudioPhoto.tsx'
 import { creamField } from '../data/glows.ts'
+import { instagramUrl } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import { revealOnView } from '../lib/revealOnView.ts'
 
 export default function About() {
-    const { heading, subtitle, photoAlt, lead, credo, who, collaboration } = texts.about
+    const { heading, subtitle, lead, credo, who, collaboration } = texts.about
 
     return (
         <Section id="o-gabinecie" className="relative">
@@ -26,16 +28,7 @@ export default function About() {
                         </SectionHeading>
                     }
                     text={lead}
-                    layout="landscape"
-                    photo={
-                        <img
-                            src={studioRoom}
-                            alt={photoAlt}
-                            width={1581}
-                            height={995}
-                            className="h-auto w-full"
-                        />
-                    }
+                    photo={<StudioPhoto />}
                     body={<BookingLink className="mt-5 w-60" />}
                 />
             </div>
@@ -52,16 +45,24 @@ export default function About() {
                     ))}
                 </p>
             </div>
-            <div id="o-mnie" className="relative @container px-gutter py-section">
+            <div id="o-mnie" className="relative">
                 <Crown className="text-hairline" />
-                <PhotoIntro
-                    heading={
-                        <h3 className="font-display text-display text-accent">{who.heading}</h3>
-                    }
-                    text={who.intro}
-                    layout="portrait"
-                >
-                    <div className="grid gap-12">
+                <div className="@container px-gutter py-section">
+                    <PhotoIntro
+                        heading={
+                            <h3 className="font-display text-display text-accent">{who.heading}</h3>
+                        }
+                        text={who.intro}
+                        photo={<StudioPhoto />}
+                        body={
+                            <ArrowLink href={instagramUrl} newTab accent className="mt-5 w-60">
+                                {who.follow}
+                            </ArrowLink>
+                        }
+                    />
+                </div>
+                <div className="px-gutter py-section">
+                    <div className="page-width grid gap-12">
                         {who.steps.map(({ title, text }) => (
                             <div key={title} className="rise border-t border-hairline pt-8">
                                 <h4 className="font-display text-2xl text-balance text-accent md:text-3xl">
@@ -73,7 +74,7 @@ export default function About() {
                             </div>
                         ))}
                     </div>
-                </PhotoIntro>
+                </div>
             </div>
             <div className="px-gutter pb-section">
                 <div

@@ -4,6 +4,7 @@ import Crown from '../components/Crown.tsx'
 import ListGroup from '../components/ListGroup.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SidebarLayout from '../components/SidebarLayout.tsx'
+import StudioPhoto from '../components/StudioPhoto.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
 import texts from '../data/texts.json'
@@ -17,7 +18,13 @@ type Treatment = { name: string; text: string }
 export default function SkincarePage() {
     return (
         <PageLayout alwaysShowLogo>
-            <TreatmentIntro id="pielegnacja" heading={heading} lead={lead} paragraphs={intro} />
+            <TreatmentIntro
+                id="pielegnacja"
+                heading={heading}
+                lead={lead}
+                paragraphs={intro}
+                photo={<StudioPhoto />}
+            />
             <Brands />
             <TreatmentConditions contraindications={contraindications} />
         </PageLayout>
