@@ -21,7 +21,7 @@ export default function CopyButton({ text, label, doneLabel }: Props) {
         <button
             type="button"
             onClick={copy}
-            className="eyebrow flex cursor-pointer items-center gap-2 transition-colors duration-600 hover:text-accent"
+            className="eyebrow flex cursor-pointer items-center gap-2 transition-colors duration-600 hover:text-accent hover:duration-100"
         >
             <Icon strokeWidth="1.25" className="size-5 shrink-0">
                 {copied ? (

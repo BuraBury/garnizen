@@ -33,7 +33,7 @@ export default function MirrorSticker({ href, tone = 'light', className = '', ch
     return (
         <a
             href={href}
-            className={`@container grid w-36 rotate-8 place-items-center drop-shadow-[0_10px_18px_rgb(72_28_29/18%)] transition-transform duration-600 hover:rotate-3 md:w-44 ${tones[tone]} ${className}`}
+            className={`@container grid w-36 rotate-8 place-items-center transition-transform duration-600 hover:rotate-3 hover:duration-100 md:w-44 ${tones[tone]} ${className}`}
         >
             <svg
                 aria-hidden="true"
