@@ -1,11 +1,9 @@
-import Crown from '../components/Crown.tsx'
 import MirrorSticker from '../components/MirrorSticker.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import { oliveField } from '../data/glows.ts'
 import texts from '../data/texts.json'
-import { keepShortWords } from '../lib/keepShortWords.ts'
 
 const cardLooks = [
     { look: 'bg-card-linen' },
@@ -17,27 +15,21 @@ export default function Treatments() {
     const { heading, question, intro, items } = texts.treatments
 
     return (
-        <Section id="zabiegi" light className="relative bg-foreground text-surface">
-            <Crown className="text-card-linen" />
-            <div className="px-gutter py-section">
-                <PhotoIntro
-                    heading={<SectionHeading>{heading}</SectionHeading>}
-                    text={question}
-                    body={intro.map((paragraph) => (
-                        <p key={paragraph} className="font-normal text-pretty">
-                            {keepShortWords(paragraph)}
-                        </p>
-                    ))}
-                    sticker={
-                        <MirrorSticker
-                            href="#kontakt"
-                            className="absolute -top-6 -right-2 md:top-auto md:-right-7 md:-bottom-10"
-                        >
-                            {texts.book}
-                        </MirrorSticker>
-                    }
-                />
-            </div>
+        <Section id="zabiegi" light className="bg-foreground text-surface">
+            <PhotoIntro
+                heading={<SectionHeading>{heading}</SectionHeading>}
+                lead={question}
+                paragraphs={intro}
+                crownClassName="text-card-linen"
+                sticker={
+                    <MirrorSticker
+                        href="#kontakt"
+                        className="absolute -top-6 right-gutter xl:top-auto xl:-right-11 xl:bottom-4"
+                    >
+                        {texts.book}
+                    </MirrorSticker>
+                }
+            />
             <ol>
                 {items.map((item, index) => (
                     <TreatmentCard

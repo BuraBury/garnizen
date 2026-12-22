@@ -1,15 +1,31 @@
 import type { ReactNode } from 'react'
+import texts from '../data/texts.json'
 import Icon from './icons/Icon.tsx'
 
-type Props = { href?: string; accent?: boolean; className?: string; children: ReactNode }
+type Props = {
+    href?: string
+    newTab?: boolean
+    accent?: boolean
+    className?: string
+    children: ReactNode
+}
 
-export default function ArrowLink({ href, accent = false, className = '', children }: Props) {
+export default function ArrowLink({
+    href,
+    newTab = false,
+    accent = false,
+    className = '',
+    children,
+}: Props) {
     return (
         <a
             href={href}
+            target={newTab ? '_blank' : undefined}
+            rel={newTab ? 'noreferrer' : undefined}
             className={`group flex items-end justify-between gap-4 border-t-[1.5px] border-current pt-1.5 text-sm font-normal ${className}`}
         >
             {children}
+            {newTab && <span className="sr-only"> {texts.opensInNewTab}</span>}
             <Icon
                 strokeWidth="1.25"
                 className={`size-7 shrink-0 transition-[rotate,color] duration-200 group-hover:rotate-45 ${accent ? 'group-hover:text-accent' : ''}`}
