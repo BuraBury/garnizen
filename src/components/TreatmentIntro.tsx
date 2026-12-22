@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import BookingLink from './BookingLink.tsx'
 import Crown from './Crown.tsx'
 import PhotoIntro from './PhotoIntro.tsx'
+import StudioPhoto from './StudioPhoto.tsx'
 
 type Props = {
     id: string
@@ -12,18 +12,9 @@ type Props = {
     paragraphs: string[]
     price?: string
     cta?: string
-    photo?: ReactNode
 }
 
-export default function TreatmentIntro({
-    id,
-    heading,
-    lead,
-    paragraphs,
-    price,
-    cta,
-    photo,
-}: Props) {
+export default function TreatmentIntro({ id, heading, lead, paragraphs, price, cta }: Props) {
     return (
         <section aria-labelledby={id} className="bg-surface pt-header">
             <div className="relative @container px-gutter py-section">
@@ -35,7 +26,7 @@ export default function TreatmentIntro({
                         </h1>
                     }
                     text={lead}
-                    photo={photo}
+                    photo={<StudioPhoto />}
                     body={
                         <>
                             {paragraphs.map((paragraph) => (
@@ -49,9 +40,7 @@ export default function TreatmentIntro({
                                     <dd className="font-display text-3xl lining-nums">{price}</dd>
                                 </dl>
                             )}
-                            <BookingLink className={`mt-5 w-60 ${photo ? 'xl:mb-16' : ''}`}>
-                                {cta}
-                            </BookingLink>
+                            <BookingLink className="mt-5 w-60 xl:mb-16">{cta}</BookingLink>
                         </>
                     }
                 />

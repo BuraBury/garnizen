@@ -1,5 +1,4 @@
 import { Section, SectionHeading } from '../components/Section.tsx'
-import StudioPhoto from '../components/StudioPhoto.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentFacts from '../components/TreatmentFacts.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
@@ -19,7 +18,6 @@ export default function VisceralTherapyPage() {
                 heading={heading}
                 lead={lead}
                 paragraphs={intro}
-                photo={<StudioPhoto />}
                 price={findPrice(priceName)}
             />
             <TreatmentFacts id="dzialanie" {...effects} />
