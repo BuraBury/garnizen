@@ -3,6 +3,7 @@
         "short": "Garnizen",
         "full": "Garnizen — Justyna Połoczańska"
     },
+    "city": "Gdańsk",
     "signOff": "Gdańsk · Garnizen · Twój Zen",
     "menu": {
         "label": "Menu",
@@ -619,6 +620,45 @@
                 ]
             }
         ]
+    },
+    "contactTeaser": {
+        "heading": "Porozmawiajmy",
+        "text": "Masz pytanie albo chcesz umówić wizytę? Napisz do mnie.",
+        "cta": "Napisz"
+    },
+    "contactForm": {
+        "title": "Napisz do mnie | Garnizen, Gdańsk",
+        "description": "Napisz do gabinetu Garnizen w Gdańsku: zapytaj o zabieg, termin albo voucher.",
+        "heading": "Napisz do mnie",
+        "lead": "Zapytaj o zabieg, termin albo voucher.",
+        "fields": {
+            "message": "Wiadomość",
+            "name": "Imię i nazwisko",
+            "email": "E-mail",
+            "phone": "Telefon"
+        },
+        "optional": "(opcjonalnie)",
+        "errors": {
+            "message": "Napisz wiadomość",
+            "messageTooLong": {
+                "one": "Skróć wiadomość o {count} znak",
+                "few": "Skróć wiadomość o {count} znaki",
+                "many": "Skróć wiadomość o {count} znaków"
+            },
+            "name": "Podaj imię i nazwisko",
+            "email": "Podaj adres e-mail",
+            "invalidEmail": "Sprawdź adres e-mail, np. anna@poczta.pl"
+        },
+        "charactersLeft": "Pozostało znaków:",
+        "privacy": "Użyję tych danych tylko po to, żeby Ci odpowiedzieć.",
+        "send": "Wyślij",
+        "sending": "Wysyłam…",
+        "failed": "Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń:",
+        "sent": {
+            "heading": "Dziękuję za wiadomość",
+            "text": "Odpiszę na podany adres e-mail.",
+            "back": "Powrót"
+        }
     },
     "contact": {
         "heading": "Kontakt",

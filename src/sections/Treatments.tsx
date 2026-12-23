@@ -3,6 +3,7 @@ import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import { oliveField } from '../data/glows.ts'
+import { contactHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 
 const cardLooks = [
@@ -23,7 +24,7 @@ export default function Treatments() {
                 crownClassName="text-card-linen"
                 sticker={
                     <MirrorSticker
-                        href="#kontakt"
+                        href={contactHref}
                         className="absolute -top-6 right-gutter xl:top-auto xl:-right-11 xl:bottom-4"
                     >
                         {texts.book}

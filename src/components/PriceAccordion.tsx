@@ -5,7 +5,7 @@ import PriceList from './PriceList.tsx'
 
 export default function PriceAccordion({ name, note, items }: PriceCategory) {
     return (
-        <Accordion name="cennik" title={name}>
+        <Accordion name="prices" title={name}>
             {note && <p className="text-foreground-muted">{keepShortWords(note)}</p>}
             <PriceList items={items} compact className={note ? 'mt-4' : undefined} />
         </Accordion>

@@ -13,17 +13,6 @@ import { keepShortWords } from '../lib/keepShortWords.ts'
 const mapUrl = (lines: string[]) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`
 
-function breakAfterAt(line: string) {
-    const [user, domain] = line.split('@')
-    if (!domain) return line
-    return (
-        <>
-            {user}@<wbr />
-            {domain}
-        </>
-    )
-}
-
 export default function Contact() {
     const { heading, instagram, facebook, google, phone, email, address, policy } = texts.contact
     const rows = [
@@ -37,7 +26,10 @@ export default function Contact() {
     ]
 
     return (
-        <Section id="kontakt" className="relative bg-plum px-gutter py-section text-dusty-pink">
+        <Section
+            id="kontakt"
+            className="relative bg-plum px-gutter py-section text-dusty-pink max-md:pt-20"
+        >
             <Crown className="text-dusty-pink/30" />
             <div className="page-width grid gap-x-column gap-y-12 md:grid-cols-[3fr_7fr]">
                 <div className="contents md:block">
@@ -52,15 +44,20 @@ export default function Contact() {
                         <SocialLink href={googleUrl} label={google} icon={<GoogleIcon />} />
                     </div>
                 </div>
-                <address className="grid gap-10 not-italic">
+                <address className="grid gap-10 not-italic max-md:-mt-12">
                     {rows.map(({ label, href, lines }) => (
-                        <ArrowLink key={label} href={href} accent className="rise first:border-t-0">
-                            <span className="grid gap-3 pt-3">
+                        <ArrowLink
+                            key={label}
+                            href={href}
+                            accent
+                            className="rise first:border-t-0 max-md:first:animate-none"
+                        >
+                            <span className="grid gap-2 pt-3 md:gap-3">
                                 <span className="eyebrow">{label}</span>
-                                <span className="font-display text-3xl font-normal wrap-anywhere text-porcelain md:text-4xl">
+                                <span className="font-display text-[clamp(1.25rem,7vw,1.875rem)]/[1.2] font-normal whitespace-nowrap text-porcelain md:text-4xl">
                                     {lines.map((line) => (
                                         <span key={line} className="block">
-                                            {breakAfterAt(line)}
+                                            {line}
                                         </span>
                                     ))}
                                 </span>

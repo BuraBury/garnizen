@@ -56,7 +56,7 @@ function Brands() {
                 </div>
                 <div className="md:hidden">
                     {brands.items.map(({ id, name, treatments }) => (
-                        <Accordion key={id} name="pielegnacja" title={name}>
+                        <Accordion key={id} name="skincare" title={name}>
                             <TreatmentList treatments={treatments} compact />
                         </Accordion>
                     ))}
