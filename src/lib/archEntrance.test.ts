@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { openArchOnArrival, skipArchOnTheWayTo } from './archEntrance.ts'
 
 const screenHeight = 800
+const timeToSettle = 200
 
 let stage: HTMLElement
 let stopWatching: (() => void) | undefined
@@ -12,6 +13,7 @@ function place(element: Element, top: number, bottom: number) {
 
 function scrollStageTo(top: number) {
     place(stage, top, top + screenHeight)
+    vi.stubGlobal('scrollY', screenHeight - top)
     dispatchEvent(new Event('scroll'))
 }
 
@@ -23,11 +25,11 @@ function loadPageWithStageAt(top: number) {
 
 beforeEach(() => {
     vi.useFakeTimers()
-    vi.stubGlobal('innerHeight', screenHeight)
     vi.stubGlobal('scrollBy', vi.fn())
+    vi.stubGlobal('matchMedia', () => ({ matches: false }))
 
     document.body.innerHTML =
-        '<div id="top"></div><div class="arch-stage"></div><p id="cennik"></p>'
+        '<div id="top"></div><div id="hero"><a href="#cennik" data-plays-arch></a></div><div class="arch-stage"></div><p id="cennik"></p>'
     stage = document.querySelector('.arch-stage')!
     stage.getAnimations = () => []
     place(document.getElementById('top')!, 0, 100)
@@ -35,15 +37,55 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+    Reflect.deleteProperty(document.body, 'getBoundingClientRect')
     stopWatching?.()
     vi.unstubAllGlobals()
     vi.useRealTimers()
 })
 
-it('stays closed until the section fills the screen', () => {
+it('waits until the page starts to scroll', () => {
     loadPageWithStageAt(800)
-    scrollStageTo(60)
+    scrollStageTo(795)
     expect(stage.dataset.arch).toBe('closed')
+})
+
+it('plays as soon as the page scrolls, and takes it to the section', () => {
+    loadPageWithStageAt(800)
+    scrollStageTo(760)
+    expect(stage.dataset.arch).toBe('opening')
+    expect(scrollBy).toHaveBeenCalledWith({ top: 760, behavior: 'instant' })
+})
+
+it('plays on the first wheel turn over the hero, instead of scrolling', () => {
+    loadPageWithStageAt(800)
+    const wheel = new WheelEvent('wheel', { deltaY: 10, bubbles: true, cancelable: true })
+    document.getElementById('hero')!.dispatchEvent(wheel)
+    expect(wheel.defaultPrevented).toBe(true)
+    expect(stage.dataset.arch).toBe('opening')
+})
+
+it('plays on a click on the logo, instead of gliding there', () => {
+    loadPageWithStageAt(800)
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+    document.querySelector('[data-plays-arch]')!.dispatchEvent(click)
+    expect(click.defaultPrevented).toBe(true)
+    expect(stage.dataset.arch).toBe('opening')
+})
+
+it('leaves scrolling up and scrolling elsewhere alone', () => {
+    loadPageWithStageAt(800)
+    const up = new WheelEvent('wheel', { deltaY: -10, bubbles: true, cancelable: true })
+    const elsewhere = new WheelEvent('wheel', { deltaY: 10, bubbles: true, cancelable: true })
+    document.getElementById('hero')!.dispatchEvent(up)
+    document.getElementById('top')!.dispatchEvent(elsewhere)
+    expect(up.defaultPrevented || elsewhere.defaultPrevented).toBe(false)
+    expect(stage.dataset.arch).toBe('closed')
+})
+
+it('never closes for visitors who prefer reduced motion', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    loadPageWithStageAt(800)
+    expect(stage.dataset.arch).toBeUndefined()
 })
 
 it('opens once the section fills the screen, and is done when its animations are', async () => {
@@ -56,7 +98,20 @@ it('opens once the section fills the screen, and is done when its animations are
     expect(stage.dataset.arch).toBe('opening')
 
     finish()
-    await vi.advanceTimersByTimeAsync(0)
+    await vi.advanceTimersByTimeAsync(timeToSettle)
+    expect(stage.dataset.arch).toBeUndefined()
+})
+
+it('stays pinned until the page has stopped scrolling', async () => {
+    let entranceTop = -120
+    document.body.getBoundingClientRect = () => ({ top: entranceTop }) as DOMRect
+    loadPageWithStageAt(800)
+    scrollStageTo(0)
+    await vi.advanceTimersByTimeAsync(timeToSettle)
+    expect(stage.dataset.arch).toBe('opening')
+
+    entranceTop = 0
+    await vi.advanceTimersByTimeAsync(timeToSettle)
     expect(stage.dataset.arch).toBeUndefined()
 })
 
@@ -64,7 +119,7 @@ it('is done when an animation is cancelled', async () => {
     stage.getAnimations = () => [{ finished: Promise.reject(new Error()) } as unknown as Animation]
     loadPageWithStageAt(800)
     scrollStageTo(0)
-    await vi.advanceTimersByTimeAsync(0)
+    await vi.advanceTimersByTimeAsync(timeToSettle)
     expect(stage.dataset.arch).toBeUndefined()
 })
 

@@ -21,10 +21,10 @@ export default function Hero() {
                         <span key={text}>{text}</span>
                     ))}
                 </p>
-                <div className="grid grow place-items-center motion-safe:animate-logo-in">
+                <div className="hero-logo grid grow place-items-center motion-safe:animate-logo-in">
                     <Logo />
                 </div>
-                <footer className={`relative grid grid-cols-[1fr_auto_1fr] ${label}`}>
+                <footer className={`relative mt-auto grid grid-cols-[1fr_auto_1fr] ${label}`}>
                     <ScrollHint />
                     {signOff.map((text) => (
                         <span key={text} className="last:text-right">

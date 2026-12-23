@@ -24,7 +24,7 @@ export default function AboutMeIntro({ className }: { className: string }) {
                     <p className="text-sm font-normal tracking-[0.32em] text-accent uppercase">
                         {name}
                     </p>
-                    <h3 className="about-me-title font-display text-copper">{heading}</h3>
+                    <h3 className="about-me-title font-display">{heading}</h3>
                     <div className="about-me-body">
                         <p className="about-me-lead font-display text-pretty">
                             {keepShortWords(lead)}

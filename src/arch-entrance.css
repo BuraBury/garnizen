@@ -1,14 +1,14 @@
 .arch-entrance {
     position: relative;
-    height: 100svh;
+    height: var(--screen-height);
 }
 
-/* Short, so the header turns to glass before the text scrolls under it. */
-.arch-clear-header {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 8svh;
+@variant arch {
+    .hero-logo {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 100svh;
+    }
 }
 
 .arch-stage {
@@ -16,11 +16,13 @@
     --photo-height: max(108cqh, 68cqw);
     --photo-width: calc(var(--photo-height) * 1.589);
     --room-edge: 43cqw;
+    --text-top: calc(var(--photo-height) * 0.1285 + 4.5cqh);
+    --logo-gap: 2.5cqh;
     --text-left: max(var(--spacing-gutter), calc(50cqw - var(--container-page) / 2));
 
     position: sticky;
     top: 0;
-    height: 100svh;
+    height: var(--screen-height);
     overflow: hidden;
     container-type: size;
 }
@@ -29,7 +31,7 @@
     position: absolute;
     top: calc(var(--photo-height) * 0.0713);
     left: 0;
-    width: 100%;
+    width: 100cqw;
     height: calc(var(--photo-height) * 0.0561);
 }
 
@@ -41,12 +43,7 @@
     background: var(--color-surface);
 }
 
-.arch-panel-content {
-    width: 100cqw;
-    height: 100%;
-}
-
-/* A wall around an arched hole. It opens by scaling, which needs no repainting. */
+/* A wall around an arched hole. It moves by scaling, which needs no repainting. */
 .arch-wall {
     display: none;
     position: absolute;
@@ -54,12 +51,11 @@
     border-radius: 19cqw 19cqw 0 0;
     box-shadow: 0 0 0 100cqmax var(--color-surface);
     transform-origin: 50% 59cqh;
-    scale: 4.5;
 }
 
-.arch-wall-cornice {
-    display: none;
-    opacity: 0;
+.arch-scene {
+    position: absolute;
+    inset: 0;
 }
 
 .arch-room {
@@ -69,7 +65,6 @@
     width: var(--photo-width);
     max-width: none;
     height: var(--photo-height);
-    transform-origin: top;
 }
 
 .arch-shade-menu {
@@ -77,18 +72,6 @@
     inset: 0 0 auto;
     height: calc(var(--photo-height) * 0.1285);
     background: linear-gradient(rgb(23 22 21 / 70%), rgb(23 22 21 / 45%) 50%, transparent);
-}
-
-.arch-shade-title {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        rgb(23 22 21 / 20%),
-        rgb(23 22 21 / 55%) 36%,
-        rgb(23 22 21 / 45%) 58%,
-        transparent 80%
-    );
-    opacity: 0;
 }
 
 .arch-shade-edge {
@@ -102,18 +85,14 @@
 
 .arch-text {
     position: absolute;
-    top: calc(var(--photo-height) * 0.1285 + 4.5cqh);
+    top: var(--text-top);
     left: var(--text-left);
     width: min(26.25rem, calc(var(--room-edge) - var(--text-left) - 1.5rem));
 }
 
-.arch-title {
-    width: fit-content;
-    margin-left: -0.04em;
-    font-size: min(12.8cqw, 20cqh);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
+.arch-logo {
+    width: var(--spacing-logo);
+    margin-top: var(--logo-gap);
 }
 
 .arch-body {
@@ -140,104 +119,127 @@
         height: 250svh;
     }
 
+    /* Longer than any flick, whose momentum Safari doesn't stop. */
+    .arch-entrance:has(> [data-arch='opening']) {
+        height: 3000svh;
+    }
+
     html:has([data-arch='opening']) {
         overflow: hidden;
         scrollbar-gutter: stable;
     }
 
-    .arch-stage[data-arch] {
-        pointer-events: none;
+    /* Pinned, because the page scrolls before the arch plays and Safari's momentum scrolls on while it does. */
+    @variant arch {
+        html:has([data-arch]) #hero {
+            position: sticky;
+            top: 0;
+            will-change: transform;
+        }
+    }
 
-        .arch-wall,
-        .arch-wall-cornice {
-            display: block;
+    html:has([data-arch='opening']) {
+        /* Leaves once the room has covered it, so the header can show the menu. */
+        #hero {
+            animation: arch-hero-leaves 0s 0.95s forwards;
         }
 
-        /* Ready on the compositor before the arch opens, so the first frame isn't late. */
-        :is(
-            .arch-wall,
-            .arch-wall-cornice,
-            .arch-panel,
-            .arch-panel-content,
-            .arch-room,
-            .arch-shade-title,
-            .arch-shade-edge,
-            .arch-title,
-            .arch-details
-        ) {
+        .hero-logo {
+            visibility: hidden;
+        }
+    }
+
+    .arch-stage[data-arch] {
+        --arch-in: 0.8s;
+        --arch-out: 1.2s;
+        --arch-turn: cubic-bezier(0.4, 0.1, 0.3, 1);
+
+        pointer-events: none;
+
+        /* These start where the animations do, because Safari shows them for a frame first. */
+        .arch-wall {
+            display: block;
+            scale: 3;
+        }
+
+        /* Exactly over the hero's logo. */
+        .arch-logo {
+            translate: calc(50cqw - var(--text-left) - 50%)
+                calc(50svh - var(--text-top) - 1.25rem - var(--logo-gap) - 50%);
+        }
+
+        /* The wall is the panel until the arch is open. */
+        .arch-panel {
+            background: none;
+        }
+
+        /* Ready on the compositor before the arch plays, so the first frame isn't late. */
+        :is(.arch-wall, .arch-scene, .arch-logo) {
             will-change: translate, scale, opacity;
         }
     }
 
     [data-arch='closed'] {
-        .arch-wall {
-            scale: 1;
-        }
-
-        .arch-wall-cornice,
-        .arch-shade-title {
-            opacity: 1;
-        }
-
-        .arch-panel {
-            translate: calc(var(--room-edge) * -1);
-        }
-
-        /* The content moves against the panel, so only the panel's edge seems to move. */
-        .arch-panel-content {
-            translate: var(--room-edge);
-        }
-
-        .arch-room {
-            translate: calc(50cqw - var(--room-edge) - var(--photo-width) * 0.2684);
-            scale: 1.12;
-        }
-
-        .arch-shade-edge {
-            translate: calc(var(--room-edge) * -1);
-            opacity: 0;
-        }
-
-        .arch-title {
-            translate: calc(50cqw - var(--text-left) - 50%) 14cqh;
-            scale: 1.478;
-        }
-
-        .arch-details:not(:focus-within) {
+        :is(
+            .arch-wall,
+            .arch-scene,
+            .arch-cornice,
+            .arch-shade-edge,
+            .arch-logo,
+            .arch-details:not(:focus-within)
+        ) {
             opacity: 0;
         }
     }
 
     [data-arch='opening'] {
-        /* Starts before the arch has fully opened, so the movement never stops. */
-        :is(
-            .arch-panel,
-            .arch-panel-content,
-            .arch-room,
-            .arch-shade-title,
-            .arch-shade-edge,
-            .arch-title
-        ) {
-            transition: 1s cubic-bezier(0.45, 0, 0.2, 1) 0.6s;
-        }
-
         .arch-wall {
-            transition: scale 1.05s cubic-bezier(0.5, 0, 0.5, 1);
+            animation:
+                arch-close var(--arch-in) cubic-bezier(0.3, 0.3, 0.6, 0.9) forwards,
+                arch-open var(--arch-out) var(--arch-turn) var(--arch-in) forwards;
         }
 
-        .arch-room {
-            transition-property: translate, scale;
-            transition-duration: 1s, 1.05s;
-            transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1), cubic-bezier(0.5, 0, 0.5, 1);
-            transition-delay: 0.6s, 0s;
+        /* The room replaces the hero while the arch is narrower than the photo. */
+        .arch-scene {
+            transition: opacity 0.4s linear calc(var(--arch-in) - 0.3s);
         }
 
-        .arch-wall-cornice {
-            transition: opacity 0.3s linear;
+        .arch-logo {
+            animation: arch-logo-lands var(--arch-out) var(--arch-turn) var(--arch-in) forwards;
         }
 
-        .arch-details {
-            transition: opacity 0.5s ease 1.15s;
+        :is(.arch-cornice, .arch-shade-edge, .arch-details) {
+            transition: opacity 0.6s ease calc(var(--arch-in) + 0.8s);
         }
+    }
+}
+
+@keyframes arch-close {
+    to {
+        scale: 1;
+    }
+}
+
+/* Opens to the right: the left side of the arch ends as the edge of the panel, 43cqw from the left. */
+@keyframes arch-open {
+    from {
+        scale: 1;
+    }
+
+    to {
+        translate: 78.5cqw -60cqh;
+        scale: 4.5;
+    }
+}
+
+@keyframes arch-logo-lands {
+    to {
+        translate: 0 0;
+    }
+}
+
+@keyframes arch-hero-leaves {
+    to {
+        translate: 0 -100%;
     }
 }

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 
 const headerArea = '-1px 0px -90%'
-export const topEdge = '0px 0px -99.9%'
 
-export function useUnderHeader(selector: string, area = headerArea) {
+export function useUnderHeader(selector: string) {
     const [isUnder, setIsUnder] = useState(false)
 
     useEffect(() => {
@@ -16,12 +15,12 @@ export function useUnderHeader(selector: string, area = headerArea) {
                 }
                 setIsUnder(underHeader.size > 0)
             },
-            { rootMargin: area },
+            { rootMargin: headerArea },
         )
         for (const element of document.querySelectorAll(selector)) observer.observe(element)
 
         return () => observer.disconnect()
-    }, [selector, area])
+    }, [selector])
 
     return isUnder
 }
