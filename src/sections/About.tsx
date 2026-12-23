@@ -1,7 +1,9 @@
+import AboutMeIntro from '../components/AboutMeIntro.tsx'
 import ArchEntrance from '../components/ArchEntrance.tsx'
 import ArrowLink from '../components/ArrowLink.tsx'
 import BookingLink from '../components/BookingLink.tsx'
 import CenteredTarget from '../components/CenteredTarget.tsx'
+import Credentials from '../components/Credentials.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
@@ -48,17 +50,24 @@ export default function About() {
                 </p>
             </div>
             <div id="o-mnie">
-                <PhotoIntro
-                    heading={
-                        <h3 className="font-display text-display text-accent">{who.heading}</h3>
-                    }
-                    lead={who.lead}
-                    paragraphs={[who.details]}
-                >
-                    <ArrowLink href={instagramUrl} newTab accent className="mt-5 w-60">
-                        {who.follow}
-                    </ArrowLink>
-                </PhotoIntro>
+                <AboutMeIntro className="hidden arch:grid" />
+                <div className="arch:hidden">
+                    <PhotoIntro
+                        heading={
+                            <h3 className="font-display text-display">
+                                <span className="text-accent">{who.heading}</span>
+                                <Subtitle>{who.name}</Subtitle>
+                            </h3>
+                        }
+                        lead={who.lead}
+                        paragraphs={[who.details]}
+                    >
+                        <Credentials />
+                        <ArrowLink href={instagramUrl} newTab accent className="mt-5 w-60">
+                            {who.follow}
+                        </ArrowLink>
+                    </PhotoIntro>
+                </div>
                 <div className="px-gutter py-section">
                     <div className="page-width grid gap-8 md:gap-12">
                         {who.steps.map(({ title, text }) => (

@@ -29,7 +29,7 @@ export default function Contact() {
     return (
         <Section
             id="kontakt"
-            className="relative bg-olive px-gutter pt-crown pb-section max-md:pt-20"
+            className="relative bg-plum px-gutter pt-crown pb-section max-md:pt-20"
         >
             <Crown className="text-accent/30" />
             <div className="page-width grid gap-x-column gap-y-8 md:gap-y-12 md:grid-cols-[3fr_7fr]">

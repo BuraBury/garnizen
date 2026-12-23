@@ -8,7 +8,7 @@ export default function ContactTeaser() {
     return (
         <Section
             id="porozmawiajmy"
-            className="bg-olive px-gutter py-8 md:scroll-mt-[max(-3rem,(100svh_-_var(--spacing-header)_-_48.5rem)_/_2)] md:py-16 text-plum"
+            className="bg-surface px-gutter py-8 md:scroll-mt-[max(-3rem,(100svh_-_var(--spacing-header)_-_48.5rem)_/_2)] md:py-16 text-plum"
         >
             <div data-light className="page-width grid md:min-h-162 bg-dusty-pink p-3 md:p-5">
                 <div className="flex flex-col items-center justify-center gap-6 border-[1.5px] border-current px-5 py-8 text-center md:gap-8">

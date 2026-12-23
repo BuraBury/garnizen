@@ -34,9 +34,15 @@
         "credo": ["Widzę Cię jako całość.", "Ufam mądrości skóry i ciała."],
         "who": {
             "heading": "Kim jestem?",
-            "lead": "Nazywam się Justyna Połoczańska. Jestem twórczynią gabinetu Garnizen, holistyczną facjalistką i terapeutką ciała.",
-            "details": "Jestem absolwentką medycyny chińskiej i uczennicą dr\u00a0Lie\u00a0Jie, a także pierwszą w Polsce dyplomowaną hirudoterapeutką łączącą autorskie zabiegi naprawcze dla skór przebarwionych i trądzikowych z pijawkami leczniczymi.",
-            "follow": "Zaobserwuj",
+            "name": "Justyna Połoczańska",
+            "lead": "Jestem twórczynią gabinetu Garnizen, holistyczną facjalistką i terapeutką ciała.",
+            "details": "Łączę autorskie zabiegi naprawcze dla skór przebarwionych i trądzikowych z pracą pijawkami leczniczymi.",
+            "credentials": [
+                "Pierwsza w Polsce dyplomowana hirudoterapeutka",
+                "Absolwentka medycyny chińskiej",
+                "Uczennica dr\u00a0Lie\u00a0Jie"
+            ],
+            "follow": "Zaobserwuj na Instagramie",
             "steps": [
                 {
                     "title": "Uważnie słucham tego, co mówisz…",

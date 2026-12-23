@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './arch-entrance.css' layer(components);
+@import './about-me-intro.css' layer(components);
 
 /* Desktop windows tall enough for the arch entrance. */
 @custom-variant arch (@media (width >= 64rem) and (height >= 40rem));
@@ -15,7 +16,6 @@
     --color-card-rose: #b78e8a;
     --color-copper: #b97858;
     --color-plum: #40252e;
-    --color-olive: #3f4031;
     --color-porcelain: #f4efe7;
     --color-dusty-pink: #d1a5a0;
     --color-postmark: #946969;
