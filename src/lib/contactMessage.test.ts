@@ -18,7 +18,7 @@ function formData(changes: Partial<typeof filledIn> = {}) {
 it('writes an email that the studio can answer directly', () => {
     const email = toEmail(parseContactMessage(formData()))
 
-    expect(email.to).toBe('mohotherapy@gmail.com')
+    expect(email.to).toBe('test@test.com')
     expect(email.replyTo).toEqual({ email: 'anna@example.com', name: 'Anna Nowak' })
     expect(email.subject).toBe('Wiadomość ze strony: Anna Nowak')
     expect(email.text).toBe(
