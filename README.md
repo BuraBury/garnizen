@@ -38,6 +38,17 @@ The form on `/kontakt` emails the studio through [Cloudflare Email Service](http
 
 One visitor can send about five messages a minute; the limit is in `wrangler.jsonc`. A message that fills in the hidden field meant for bots still arrives, with `[Spam?]` in the subject. When an email can't be sent, the Worker's logs show the error code.
 
+## Work-in-progress page
+
+Until launch, [garnizen.com](https://garnizen.com) shows the page in `wip-page`, served by its own Worker, `garnizen-wip`. The real site goes public when both domains are moved from `garnizen-wip` to `garnizen` in Cloudflare.
+
+The text is in `wip-page/build.ts`; the background, tagline and sign-off come from `src/data`. After a change, rebuild the page and deploy it:
+
+```sh
+node wip-page/build.ts
+npx wrangler deploy --config wip-page/wrangler.jsonc
+```
+
 ## Releasing
 
 Work lands on `dev`, and `main` only changes with a release. Every push to `main` goes live on [garnizen.com](https://garnizen.com): Cloudflare builds it and runs `npx wrangler deploy`, which uploads the Worker together with the prerendered pages.
