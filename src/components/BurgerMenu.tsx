@@ -3,7 +3,7 @@ import texts from '../data/texts.json'
 import MenuButton from './MenuButton.tsx'
 import SectionLinks from './SectionLinks.tsx'
 
-export default function BurgerMenu() {
+export default function BurgerMenu({ onDesktop = false }: { onDesktop?: boolean }) {
     const menu = useRef<HTMLDialogElement>(null)
     const open = () => {
         menu.current!.showModal()
@@ -13,14 +13,16 @@ export default function BurgerMenu() {
 
     return (
         <div className="burger-menu">
-            <div className="flex justify-end lg:hidden">
+            <div
+                className={`absolute right-gutter z-1 flex transition-[opacity,visibility] duration-500 lg:right-12 noscript:lg:hidden ${onDesktop ? '' : 'lg:invisible lg:opacity-0'}`}
+            >
                 <MenuButton label={texts.menu.open} onClick={open} />
             </div>
             <dialog
                 ref={menu}
                 aria-label={texts.menu.label}
                 tabIndex={-1}
-                className="fixed inset-0 z-10 size-full max-h-none max-w-none flex-col items-end overflow-y-auto bg-transparent px-gutter pt-4 pb-8 text-foreground outline-none not-open:pointer-events-none backdrop:bg-transparent open:flex"
+                className="fixed inset-0 z-10 size-full max-h-none max-w-none flex-col items-end overflow-y-auto bg-transparent px-gutter lg:px-12 pt-4 pb-8 text-foreground outline-none not-open:pointer-events-none backdrop:bg-transparent open:flex"
             >
                 <div className="glass fixed inset-0 -z-10 opacity-(--menu-open) [--glass-fill:--alpha(var(--color-surface)/70%)]" />
                 <MenuButton label={texts.menu.close} onClick={close} />

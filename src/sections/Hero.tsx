@@ -5,7 +5,7 @@ import { heroField } from '../data/glows.ts'
 import texts from '../data/texts.json'
 
 const label =
-    'text-sign-off font-normal tracking-[0.2em] text-porcelain uppercase md:px-6 md:text-button'
+    'text-sign-off font-normal tracking-[0.2em] text-porcelain uppercase md:text-button lg:px-6'
 
 export default function Hero() {
     const { tagline, signOff } = texts.hero
@@ -13,11 +13,12 @@ export default function Hero() {
     return (
         <div id="hero">
             <Screen field={heroField}>
-                <p lang="en" className={`flex justify-between gap-4 pt-4 ${label}`}>
+                <p
+                    lang="en"
+                    className={`grid h-11 content-center items-center gap-y-1 sm:grid-cols-[1fr_auto_1fr] ${label}`}
+                >
                     {tagline.map((text) => (
-                        <span key={text} className="last:text-right">
-                            {text}
-                        </span>
+                        <span key={text}>{text}</span>
                     ))}
                 </p>
                 <div className="grid grow place-items-center motion-safe:animate-logo-in">
