@@ -10,7 +10,7 @@ function glide({ target }: MouseEvent) {
     const link = (target as Element).closest<HTMLAnchorElement>('a[href*="#"]')
     if (!link) return
 
-    skipArchOnTheWayTo(link.hash)
+    if (!link.matches('[data-plays-arch]')) skipArchOnTheWayTo(link.hash)
 
     const page = document.documentElement
     page.classList.add(smooth)
