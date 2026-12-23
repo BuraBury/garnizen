@@ -46,7 +46,7 @@ const aubergine = '#4a2c40'
 
 export const heroField: GlowField = {
     artboard: { width: 1180, height: 630 },
-    ground: '#481c1d',
+    ground: '#3d1918',
     grain: 'opacity-55 mix-blend-overlay',
     circular: true,
     glows: [
@@ -135,7 +135,7 @@ export const heroField: GlowField = {
 
 export const marsalaField: GlowField = {
     artboard: { width: 390, height: 844 },
-    ground: '#481c1d',
+    ground: '#3d1918',
     grain: 'opacity-55 mix-blend-overlay',
     glows: [
         {
