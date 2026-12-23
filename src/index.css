@@ -41,6 +41,7 @@
     --spacing-section: 7rem;
     /* Above a heading that sits under a Crown. */
     --spacing-crown: 7rem;
+    --spacing-logo: min(90svh, clamp(18.75rem, 46vw, 44rem));
     --spacing-column: clamp(2.5rem, 6vw, 6rem);
     /* From inside .page-width to the screen edge; needs an @container that spans the gutter. */
     --spacing-bleed: calc(
