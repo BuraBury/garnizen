@@ -50,7 +50,7 @@ it('keeps the message and shows the phone number when sending fails', async () =
     send.mockRejectedValue(new Error('offline'))
     fillInAndSend()
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('+48 797 51 51 05')
+    expect(await screen.findByRole('alert')).toHaveTextContent('+48 666 555 444')
     expect(screen.getByLabelText('Wiadomość')).toHaveValue('Czy są wolne terminy?')
     expect(screen.getByRole('button', { name: 'Wyślij' })).toBeEnabled()
 })
