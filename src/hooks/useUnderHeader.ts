@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 
-const topOfScreen = '-1px 0px -90%'
+const headerArea = '-1px 0px -90%'
+export const topEdge = '0px 0px -99.9%'
 
-export function useOverLight() {
-    const [over, setOver] = useState(false)
+export function useUnderHeader(selector: string, area = headerArea) {
+    const [isUnder, setIsUnder] = useState(false)
 
     useEffect(() => {
         const underHeader = new Set<Element>()
@@ -13,14 +14,14 @@ export function useOverLight() {
                     if (isIntersecting) underHeader.add(target)
                     else underHeader.delete(target)
                 }
-                setOver(underHeader.size > 0)
+                setIsUnder(underHeader.size > 0)
             },
-            { rootMargin: topOfScreen },
+            { rootMargin: area },
         )
-        for (const light of document.querySelectorAll('[data-light]')) observer.observe(light)
+        for (const element of document.querySelectorAll(selector)) observer.observe(element)
 
         return () => observer.disconnect()
-    }, [])
+    }, [selector, area])
 
-    return over
+    return isUnder
 }

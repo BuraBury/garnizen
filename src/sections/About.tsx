@@ -1,3 +1,4 @@
+import ArchEntrance from '../components/ArchEntrance.tsx'
 import ArrowLink from '../components/ArrowLink.tsx'
 import BookingLink from '../components/BookingLink.tsx'
 import CenteredTarget from '../components/CenteredTarget.tsx'
@@ -11,29 +12,36 @@ import { keepShortWords } from '../lib/keepShortWords.ts'
 import { revealOnView } from '../lib/revealOnView.ts'
 
 export default function About() {
-    const { heading, subtitle, lead, credo, who, collaboration } = texts.about
+    const { heading, subtitle, lead, details, credo, who, collaboration } = texts.about
 
     return (
-        <Section id="o-gabinecie">
-            <PhotoIntro
-                heading={
-                    <SectionHeading>
-                        <span className="text-accent">{heading}</span>
-                        <Subtitle>{subtitle}</Subtitle>
-                    </SectionHeading>
-                }
-                lead={lead}
-            >
-                <BookingLink className="mt-5 w-60" />
-            </PhotoIntro>
-            <div data-light className="relative isolate px-gutter py-section text-surface">
+        <Section id="o-gabinecie" className="arch:-scroll-mt-header">
+            <ArchEntrance className="hidden arch:block" />
+            <div className="arch:hidden">
+                <PhotoIntro
+                    heading={
+                        <SectionHeading>
+                            <span className="text-accent">{heading}</span>
+                            <Subtitle>{subtitle}</Subtitle>
+                        </SectionHeading>
+                    }
+                    lead={lead}
+                    paragraphs={[details]}
+                >
+                    <BookingLink className="mt-5 w-60" />
+                </PhotoIntro>
+            </div>
+            <div data-light className="relative isolate px-gutter py-10 text-surface md:py-section">
                 <GrainGradient field={creamField} />
                 <p
                     ref={revealOnView}
-                    className="fade-reveal page-width text-center font-display text-4xl md:text-5xl"
+                    className="credo fade-reveal page-width text-center font-display text-[min(7.6vw,2.25rem)]/tight md:text-5xl"
                 >
                     {credo.map((line) => (
-                        <span key={line} className="block py-1 text-balance">
+                        <span
+                            key={line}
+                            className="block py-1 max-md:whitespace-nowrap md:text-balance"
+                        >
                             {keepShortWords(line)}
                         </span>
                     ))}
@@ -44,16 +52,17 @@ export default function About() {
                     heading={
                         <h3 className="font-display text-display text-accent">{who.heading}</h3>
                     }
-                    lead={who.intro}
+                    lead={who.lead}
+                    paragraphs={[who.details]}
                 >
                     <ArrowLink href={instagramUrl} newTab accent className="mt-5 w-60">
                         {who.follow}
                     </ArrowLink>
                 </PhotoIntro>
                 <div className="px-gutter py-section">
-                    <div className="page-width grid gap-12">
+                    <div className="page-width grid gap-8 md:gap-12">
                         {who.steps.map(({ title, text }) => (
-                            <div key={title} className="rise border-t border-hairline pt-8">
+                            <div key={title} className="rise border-t border-hairline pt-6 md:pt-8">
                                 <h4 className="font-display text-2xl text-balance text-accent md:text-3xl">
                                     {keepShortWords(title)}
                                 </h4>
@@ -68,7 +77,7 @@ export default function About() {
             <div className="px-gutter pb-section">
                 <div
                     ref={revealOnView}
-                    className="fade-reveal relative isolate mx-auto grid max-w-4xl gap-x-12 gap-y-8 px-6 py-10 md:grid-cols-2 md:p-12"
+                    className="fade-reveal relative isolate mx-auto grid max-w-4xl gap-x-12 gap-y-8 px-6 py-8 md:grid-cols-2 md:p-12"
                 >
                     <CenteredTarget id="wspolpraca" />
                     <GrainGradient field={heroField} />

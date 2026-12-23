@@ -14,7 +14,7 @@ export default function TreatmentConditions({ indications, contraindications }: 
     const wide = !indications
 
     return (
-        <div className="relative px-gutter py-section">
+        <div className="relative px-gutter pt-crown pb-section">
             <Crown className="text-hairline" />
             <div className="page-width grid gap-x-column gap-y-section md:grid-cols-2">
                 {lists.map(({ id, heading, items }) => (
@@ -22,7 +22,9 @@ export default function TreatmentConditions({ indications, contraindications }: 
                         <SectionHeading>
                             <span className="text-accent">{heading}</span>
                         </SectionHeading>
-                        <ul className={`mt-10 ${wide ? 'grid gap-x-column md:grid-cols-2' : ''}`}>
+                        <ul
+                            className={`mt-6 md:mt-10 ${wide ? 'grid gap-x-column md:grid-cols-2' : ''}`}
+                        >
                             {items.map((item) => (
                                 <li
                                     key={item}

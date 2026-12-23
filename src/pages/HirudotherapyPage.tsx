@@ -33,11 +33,11 @@ function Aftercare() {
         <Section
             id="po-zabiegu"
             light
-            className="bg-card-linen px-gutter py-16 text-surface md:py-20"
+            className="bg-card-linen px-gutter py-12 text-surface md:py-20"
         >
             <div className="page-width">
                 <SectionHeading>{aftercare.heading}</SectionHeading>
-                <ol className="mt-8 gap-x-column md:columns-2">
+                <ol className="mt-6 gap-x-column md:mt-8 md:columns-2">
                     {aftercare.items.map((item, index) => (
                         <li
                             key={item}

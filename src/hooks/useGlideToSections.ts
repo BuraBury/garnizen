@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { skipArchOnTheWayTo } from '../lib/archEntrance.ts'
 
 const smooth = 'motion-safe:scroll-smooth'
 const scrollStarted = 100
@@ -6,7 +7,10 @@ const scrollStarted = 100
 let stopGliding: ReturnType<typeof setTimeout> | undefined
 
 function glide({ target }: MouseEvent) {
-    if (!(target as Element).closest('a[href*="#"]')) return
+    const link = (target as Element).closest<HTMLAnchorElement>('a[href*="#"]')
+    if (!link) return
+
+    skipArchOnTheWayTo(link.hash)
 
     const page = document.documentElement
     page.classList.add(smooth)

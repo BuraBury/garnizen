@@ -32,12 +32,12 @@ function Posture() {
         <Section
             id="cialo-i-narzady"
             light
-            className="bg-card-linen px-gutter py-16 text-surface md:py-20"
+            className="bg-card-linen px-gutter py-12 text-surface md:py-20"
         >
             <div className="page-width grid gap-x-column gap-y-8 md:grid-cols-2">
                 <div>
                     <SectionHeading>{posture.heading}</SectionHeading>
-                    <p className="mt-6 max-w-[40ch] font-display text-2xl text-pretty md:text-3xl">
+                    <p className="mt-4 max-w-[40ch] font-display text-2xl text-pretty md:text-3xl">
                         {keepShortWords(posture.text)}
                     </p>
                 </div>

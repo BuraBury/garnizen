@@ -29,7 +29,7 @@ function Brands() {
         <Section
             id="zabiegi-pielegnacyjne"
             light
-            className="relative bg-foreground px-gutter py-section text-surface"
+            className="relative bg-foreground px-gutter pt-crown pb-section text-surface"
         >
             <Crown className="text-card-linen" />
             <SidebarLayout
@@ -47,10 +47,7 @@ function Brands() {
                 <div className="flex flex-col gap-16 max-md:hidden">
                     {brands.items.map(({ id, name, treatments }) => (
                         <ListGroup key={id} id={id} name={name}>
-                            <TreatmentList
-                                treatments={treatments}
-                                className="mt-4 divide-y divide-rule border-y border-rule"
-                            />
+                            <TreatmentList treatments={treatments} className="mt-4" />
                         </ListGroup>
                     ))}
                 </div>
@@ -69,7 +66,7 @@ function Brands() {
 type TreatmentListProps = { treatments: Treatment[]; compact?: boolean; className?: string }
 
 function TreatmentList({ treatments, compact = false, className }: TreatmentListProps) {
-    const row = compact ? 'py-3 first:pt-0' : 'py-6'
+    const row = compact ? 'py-3 first:pt-0' : 'rise border-b border-rule py-6 first:border-t'
     const name = compact ? 'text-xl/snug' : 'text-2xl/tight md:text-3xl/tight'
 
     return (

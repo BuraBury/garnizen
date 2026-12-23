@@ -26,7 +26,7 @@ function Terms() {
         <Section
             id="regulamin"
             light
-            className="bg-card-linen px-gutter py-12 text-surface md:py-16"
+            className="bg-card-linen px-gutter py-10 text-surface md:py-16"
         >
             <div className="page-width">
                 <SectionHeading>{terms.heading}</SectionHeading>

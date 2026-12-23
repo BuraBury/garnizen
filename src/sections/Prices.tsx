@@ -11,7 +11,7 @@ import texts from '../data/texts.json'
 
 export default function Prices() {
     return (
-        <Section id="cennik" className="relative px-gutter py-section">
+        <Section id="cennik" className="relative px-gutter pt-crown pb-section">
             <Crown className="text-hairline" />
             <SidebarLayout
                 sidebarClassName="contents md:block md:w-fit"
@@ -28,7 +28,7 @@ export default function Prices() {
                         <BookingLink className="w-full max-md:order-last max-md:max-w-60 md:mt-10" />
                         <MirrorSticker
                             href="/voucher"
-                            className="max-md:absolute max-md:top-22 max-md:right-5 max-md:w-32 md:mx-auto md:mt-16"
+                            className="max-md:absolute max-md:top-18 max-md:right-5 max-md:w-28 md:mx-auto md:mt-16"
                         >
                             {texts.voucher.heading}
                         </MirrorSticker>
