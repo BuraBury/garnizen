@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it } from 'vitest'
+import CenteredTarget from './CenteredTarget.tsx'
 import SectionLinks from './SectionLinks.tsx'
 
 const screenMiddle = innerHeight / 2
@@ -42,6 +43,20 @@ it('marks the last section that has reached the middle of the screen', () => {
     expect(currentLinks()).toEqual([screen.getByRole('link', { name: 'Cennik' })])
 })
 
+it('waits for a centred card itself, not for the taller target inside it', () => {
+    render(
+        <div data-testid="card">
+            <CenteredTarget id="wspolpraca" />
+        </div>,
+    )
+    const card = screen.getByTestId('card')
+    card.getBoundingClientRect = () => ({ top: screenMiddle + 1 }) as DOMRect
+    card.firstElementChild!.getBoundingClientRect = () => ({ top: 0 }) as DOMRect
+    render(<SectionLinks className="" />)
+
+    expect(currentLinks()).toEqual([])
+})
+
 it('follows the scroll to the next section', () => {
     placeSections({ zabiegi: -400, cennik: 100, porozmawiajmy: 900 })
     render(<SectionLinks className="" />)
@@ -57,4 +72,13 @@ it('marks nothing on a page whose sections the links do not point to', () => {
     render(<SectionLinks className="" />)
 
     expect(currentLinks()).toEqual([])
+})
+
+it('marks the voucher link on the voucher page', () => {
+    history.replaceState(null, '', '/voucher')
+    render(<SectionLinks className="" />)
+
+    const voucher = screen.getByRole('link', { name: 'Voucher' })
+    expect(currentLinks()).toEqual([voucher])
+    expect(voucher).toHaveAttribute('aria-current', 'page')
 })

@@ -172,7 +172,7 @@ function ThankYou() {
 
     useLayoutEffect(() => {
         headingRef.current?.focus({ preventScroll: true })
-        headingRef.current?.closest('section')?.scrollIntoView({ behavior: 'instant' })
+        headingRef.current?.closest('section')?.scrollIntoView()
     }, [])
 
     return (

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Section } from '../components/Section.tsx'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
@@ -6,14 +5,10 @@ import { keepShortWords } from '../lib/keepShortWords.ts'
 export default function ContactTeaser() {
     const { heading, text, cta } = texts.contactTeaser
 
-    useEffect(() => {
-        document.documentElement.classList.add('motion-safe:scroll-smooth')
-    }, [])
-
     return (
         <Section
             id="porozmawiajmy"
-            className="bg-surface px-gutter py-8 md:scroll-mt-[max(-3rem,(100svh_-_var(--spacing-header)_-_48.5rem)_/_2)] md:py-16 text-plum"
+            className="bg-olive px-gutter py-8 md:scroll-mt-[max(-3rem,(100svh_-_var(--spacing-header)_-_48.5rem)_/_2)] md:py-16 text-plum"
         >
             <div data-light className="page-width grid md:min-h-162 bg-dusty-pink p-3 md:p-5">
                 <div className="flex flex-col items-center justify-center gap-6 border-[1.5px] border-current px-5 py-8 text-center md:gap-8">

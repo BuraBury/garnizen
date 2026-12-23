@@ -33,7 +33,7 @@ export default function Header({ alwaysShowLogo = false }: { alwaysShowLogo?: bo
             </a>
             <BurgerMenu />
             <div className="flex justify-center max-lg:hidden">
-                <SectionLinks className="items-center gap-[clamp(2.5rem,6vw,5.5rem)] text-button font-normal tracking-[0.2em]" />
+                <SectionLinks className="items-center gap-[clamp(2.5rem,4.5vw,5.5rem)] text-button font-normal tracking-[0.2em]" />
             </div>
         </header>
     )

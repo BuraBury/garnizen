@@ -6,7 +6,11 @@ export function useActiveSection(hrefs: string[]) {
     useEffect(() => {
         const sections = hrefs.flatMap((href) => {
             const { pathname, hash } = new URL(href, location.href)
-            const element = pathname === location.pathname && document.getElementById(hash.slice(1))
+            if (pathname !== location.pathname) return []
+            const target = hash ? document.getElementById(hash.slice(1)) : document.body
+            const element = target?.matches('[data-centered-target]')
+                ? target.parentElement
+                : target
             return element ? [{ href, element }] : []
         })
         const update = () => {
