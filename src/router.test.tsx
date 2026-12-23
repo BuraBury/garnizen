@@ -135,7 +135,7 @@ it('shows the home page only once it is fully read, so links to a section skip t
 })
 
 it('scrolls smoothly for a click on a section link only', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout'] })
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     const page = document.documentElement
     await renderAt('/')
 
@@ -147,6 +147,20 @@ it('scrolls smoothly for a click on a section link only', async () => {
 
     vi.runAllTimers()
     expect(page).not.toHaveClass('motion-safe:scroll-smooth')
+})
+
+it('scrolls smoothly for the second of two quick clicks too', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    await renderAt('/')
+    const [link] = screen.getAllByRole('link', { name: 'Cennik' })
+
+    fireEvent.click(link!)
+    vi.advanceTimersByTime(90)
+    fireEvent.click(link!)
+    vi.advanceTimersByTime(90)
+
+    expect(document.documentElement).toHaveClass('motion-safe:scroll-smooth')
+    vi.runAllTimers()
 })
 
 it('has a section on the home page for every section link in the menu', async () => {
