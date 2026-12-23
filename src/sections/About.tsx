@@ -1,9 +1,10 @@
 import ArrowLink from '../components/ArrowLink.tsx'
 import BookingLink from '../components/BookingLink.tsx'
+import CenteredTarget from '../components/CenteredTarget.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
-import { Section, SectionHeading } from '../components/Section.tsx'
-import { creamField } from '../data/glows.ts'
+import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
+import { creamField, heroField } from '../data/glows.ts'
 import { instagramUrl } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
@@ -18,9 +19,7 @@ export default function About() {
                 heading={
                     <SectionHeading>
                         <span className="text-accent">{heading}</span>
-                        <span className="mt-6 block font-sans text-base tracking-[0.32em] uppercase md:text-lg">
-                            {subtitle}
-                        </span>
+                        <Subtitle>{subtitle}</Subtitle>
                     </SectionHeading>
                 }
                 lead={lead}
@@ -68,12 +67,13 @@ export default function About() {
             </div>
             <div className="px-gutter pb-section">
                 <div
-                    id="wspolpraca"
                     ref={revealOnView}
-                    className="fade-reveal mx-auto grid max-w-4xl scroll-my-6 gap-x-12 gap-y-8 glass px-6 py-10 shadow-hairline [--glass-fill:var(--color-cta)] md:grid-cols-2 md:p-12"
+                    className="fade-reveal relative isolate mx-auto grid max-w-4xl gap-x-12 gap-y-8 px-6 py-10 md:grid-cols-2 md:p-12"
                 >
+                    <CenteredTarget id="wspolpraca" />
+                    <GrainGradient field={heroField} />
                     <div className="flex flex-col gap-4">
-                        <h3 className="font-display text-4xl text-balance text-porcelain md:text-5xl">
+                        <h3 className="font-display text-4xl text-balance text-accent md:text-5xl">
                             {collaboration.heading}
                         </h3>
                         <p className="font-display text-xl text-pretty md:text-2xl">

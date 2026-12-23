@@ -63,11 +63,11 @@
     },
     "treatments": {
         "heading": "Zabiegi",
-        "question": "Której rzeczy najbardziej dzisiaj potrzebujesz?",
+        "question": "Czego dziś potrzebujesz?",
         "more": "Więcej o zabiegu",
         "price": "Cena zabiegu",
+        "lead": "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
         "intro": [
-            "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
             "Właśnie dlatego, że rozumiem, jak różne mogą być Twoje doświadczenia i potrzeby, nie proponuję Ci szablonowych rozwiązań. Moje terapie są jak podróże – dostosowane do Ciebie, zawsze we właściwym kierunku: prozdrowotne, upiększające i witalne.",
             "Wspieram Cię autorskimi zabiegami z zakresu kosmetologii, medycyny chińskiej oraz hirudoterapii. Inspiruję zdobytą wiedzą i nową świadomością relacji ze skórą i ciałem – zawsze w szacunku do Twoich wyjątkowych potrzeb."
         ],
@@ -662,6 +662,7 @@
     },
     "contact": {
         "heading": "Kontakt",
+        "farewell": "Do zobaczenia",
         "instagram": "Instagram: mohotherapy",
         "facebook": "Facebook: MOHO Therapy",
         "google": "Google: MOHO Therapy",

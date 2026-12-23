@@ -14,7 +14,8 @@ const mapUrl = (lines: string[]) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`
 
 export default function Contact() {
-    const { heading, instagram, facebook, google, phone, email, address, policy } = texts.contact
+    const { heading, farewell, instagram, facebook, google, phone, email, address, policy } =
+        texts.contact
     const rows = [
         {
             label: phone.label,
@@ -26,14 +27,16 @@ export default function Contact() {
     ]
 
     return (
-        <Section
-            id="kontakt"
-            className="relative bg-plum px-gutter py-section text-dusty-pink max-md:pt-20"
-        >
-            <Crown className="text-dusty-pink/30" />
+        <Section id="kontakt" className="relative bg-olive px-gutter py-section max-md:pt-20">
+            <Crown className="text-accent/30" />
             <div className="page-width grid gap-x-column gap-y-12 md:grid-cols-[3fr_7fr]">
                 <div className="contents md:block">
-                    <SectionHeading>{heading}</SectionHeading>
+                    <div className="sr-only">
+                        <SectionHeading>{heading}</SectionHeading>
+                    </div>
+                    <p className="font-display text-[clamp(2.75rem,12vw,4rem)] leading-none font-medium tracking-[-0.03em] text-accent italic max-md:pb-4 md:text-display md:leading-none">
+                        {farewell}
+                    </p>
                     <div className="flex gap-4 max-md:order-last md:mt-8">
                         <SocialLink
                             href={instagramUrl}
