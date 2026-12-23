@@ -1,17 +1,11 @@
-import wordmark from '../assets/wordmark.webp'
 import texts from '../data/texts.json'
+import Wordmark from './Wordmark.tsx'
 
 export default function Logo() {
     return (
-        <h1 className="w-[min(100%,90svh,clamp(18.75rem,46vw,44rem))]">
+        <h1 className="w-logo max-w-full">
             <a href="#o-gabinecie" data-plays-arch className="block">
-                <img
-                    src={wordmark}
-                    alt={texts.brand.full}
-                    width={1640}
-                    height={387}
-                    className="h-auto w-full"
-                />
+                <Wordmark alt={texts.brand.full} />
             </a>
         </h1>
     )
