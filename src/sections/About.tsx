@@ -1,5 +1,6 @@
 import ArrowLink from '../components/ArrowLink.tsx'
 import BookingLink from '../components/BookingLink.tsx'
+import CenteredTarget from '../components/CenteredTarget.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
@@ -66,10 +67,10 @@ export default function About() {
             </div>
             <div className="px-gutter pb-section">
                 <div
-                    id="wspolpraca"
                     ref={revealOnView}
-                    className="fade-reveal relative isolate mx-auto grid max-w-4xl scroll-my-6 gap-x-12 gap-y-8 px-6 py-10 md:grid-cols-2 md:p-12"
+                    className="fade-reveal relative isolate mx-auto grid max-w-4xl gap-x-12 gap-y-8 px-6 py-10 md:grid-cols-2 md:p-12"
                 >
+                    <CenteredTarget id="wspolpraca" />
                     <GrainGradient field={heroField} />
                     <div className="flex flex-col gap-4">
                         <h3 className="font-display text-4xl text-balance text-accent md:text-5xl">

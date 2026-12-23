@@ -1,14 +1,9 @@
-import { useEffect } from 'react'
 import { Section } from '../components/Section.tsx'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 
 export default function ContactTeaser() {
     const { heading, text, cta } = texts.contactTeaser
-
-    useEffect(() => {
-        document.documentElement.classList.add('motion-safe:scroll-smooth')
-    }, [])
 
     return (
         <Section

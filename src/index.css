@@ -91,13 +91,6 @@
         scroll-padding-top: var(--spacing-header);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-        /* A link from another page opens this one at the teaser; ContactTeaser turns smooth scrolling on after that. */
-        html:not(:has(#porozmawiajmy:target)) {
-            scroll-behavior: smooth;
-        }
-    }
-
     html:has(dialog[open]) {
         overflow: hidden;
     }

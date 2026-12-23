@@ -1,5 +1,5 @@
 import { RouterProvider } from '@tanstack/react-router'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { getRouter } from './router.tsx'
 
@@ -12,6 +12,7 @@ async function renderAt(path: string) {
 
 afterEach(() => {
     vi.restoreAllMocks()
+    vi.useRealTimers()
 })
 
 it('leaves the scroll position to the browser when a page loads', async () => {
@@ -122,6 +123,39 @@ it('leads every contact link on the home page to the teaser', async () => {
         for (const link of screen.getAllByRole('link', { name })) {
             expect(link).toHaveAttribute('href', '/#porozmawiajmy')
         }
+    }
+})
+
+it('shows the home page only once it is fully read, so links to a section skip the hero', async () => {
+    await renderAt('/')
+
+    const awaited = document.querySelector('link[rel="expect"][blocking="render"]')
+    expect(awaited).toBeInTheDocument()
+    expect(document.querySelector(awaited!.getAttribute('href')!)).toBeNull()
+})
+
+it('scrolls smoothly for a click on a section link only', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout'] })
+    const page = document.documentElement
+    await renderAt('/')
+
+    fireEvent.click(screen.getByRole('main'))
+    expect(page).not.toHaveClass('motion-safe:scroll-smooth')
+
+    fireEvent.click(screen.getAllByRole('link', { name: 'Cennik' })[0]!)
+    expect(page).toHaveClass('motion-safe:scroll-smooth')
+
+    vi.runAllTimers()
+    expect(page).not.toHaveClass('motion-safe:scroll-smooth')
+})
+
+it('has a section on the home page for every section link in the menu', async () => {
+    await renderAt('/')
+    const [menu] = screen.getAllByRole('navigation', { name: 'Menu' })
+
+    for (const link of within(menu!).getAllByRole('link')) {
+        const { pathname, hash } = new URL((link as HTMLAnchorElement).href)
+        if (pathname === '/') expect(document.getElementById(hash.slice(1))).toBeInTheDocument()
     }
 })
 
