@@ -19,7 +19,7 @@ export default function PostageStamp({ className = '' }: { className?: string })
                 alt=""
                 width={248}
                 height={256}
-                className="absolute inset-0 m-auto h-auto w-13.5"
+                className="absolute inset-0 m-auto h-auto w-11"
             />
             <Postmark />
         </div>
@@ -33,7 +33,7 @@ function Postmark() {
         <svg
             viewBox={`0 0 ${stickerSize} ${stickerSize}`}
             fill="none"
-            className="absolute top-16 -left-20.5 size-26 max-w-none -rotate-7 text-postmark"
+            className="absolute top-11 -left-23.5 size-26 max-w-none -rotate-7 text-postmark"
         >
             <path d={stickerOutline} stroke="currentColor" strokeWidth="3.5" />
             <path d={stickerInnerLine} stroke="currentColor" strokeWidth="2.25" />
