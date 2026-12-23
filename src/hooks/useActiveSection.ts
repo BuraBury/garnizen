@@ -6,7 +6,8 @@ export function useActiveSection(hrefs: string[]) {
     useEffect(() => {
         const sections = hrefs.flatMap((href) => {
             const { pathname, hash } = new URL(href, location.href)
-            const element = pathname === location.pathname && document.getElementById(hash.slice(1))
+            if (pathname !== location.pathname) return []
+            const element = hash ? document.getElementById(hash.slice(1)) : document.body
             return element ? [{ href, element }] : []
         })
         const update = () => {

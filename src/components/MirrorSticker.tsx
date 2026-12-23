@@ -1,22 +1,16 @@
 import { stickerInnerLine, stickerOutline, stickerSize } from '../lib/stickerShape.ts'
 
-const tones = {
-    light: 'text-plum [--sticker-fill:var(--color-foreground)]',
-    dark: 'text-foreground [--sticker-fill:var(--color-surface)]',
-}
-
 type Props = {
     href: string
-    tone?: keyof typeof tones
     className?: string
     children: string
 }
 
-export default function MirrorSticker({ href, tone = 'light', className = '', children }: Props) {
+export default function MirrorSticker({ href, className = '', children }: Props) {
     return (
         <a
             href={href}
-            className={`@container grid w-36 rotate-8 place-items-center transition-transform duration-600 hover:rotate-3 hover:duration-100 md:w-44 ${tones[tone]} ${className}`}
+            className={`@container grid w-36 rotate-8 place-items-center transition-transform duration-600 hover:rotate-3 hover:duration-100 md:w-44 text-foreground [--sticker-fill:var(--color-surface)] ${className}`}
         >
             <svg
                 aria-hidden="true"

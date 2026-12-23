@@ -9,7 +9,6 @@ type Props = {
     lead: string
     paragraphs?: string[]
     crownClassName?: string
-    sticker?: ReactNode
     children?: ReactNode
 }
 
@@ -19,7 +18,6 @@ export default function PhotoIntro({
     lead,
     paragraphs = [],
     crownClassName = 'text-hairline',
-    sticker,
     children,
 }: Props) {
     return (
@@ -27,7 +25,7 @@ export default function PhotoIntro({
             <Crown className={crownClassName} />
             <div className="page-width grid gap-x-column gap-y-8 xl:grid-cols-2">
                 <div className="xl:col-span-2">{heading}</div>
-                <div className="relative mt-4 -mb-section -ml-bleed max-xl:order-1 max-xl:-mr-bleed">
+                <div className="mt-4 -mb-section -ml-bleed max-xl:order-1 max-xl:-mr-bleed">
                     <img
                         src={studioRoom}
                         alt={texts.about.photoAlt}
@@ -35,7 +33,6 @@ export default function PhotoIntro({
                         height={995}
                         className="h-auto min-h-full w-full object-cover object-[56%_50%]"
                     />
-                    {sticker}
                 </div>
                 <div className="flex max-w-[60ch] flex-col gap-5 xl:mt-4 xl:-mb-section xl:self-start">
                     <p className="font-display text-2xl text-pretty md:text-3xl md:[text-box:trim-start_cap_alphabetic]">

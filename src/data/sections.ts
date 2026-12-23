@@ -7,5 +7,6 @@ export const sections = [
     { href: '/#wspolpraca', label: texts.sections.collaboration, centered: true },
     { href: '/#zabiegi', label: texts.sections.treatments },
     { href: '/#cennik', label: texts.sections.prices },
+    { href: '/voucher', label: texts.voucher.heading },
     { href: contactHref, label: texts.sections.contact },
 ]

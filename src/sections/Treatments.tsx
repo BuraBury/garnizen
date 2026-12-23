@@ -1,6 +1,6 @@
-import MirrorSticker from '../components/MirrorSticker.tsx'
+import ArrowLink from '../components/ArrowLink.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
-import { Section, SectionHeading } from '../components/Section.tsx'
+import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import { oliveField } from '../data/glows.ts'
 import { contactHref } from '../data/links.ts'
@@ -13,24 +13,25 @@ const cardLooks = [
 ]
 
 export default function Treatments() {
-    const { heading, question, intro, items } = texts.treatments
+    const { heading, question, lead, intro, items } = texts.treatments
 
     return (
         <Section id="zabiegi" light className="bg-foreground text-surface">
             <PhotoIntro
-                heading={<SectionHeading>{heading}</SectionHeading>}
-                lead={question}
+                heading={
+                    <>
+                        <SectionHeading>{heading}</SectionHeading>
+                        <Subtitle>{question}</Subtitle>
+                    </>
+                }
+                lead={lead}
                 paragraphs={intro}
                 crownClassName="text-card-linen"
-                sticker={
-                    <MirrorSticker
-                        href={contactHref}
-                        className="absolute -top-6 right-gutter xl:top-auto xl:-right-11 xl:bottom-4"
-                    >
-                        {texts.book}
-                    </MirrorSticker>
-                }
-            />
+            >
+                <ArrowLink href={contactHref} className="mt-5 w-60 xl:mb-6">
+                    {texts.book}
+                </ArrowLink>
+            </PhotoIntro>
             <ol>
                 {items.map((item, index) => (
                     <TreatmentCard

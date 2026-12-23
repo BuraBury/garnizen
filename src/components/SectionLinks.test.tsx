@@ -58,3 +58,12 @@ it('marks nothing on a page whose sections the links do not point to', () => {
 
     expect(currentLinks()).toEqual([])
 })
+
+it('marks the voucher link on the voucher page', () => {
+    history.replaceState(null, '', '/voucher')
+    render(<SectionLinks className="" />)
+
+    const voucher = screen.getByRole('link', { name: 'Voucher' })
+    expect(currentLinks()).toEqual([voucher])
+    expect(voucher).toHaveAttribute('aria-current', 'page')
+})

@@ -28,7 +28,6 @@ export default function Prices() {
                         <BookingLink className="w-full max-md:order-last max-md:max-w-60 md:mt-10" />
                         <MirrorSticker
                             href="/voucher"
-                            tone="dark"
                             className="max-md:absolute max-md:top-22 max-md:right-5 max-md:w-32 md:mx-auto md:mt-16"
                         >
                             {texts.voucher.heading}
