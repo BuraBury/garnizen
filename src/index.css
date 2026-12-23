@@ -12,6 +12,8 @@
     --color-plum: #40252e;
     --color-porcelain: #f4efe7;
     --color-dusty-pink: #d1a5a0;
+    --color-postmark: #946969;
+    --color-error: #a3262a;
     --color-cta: rgb(232 223 209 / 12%);
     --color-cta-hover: rgb(232 223 209 / 4%);
     /* Lines, markers and links that [data-light] sections recolour. */
@@ -89,7 +91,8 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        html {
+        /* A link from another page opens this one at the teaser; ContactTeaser turns smooth scrolling on after that. */
+        html:not(:has(#porozmawiajmy:target)) {
             scroll-behavior: smooth;
         }
     }
@@ -122,6 +125,12 @@
 @layer components {
     .page-width {
         @apply mx-auto w-full max-w-page;
+    }
+
+    /* An SVG, because browsers drop thin gradient lines at some zoom levels. */
+    .ruled-lines {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 38.25h40' stroke='%23481c1d' stroke-opacity='.18' stroke-width='1.5'/%3E%3C/svg%3E")
+            0 0 / 2.5rem 2.5rem local;
     }
 
     .burger-menu {

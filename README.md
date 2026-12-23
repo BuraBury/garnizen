@@ -28,7 +28,15 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | Background movement       | `src/lib/gradientShader.ts` |
 | Routes                    | `src/routes`                |
 
-A new page is a new file in `src/routes`, named after its address: `src/routes/kontakt.tsx` serves `/kontakt`. `src/routeTree.gen.ts` is generated, so don't edit it.
+A new page is a new file in `src/routes` with an English name, plus a line in `src/routes.ts` that gives it its Polish address: `contact.tsx` serves `/kontakt`. `src/routeTree.gen.ts` is generated, so don't edit it.
+
+## Contact form
+
+The form on `/kontakt` emails the studio through [Cloudflare Email Service](https://developers.cloudflare.com/email-service/). It needs `garnizen.com` set up for Email Sending, and the recipient confirmed as a destination address. The recipient is set in both `src/data/texts.json` and `wrangler.jsonc`.
+
+`npm run dev` doesn't send anything: it prints the email in the terminal.
+
+One visitor can send about five messages a minute; the limit is in `wrangler.jsonc`. A message that fills in the hidden field meant for bots still arrives, with `[Spam?]` in the subject. When an email can't be sent, the Worker's logs show the error code.
 
 ## Releasing
 

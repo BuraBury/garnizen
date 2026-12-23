@@ -1,6 +1,7 @@
 import studioBathroom from '../assets/studio-bathroom.jpg'
 import texts from '../data/texts.json'
 import About from '../sections/About.tsx'
+import ContactTeaser from '../sections/ContactTeaser.tsx'
 import Hero from '../sections/Hero.tsx'
 import Prices from '../sections/Prices.tsx'
 import Treatments from '../sections/Treatments.tsx'
@@ -21,6 +22,7 @@ export default function HomePage() {
                 loading="lazy"
                 className="aspect-4/5 w-full object-cover md:aspect-auto md:h-svh"
             />
+            <ContactTeaser />
         </PageLayout>
     )
 }

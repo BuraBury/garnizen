@@ -63,7 +63,7 @@ it('opens the skincare page with its treatments by brand, contraindications and 
     )
     const accordions = within(treatments).getAllByRole('group')
     expect(accordions).toHaveLength(4)
-    for (const accordion of accordions) expect(accordion).toHaveAttribute('name', 'pielegnacja')
+    for (const accordion of accordions) expect(accordion).toHaveAttribute('name', 'skincare')
     const contents = within(treatments).getByRole('navigation', { name: 'Marki' })
     expect(within(contents).getByRole('link', { name: 'Medik8' })).toHaveAttribute(
         'href',
@@ -107,9 +107,38 @@ it('opens the voucher page with its terms and the contact section', async () => 
     await renderAt('/voucher')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Voucher' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Zamów voucher' })).toHaveAttribute('href', '#kontakt')
+    expect(screen.getByRole('link', { name: 'Zamów voucher' })).toHaveAttribute(
+        'href',
+        '/#porozmawiajmy',
+    )
     expect(screen.getByRole('region', { name: 'Regulamin' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
+it('leads every contact link on the home page to the teaser', async () => {
+    await renderAt('/')
+
+    for (const name of ['Kontakt', 'Zarezerwuj rytuał']) {
+        for (const link of screen.getAllByRole('link', { name })) {
+            expect(link).toHaveAttribute('href', '/#porozmawiajmy')
+        }
+    }
+})
+
+it('leads from the teaser above the contact section to the contact form', async () => {
+    await renderAt('/')
+    const teaser = screen.getByRole('region', { name: 'Porozmawiajmy' })
+
+    expect(teaser.nextElementSibling).toHaveAttribute('id', 'kontakt')
+    expect(within(teaser).getByRole('link', { name: 'Napisz' })).toHaveAttribute('href', '/kontakt')
+})
+
+it('opens the contact page with the form and the contact section, without the teaser', async () => {
+    await renderAt('/kontakt')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Napisz do mnie' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+    expect(screen.queryByRole('region', { name: 'Porozmawiajmy' })).not.toBeInTheDocument()
 })
 
 it.each(['/', '/voucher'])('shares %s with the logo on the plum link preview', async (path) => {

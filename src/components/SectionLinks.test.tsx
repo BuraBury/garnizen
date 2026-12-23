@@ -35,7 +35,7 @@ it('marks the last section that has reached the middle of the screen', () => {
         wspolpraca: -800,
         zabiegi: -400,
         cennik: screenMiddle - 1,
-        kontakt: 900,
+        porozmawiajmy: 900,
     })
     render(<SectionLinks className="" />)
 
@@ -43,9 +43,9 @@ it('marks the last section that has reached the middle of the screen', () => {
 })
 
 it('follows the scroll to the next section', () => {
-    placeSections({ zabiegi: -400, cennik: 100, kontakt: 900 })
+    placeSections({ zabiegi: -400, cennik: 100, porozmawiajmy: 900 })
     render(<SectionLinks className="" />)
-    document.getElementById('kontakt')!.getBoundingClientRect = () => ({ top: 0 }) as DOMRect
+    document.getElementById('porozmawiajmy')!.getBoundingClientRect = () => ({ top: 0 }) as DOMRect
     fireEvent.scroll(window)
 
     expect(currentLinks()).toEqual([screen.getByRole('link', { name: 'Kontakt' })])
@@ -53,7 +53,7 @@ it('follows the scroll to the next section', () => {
 
 it('marks nothing on a page whose sections the links do not point to', () => {
     history.replaceState(null, '', '/hirudoterapia')
-    placeSections({ kontakt: 0 })
+    placeSections({ porozmawiajmy: 0 })
     render(<SectionLinks className="" />)
 
     expect(currentLinks()).toEqual([])
