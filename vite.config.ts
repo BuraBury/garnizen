@@ -4,6 +4,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import pkg from './package.json' with { type: 'json' }
+import { routes } from './src/routes.ts'
 
 const hideTextUntilFontLoads = {
     name: 'font-display-block',
@@ -18,6 +19,7 @@ export default defineConfig(({ mode }) => ({
     plugins: [
         mode !== 'test' && cloudflare({ viteEnvironment: { name: 'ssr' } }),
         tanstackStart({
+            router: { virtualRouteConfig: routes },
             server: { build: { inlineCss: true } },
             prerender: {
                 enabled: true,
@@ -36,5 +38,6 @@ export default defineConfig(({ mode }) => ({
         dir: './src',
         environment: 'jsdom',
         setupFiles: './src/test/setup.ts',
+        alias: { 'cloudflare:workers': '/src/test/cloudflareWorkers.ts' },
     },
 }))

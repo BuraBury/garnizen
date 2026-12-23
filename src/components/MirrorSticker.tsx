@@ -1,21 +1,4 @@
-const size = 240
-const lobes = 12
-const lobeDepth = 3.6
-
-function wavyCircle(radius: number) {
-    const steps = 288
-    const points = Array.from({ length: steps }, (_, step) => {
-        const angle = (step / steps) * 2 * Math.PI
-        const reach = radius + lobeDepth * Math.cos(lobes * angle)
-        const x = size / 2 + reach * Math.sin(angle)
-        const y = size / 2 - reach * Math.cos(angle)
-        return `${x.toFixed(1)} ${y.toFixed(1)}`
-    })
-    return `M${points.join('L')}Z`
-}
-
-const outline = wavyCircle(112)
-const innerLine = wavyCircle(100)
+import { stickerInnerLine, stickerOutline, stickerSize } from '../lib/stickerShape.ts'
 
 const tones = {
     light: 'text-plum [--sticker-fill:var(--color-foreground)]',
@@ -37,15 +20,20 @@ export default function MirrorSticker({ href, tone = 'light', className = '', ch
         >
             <svg
                 aria-hidden="true"
-                viewBox={`0 0 ${size} ${size}`}
+                viewBox={`0 0 ${stickerSize} ${stickerSize}`}
                 className="col-start-1 row-start-1 w-full"
             >
                 <path
-                    d={outline}
+                    d={stickerOutline}
                     className="fill-(--sticker-fill) stroke-current"
                     strokeWidth="2.5"
                 />
-                <path d={innerLine} fill="none" className="stroke-current" strokeWidth="1.25" />
+                <path
+                    d={stickerInnerLine}
+                    fill="none"
+                    className="stroke-current"
+                    strokeWidth="1.25"
+                />
             </svg>
             <span className="col-start-1 row-start-1 max-w-[80%] text-center font-display text-[14cqw] leading-[1.05]">
                 {children}
