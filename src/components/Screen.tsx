@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
-import { heroField } from '../data/glows.ts'
+import type { GlowField } from '../data/glows.ts'
 import GrainGradient from './GrainGradient.tsx'
 
-export default function Screen({ children }: { children: ReactNode }) {
+type Props = { field: GlowField; children: ReactNode }
+
+export default function Screen({ field, children }: Props) {
     return (
         <div className="relative isolate min-h-(--screen-height)">
-            <GrainGradient field={heroField} />
+            <GrainGradient field={field} />
             <div className="flex min-h-svh flex-col px-gutter pt-4 pb-8">{children}</div>
         </div>
     )

@@ -3,14 +3,14 @@ import Header from '../components/Header.tsx'
 import { useGlideToSections } from '../hooks/useGlideToSections.ts'
 import Contact from '../sections/Contact.tsx'
 
-type Props = { alwaysShowLogo?: boolean; children: ReactNode }
+type Props = { startsWithHero?: boolean; children: ReactNode }
 
-export default function PageLayout({ alwaysShowLogo, children }: Props) {
+export default function PageLayout({ startsWithHero, children }: Props) {
     useGlideToSections()
 
     return (
         <>
-            <Header alwaysShowLogo={alwaysShowLogo} />
+            <Header startsWithHero={startsWithHero} />
             <main>
                 {children}
                 <Contact />

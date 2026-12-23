@@ -12,7 +12,7 @@ const { heading, priceName, lead, intro, effects, posture, indications, contrain
 
 export default function VisceralTherapyPage() {
     return (
-        <PageLayout alwaysShowLogo>
+        <PageLayout>
             <TreatmentIntro
                 id="terapia-wisceralna"
                 heading={heading}

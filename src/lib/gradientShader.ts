@@ -21,10 +21,14 @@ function addGlow(glow: Glow) {
     ].join(', ')});`
 }
 
-export const gradientShader = ({ artboard, ground, glows }: GlowField) => `
+const keepGlowsRound = ({ width, height }: GlowField['artboard']) =>
+    `roundness = sqrt(vec2(1. / aspect, aspect) * ${vec(width / height, height / width)});`
+
+export const gradientShader = ({ artboard, ground, glows, circular = false }: GlowField) => `
 precision highp float;
 uniform vec2 resolution;
 uniform float seconds;
+vec2 roundness = vec2(1.);
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -46,7 +50,7 @@ float softNoise(vec2 p) {
 
 vec3 glow(vec3 c, vec2 p, vec3 color, float opacity, vec2 center, vec2 spread, vec2 drift, float growth, float duration) {
   float t = .5 - .5 * cos(3.14159 * seconds / duration);
-  vec2 d = (p - center - drift * t) / (spread * mix(1., growth, t));
+  vec2 d = (p - center - drift * t) / (spread * roundness * mix(1., growth, t));
   return mix(c, color, opacity * exp(-.5 * dot(d, d)));
 }
 
@@ -64,9 +68,10 @@ void main() {
   // Moves less in the middle and at the bottom, where text sits, so it stays readable.
   float awayFromLogo = smoothstep(.08, .45, length((uv - .5) * vec2(aspect, 1.)));
   float awayFromSignOff = 1. - smoothstep(.6, 1., uv.y);
-  vec2 bend = (w - .5) * .6 * awayFromLogo * awayFromSignOff;
+  vec2 bend = (w - .5) * ${circular ? '.15' : '.6'} * awayFromLogo * awayFromSignOff;
   vec2 p = (uv + bend * vec2(1. / aspect, 1.)) * ${vec(artboard.width, artboard.height)};
 
+  ${circular ? keepGlowsRound(artboard) : ''}
   vec3 c = ${rgb(ground)};
   ${glows.map(addGlow).join('\n  ')}
 

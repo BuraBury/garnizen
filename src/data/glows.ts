@@ -16,6 +16,7 @@ export type GlowField = {
     ground: string
     glows: Glow[]
     grain: string
+    circular?: boolean
 }
 
 const drifts = {
@@ -23,6 +24,13 @@ const drifts = {
     b: { x: -50, y: 60, scale: 0.9, seconds: 18 },
     c: { x: 40, y: -50, scale: 1.2, seconds: 16 },
     d: { x: -60, y: -35, scale: 1.1, seconds: 21 },
+}
+
+const wideDrifts = {
+    a: { x: 260, y: 70, scale: 1.2, seconds: 8 },
+    b: { x: -220, y: 120, scale: 0.85, seconds: 10 },
+    c: { x: 120, y: -110, scale: 1.2, seconds: 9 },
+    d: { x: -100, y: -130, scale: 1.15, seconds: 11 },
 }
 
 const marsala = '#743c3c'
@@ -34,8 +42,98 @@ const copperLight = '#d4a083'
 const plum = '#40252e'
 const porcelain = '#f4efe7'
 const linen = '#d1c3b3'
+const aubergine = '#4a2c40'
 
 export const heroField: GlowField = {
+    artboard: { width: 1180, height: 630 },
+    ground: '#481c1d',
+    grain: 'opacity-55 mix-blend-overlay',
+    circular: true,
+    glows: [
+        {
+            color: marsala,
+            drift: wideDrifts.a,
+            left: 169,
+            top: -185,
+            width: 680,
+            height: 377,
+            blur: 50,
+            opacity: 1,
+        },
+        {
+            color: dustyRose,
+            drift: wideDrifts.b,
+            left: 871,
+            top: -174,
+            width: 523,
+            height: 374,
+            blur: 55,
+            opacity: 0.62,
+        },
+        {
+            color: copper,
+            drift: wideDrifts.c,
+            left: -286,
+            top: 286,
+            width: 703,
+            height: 432,
+            blur: 95,
+            opacity: 1,
+        },
+        {
+            color: copperLight,
+            drift: wideDrifts.d,
+            left: 62,
+            top: 337,
+            width: 354,
+            height: 338,
+            blur: 61,
+            opacity: 0.83,
+        },
+        {
+            color: nearBlack,
+            drift: wideDrifts.b,
+            left: 649,
+            top: 268,
+            width: 456,
+            height: 328,
+            blur: 50,
+            opacity: 0.68,
+        },
+        {
+            color: aubergine,
+            drift: wideDrifts.a,
+            left: 537,
+            top: 417,
+            width: 227,
+            height: 293,
+            blur: 50,
+            opacity: 0.41,
+        },
+        {
+            color: dustyRose,
+            drift: wideDrifts.d,
+            left: 930,
+            top: 396,
+            width: 425,
+            height: 339,
+            blur: 50,
+            opacity: 0.66,
+        },
+        {
+            color: nearBlack,
+            drift: wideDrifts.c,
+            left: 386,
+            top: 371,
+            width: 215,
+            height: 334,
+            blur: 51,
+            opacity: 0.42,
+        },
+    ],
+}
+
+export const marsalaField: GlowField = {
     artboard: { width: 390, height: 844 },
     ground: '#481c1d',
     grain: 'opacity-55 mix-blend-overlay',

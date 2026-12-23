@@ -1,5 +1,6 @@
+import { contactHref } from '../data/links.ts'
 import texts from '../data/texts.json'
-import BookingLink from './BookingLink.tsx'
+import ArrowLink from './ArrowLink.tsx'
 import PhotoIntro from './PhotoIntro.tsx'
 
 type Props = {
@@ -8,10 +9,19 @@ type Props = {
     lead: string
     paragraphs: string[]
     price?: string
-    cta?: string
+    cta?: { href: string; label: string }
 }
 
-export default function TreatmentIntro({ id, heading, lead, paragraphs, price, cta }: Props) {
+const booking = { href: contactHref, label: texts.book }
+
+export default function TreatmentIntro({
+    id,
+    heading,
+    lead,
+    paragraphs,
+    price,
+    cta = booking,
+}: Props) {
     return (
         <section aria-labelledby={id} className="bg-surface pt-header">
             <PhotoIntro
@@ -29,7 +39,9 @@ export default function TreatmentIntro({ id, heading, lead, paragraphs, price, c
                         <dd className="font-display text-3xl lining-nums">{price}</dd>
                     </dl>
                 )}
-                <BookingLink className="mt-5 w-60 xl:mb-16">{cta}</BookingLink>
+                <ArrowLink href={cta.href} accent className="mt-5 w-60 xl:mb-16">
+                    {cta.label}
+                </ArrowLink>
             </PhotoIntro>
         </section>
     )
