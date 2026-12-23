@@ -2,14 +2,16 @@ import { useRef } from 'react'
 import signet from '../assets/signet.webp'
 import texts from '../data/texts.json'
 import { useLogoPassed } from '../hooks/useLogoPassed.ts'
-import { useOverLight } from '../hooks/useOverLight.ts'
+import { topEdge, useUnderHeader } from '../hooks/useUnderHeader.ts'
 import BurgerMenu from './BurgerMenu.tsx'
 import SectionLinks from './SectionLinks.tsx'
 
 export default function Header({ alwaysShowLogo = false }: { alwaysShowLogo?: boolean }) {
     const header = useRef<HTMLElement>(null)
     const logoPassed = useLogoPassed(header) || alwaysShowLogo
-    const glassFill = useOverLight()
+    const isOverClearSection = useUnderHeader('[data-clear-header]', topEdge)
+    const showGlass = logoPassed && !isOverClearSection
+    const glassFill = useUnderHeader('[data-light]')
         ? '[--glass-fill:--alpha(var(--color-surface)/70%)]'
         : '[--glass-fill:--alpha(var(--color-foreground)/8%)]'
 
@@ -17,7 +19,7 @@ export default function Header({ alwaysShowLogo = false }: { alwaysShowLogo?: bo
         <header ref={header} className="fixed inset-x-0 top-0 z-10 h-header px-gutter pt-4">
             <div
                 aria-hidden="true"
-                className={`glass absolute inset-0 -z-10 transition-[opacity,background-color] duration-500 ${glassFill} ${logoPassed ? '' : 'opacity-0'}`}
+                className={`glass absolute inset-0 -z-10 transition-[opacity,background-color] duration-500 ${glassFill} ${showGlass ? '' : 'opacity-0'}`}
             />
             <a
                 href="/#top"

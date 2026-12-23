@@ -27,7 +27,7 @@ export default function ContactForm() {
         <section
             id="napisz"
             aria-labelledby={headingId}
-            className="bg-surface px-gutter pt-[calc(var(--spacing-header)+2.5rem)] pb-section"
+            className="bg-surface px-gutter pt-[calc(var(--spacing-header)+1.5rem)] md:pt-[calc(var(--spacing-header)+2.5rem)] pb-section"
         >
             <div data-light className="page-width grid md:min-h-162 bg-porcelain text-surface">
                 {sent ? <ThankYou /> : <Postcard onSent={() => setSent(true)} />}

@@ -4,7 +4,7 @@ type Props = { sidebar: ReactNode; sidebarClassName?: string; children: ReactNod
 
 export default function SidebarLayout({ sidebar, sidebarClassName = '', children }: Props) {
     return (
-        <div className="page-width grid gap-x-column gap-y-12 md:grid-cols-[3fr_7fr]">
+        <div className="page-width grid gap-x-column gap-y-8 md:gap-y-12 md:grid-cols-[3fr_7fr]">
             <div
                 className={`md:self-start md:top-[calc(var(--spacing-header)+2.5rem)] md:[@media(min-height:54rem)]:sticky ${sidebarClassName}`}
             >

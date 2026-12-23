@@ -29,7 +29,7 @@ export function SectionHeading({ children }: { children: ReactNode }) {
 
 export function Subtitle({ children }: { children: ReactNode }) {
     return (
-        <span className="mt-6 block font-sans text-base tracking-[0.32em] text-balance uppercase md:text-lg">
+        <span className="mt-4 block font-sans md:mt-6 text-base tracking-[0.32em] text-balance uppercase md:text-lg">
             {children}
         </span>
     )

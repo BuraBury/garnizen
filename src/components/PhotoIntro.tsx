@@ -21,7 +21,7 @@ export default function PhotoIntro({
     children,
 }: Props) {
     return (
-        <div className="relative @container px-gutter py-section">
+        <div className="relative @container px-gutter pt-crown pb-section">
             <Crown className={crownClassName} />
             <div className="page-width grid gap-x-column gap-y-8 xl:grid-cols-2">
                 <div className="xl:col-span-2">{heading}</div>
