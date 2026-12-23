@@ -1,0 +1,49 @@
+.about-me-intro {
+    --visible-height: calc(100svh - var(--spacing-header));
+    --row-padding: clamp(0.375rem, var(--visible-height) * 0.0135, 0.75rem);
+
+    grid-template-columns: 57fr 43fr;
+    min-height: var(--visible-height);
+    container-type: inline-size;
+}
+
+.about-me-panel {
+    position: relative;
+    min-width: 0;
+    padding: min(var(--visible-height) * 0.135, 8.5rem) var(--spacing-gutter)
+        min(var(--visible-height) * 0.04, 4rem) min(5.5cqw, 5rem);
+}
+
+.about-me-cornice {
+    position: absolute;
+    top: min(var(--visible-height) * 0.03, 2rem);
+    left: 0;
+    width: 100%;
+    height: min(var(--visible-height) * 0.055, 3rem);
+}
+
+.about-me-title {
+    align-self: flex-end;
+    margin: min(var(--visible-height) * 0.01, 0.75rem) -0.04em 0 0;
+    font-size: min(12.8cqw, var(--visible-height) * 0.2);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.about-me-body {
+    display: flex;
+    flex-direction: column;
+    gap: min(var(--visible-height) * 0.025, 1.5rem);
+    margin-top: min(var(--visible-height) * 0.035, 2.5rem);
+}
+
+.about-me-lead {
+    font-size: clamp(1.25rem, var(--visible-height) * 0.034, 1.875rem);
+    line-height: 1.25;
+}
+
+.about-me-copy {
+    font-size: clamp(0.9375rem, var(--visible-height) * 0.0195, 1.0625rem);
+    line-height: 1.6;
+}

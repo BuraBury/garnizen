@@ -1,0 +1,243 @@
+.arch-entrance {
+    position: relative;
+    height: 100svh;
+}
+
+/* Short, so the header turns to glass before the text scrolls under it. */
+.arch-clear-header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 8svh;
+}
+
+.arch-stage {
+    /* The photo covers the stage from its top edge, so the drawn cornice can meet the one in it. */
+    --photo-height: max(108cqh, 68cqw);
+    --photo-width: calc(var(--photo-height) * 1.589);
+    --room-edge: 43cqw;
+    --text-left: max(var(--spacing-gutter), calc(50cqw - var(--container-page) / 2));
+
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    container-type: size;
+}
+
+.arch-cornice {
+    position: absolute;
+    top: calc(var(--photo-height) * 0.0713);
+    left: 0;
+    width: 100%;
+    height: calc(var(--photo-height) * 0.0561);
+}
+
+.arch-panel {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--room-edge);
+    overflow: hidden;
+    background: var(--color-surface);
+}
+
+.arch-panel-content {
+    width: 100cqw;
+    height: 100%;
+}
+
+/* A wall around an arched hole. It opens by scaling, which needs no repainting. */
+.arch-wall {
+    display: none;
+    position: absolute;
+    inset: 16cqh 31cqw -50cqh;
+    border-radius: 19cqw 19cqw 0 0;
+    box-shadow: 0 0 0 100cqmax var(--color-surface);
+    transform-origin: 50% 59cqh;
+    scale: 4.5;
+}
+
+.arch-wall-cornice {
+    display: none;
+    opacity: 0;
+}
+
+.arch-room {
+    position: absolute;
+    top: 0;
+    left: calc(var(--room-edge) - var(--photo-width) * 0.2316);
+    width: var(--photo-width);
+    max-width: none;
+    height: var(--photo-height);
+    transform-origin: top;
+}
+
+.arch-shade-menu {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--photo-height) * 0.1285);
+    background: linear-gradient(rgb(23 22 21 / 70%), rgb(23 22 21 / 45%) 50%, transparent);
+}
+
+.arch-shade-title {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgb(23 22 21 / 20%),
+        rgb(23 22 21 / 55%) 36%,
+        rgb(23 22 21 / 45%) 58%,
+        transparent 80%
+    );
+    opacity: 0;
+}
+
+.arch-shade-edge {
+    position: absolute;
+    top: calc(var(--photo-height) * 0.1285);
+    bottom: 0;
+    left: var(--room-edge);
+    width: 32cqw;
+    background: linear-gradient(90deg, rgb(23 22 21 / 62%), transparent);
+}
+
+.arch-text {
+    position: absolute;
+    top: calc(var(--photo-height) * 0.1285 + 4.5cqh);
+    left: var(--text-left);
+    width: min(26.25rem, calc(var(--room-edge) - var(--text-left) - 1.5rem));
+}
+
+.arch-title {
+    width: fit-content;
+    margin-left: -0.04em;
+    font-size: min(12.8cqw, 20cqh);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.arch-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5cqh;
+    margin-top: 4cqh;
+}
+
+.arch-lead {
+    font-size: clamp(1.25rem, 3.4cqh, 1.875rem);
+    line-height: 1.25;
+}
+
+.arch-copy {
+    font-size: clamp(0.9375rem, 1.95cqh, 1.0625rem);
+    line-height: 1.6;
+}
+
+/* Only a script closes the arch, so without one the room is simply open. */
+@media (prefers-reduced-motion: no-preference) {
+    /* The stage stays pinned while the page scrolls along the runway, until the arch is open. */
+    .arch-entrance:has(> [data-arch]) {
+        height: 250svh;
+    }
+
+    html:has([data-arch='opening']) {
+        overflow: hidden;
+        scrollbar-gutter: stable;
+    }
+
+    .arch-stage[data-arch] {
+        pointer-events: none;
+
+        .arch-wall,
+        .arch-wall-cornice {
+            display: block;
+        }
+
+        /* Ready on the compositor before the arch opens, so the first frame isn't late. */
+        :is(
+            .arch-wall,
+            .arch-wall-cornice,
+            .arch-panel,
+            .arch-panel-content,
+            .arch-room,
+            .arch-shade-title,
+            .arch-shade-edge,
+            .arch-title,
+            .arch-details
+        ) {
+            will-change: translate, scale, opacity;
+        }
+    }
+
+    [data-arch='closed'] {
+        .arch-wall {
+            scale: 1;
+        }
+
+        .arch-wall-cornice,
+        .arch-shade-title {
+            opacity: 1;
+        }
+
+        .arch-panel {
+            translate: calc(var(--room-edge) * -1);
+        }
+
+        /* The content moves against the panel, so only the panel's edge seems to move. */
+        .arch-panel-content {
+            translate: var(--room-edge);
+        }
+
+        .arch-room {
+            translate: calc(50cqw - var(--room-edge) - var(--photo-width) * 0.2684);
+            scale: 1.12;
+        }
+
+        .arch-shade-edge {
+            translate: calc(var(--room-edge) * -1);
+            opacity: 0;
+        }
+
+        .arch-title {
+            translate: calc(50cqw - var(--text-left) - 50%) 14cqh;
+            scale: 1.478;
+        }
+
+        .arch-details:not(:focus-within) {
+            opacity: 0;
+        }
+    }
+
+    [data-arch='opening'] {
+        /* Starts before the arch has fully opened, so the movement never stops. */
+        :is(
+            .arch-panel,
+            .arch-panel-content,
+            .arch-room,
+            .arch-shade-title,
+            .arch-shade-edge,
+            .arch-title
+        ) {
+            transition: 1s cubic-bezier(0.45, 0, 0.2, 1) 0.6s;
+        }
+
+        .arch-wall {
+            transition: scale 1.05s cubic-bezier(0.5, 0, 0.5, 1);
+        }
+
+        .arch-room {
+            transition-property: translate, scale;
+            transition-duration: 1s, 1.05s;
+            transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1), cubic-bezier(0.5, 0, 0.5, 1);
+            transition-delay: 0.6s, 0s;
+        }
+
+        .arch-wall-cornice {
+            transition: opacity 0.3s linear;
+        }
+
+        .arch-details {
+            transition: opacity 0.5s ease 1.15s;
+        }
+    }
+}

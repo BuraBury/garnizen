@@ -4,7 +4,7 @@ import { keepShortWords } from '../lib/keepShortWords.ts'
 type Props = { items: PriceItem[]; compact?: boolean; className?: string }
 
 export default function PriceList({ items, compact = false, className }: Props) {
-    const row = compact ? 'gap-y-1 py-2' : 'gap-y-1.5 py-5'
+    const row = compact ? 'gap-y-1 py-2' : 'rise gap-y-1.5 border-b border-rule py-5 first:border-t'
     const text = compact ? 'text-lg/snug' : 'text-2xl/tight'
 
     return (

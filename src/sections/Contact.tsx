@@ -27,9 +27,12 @@ export default function Contact() {
     ]
 
     return (
-        <Section id="kontakt" className="relative bg-olive px-gutter py-section max-md:pt-20">
+        <Section
+            id="kontakt"
+            className="relative bg-plum px-gutter pt-crown pb-section max-md:pt-20"
+        >
             <Crown className="text-accent/30" />
-            <div className="page-width grid gap-x-column gap-y-12 md:grid-cols-[3fr_7fr]">
+            <div className="page-width grid gap-x-column gap-y-8 md:gap-y-12 md:grid-cols-[3fr_7fr]">
                 <div className="contents md:block">
                     <div className="sr-only">
                         <SectionHeading>{heading}</SectionHeading>
@@ -47,7 +50,7 @@ export default function Contact() {
                         <SocialLink href={googleUrl} label={google} icon={<GoogleIcon />} />
                     </div>
                 </div>
-                <address className="grid gap-10 not-italic max-md:-mt-12">
+                <address className="grid gap-8 not-italic max-md:-mt-8 md:gap-10">
                     {rows.map(({ label, href, lines }) => (
                         <ArrowLink
                             key={label}

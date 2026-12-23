@@ -6,11 +6,15 @@ type Props = { id: string; heading: string; items: { name: string; text: string 
 
 export default function TreatmentFacts({ id, heading, items }: Props) {
     return (
-        <Section id={id} light className="relative bg-foreground px-gutter py-section text-surface">
+        <Section
+            id={id}
+            light
+            className="relative bg-foreground px-gutter pt-crown pb-section text-surface"
+        >
             <Crown className="text-card-linen" />
             <div className="page-width">
                 <SectionHeading>{heading}</SectionHeading>
-                <dl className="mt-12 grid gap-x-column gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+                <dl className="mt-8 grid md:mt-12 gap-x-column gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                     {items.map(({ name, text }) => (
                         <div
                             key={name}

@@ -3,9 +3,13 @@ import { keepShortWords } from '../lib/keepShortWords.ts'
 
 type Props = { name: string; title: string; children: ReactNode }
 
+// A fixed fade distance, because an open item can be taller than the screen and would stay faded.
 export default function Accordion({ name, title, children }: Props) {
     return (
-        <details name={name} className="accordion group border-b border-rule">
+        <details
+            name={name}
+            className="accordion rise group border-b border-rule [animation-range:entry_entry_10rem]"
+        >
             <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
                 <PlusIcon />
                 <span className="font-display text-xl/tight text-pretty lining-nums">

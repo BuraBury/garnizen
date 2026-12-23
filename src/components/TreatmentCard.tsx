@@ -18,17 +18,17 @@ type Props = {
 export default function TreatmentCard({ number, name, description, href, look, field }: Props) {
     return (
         <li
-            className={`relative isolate flex min-h-136 px-gutter py-10 md:py-14 [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-header ${look}`}
+            className={`relative isolate flex min-h-136 px-gutter py-8 md:py-14 [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-header ${look}`}
         >
             {field && <GrainGradient field={field} />}
-            <div className="page-width flex flex-col gap-8 md:flex-row md:justify-between md:gap-16">
+            <div className="page-width flex flex-col gap-6 md:flex-row md:justify-between md:gap-16">
                 <div className="flex flex-col md:max-w-md">
                     <NumberBadge number={number} className="size-12 text-xl" />
                     <h3 className="mt-5 font-display text-4xl text-balance md:text-5xl">{name}</h3>
                     <p className="mt-5 font-normal text-pretty md:mt-8">
                         {keepShortWords(description)}
                     </p>
-                    <ArrowLink href={href} className="mt-10 w-60 md:mt-auto">
+                    <ArrowLink href={href} className="mt-7 w-60 md:mt-auto">
                         {texts.treatments.more}
                     </ArrowLink>
                 </div>

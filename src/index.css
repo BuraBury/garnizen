@@ -1,4 +1,9 @@
 @import 'tailwindcss';
+@import './arch-entrance.css' layer(components);
+@import './about-me-intro.css' layer(components);
+
+/* Desktop windows tall enough for the arch entrance. */
+@custom-variant arch (@media (width >= 64rem) and (height >= 40rem));
 
 @theme {
     --color-*: initial;
@@ -9,8 +14,8 @@
     --color-hairline: #743c3c;
     --color-card-linen: #d1c3b3;
     --color-card-rose: #b78e8a;
+    --color-copper: #b97858;
     --color-plum: #40252e;
-    --color-olive: #3f4031;
     --color-porcelain: #f4efe7;
     --color-dusty-pink: #d1a5a0;
     --color-postmark: #946969;
@@ -34,6 +39,8 @@
     --spacing-gutter: 1.5rem;
     --spacing-header: 4.75rem;
     --spacing-section: 7rem;
+    /* Above a heading that sits under a Crown. */
+    --spacing-crown: 7rem;
     --spacing-column: clamp(2.5rem, 6vw, 6rem);
     /* From inside .page-width to the screen edge; needs an @container that spans the gutter. */
     --spacing-bleed: calc(
@@ -44,7 +51,6 @@
 
     --animate-logo-in: fade-in 1.5s ease backwards;
     --animate-page-in: fade-in 1.5s ease;
-    --animate-button-in: fade-in 1s cubic-bezier(0.25, 1, 0.5, 1) 0.5s backwards;
 
     @keyframes fade-in {
         from {
@@ -84,6 +90,13 @@
         /* iOS Safari shows the page below 100lvh, behind its floating toolbar. */
         @supports (-webkit-touch-callout: none) {
             --screen-height: calc(100lvh + 4rem);
+        }
+    }
+
+    @media (width < 48rem) {
+        :root {
+            --spacing-section: 3.5rem;
+            --spacing-crown: 5.5rem;
         }
     }
 
@@ -181,6 +194,26 @@
         }
     }
 
+    /* On phones the two sentences take turns, each for half of the loop. */
+    @media (width < 48rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        .credo {
+            display: grid;
+
+            > * {
+                grid-area: 1 / 1;
+                animation: credo-turn 5s ease -0.5s infinite both paused;
+            }
+
+            > :last-child {
+                animation-delay: 2s;
+            }
+
+            &[data-revealed] > * {
+                animation-play-state: running;
+            }
+        }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
         @supports (animation-timeline: view()) and (animation-range: entry) {
             .rise {
@@ -213,5 +246,22 @@
     from {
         opacity: 0;
         translate: 0 3rem;
+    }
+}
+
+@keyframes credo-turn {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+    10%,
+    45% {
+        opacity: 1;
+        translate: 0 0;
+    }
+    55%,
+    to {
+        opacity: 0;
+        translate: 0 -0.75rem;
     }
 }
