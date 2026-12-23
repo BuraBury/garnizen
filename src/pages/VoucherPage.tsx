@@ -8,13 +8,13 @@ const { heading, order, lead, intro, terms } = texts.voucher
 
 export default function VoucherPage() {
     return (
-        <PageLayout alwaysShowLogo>
+        <PageLayout>
             <TreatmentIntro
                 id="voucher"
                 heading={heading}
                 lead={lead}
                 paragraphs={intro}
-                cta={order}
+                cta={{ href: '/kontakt', label: order }}
             />
             <Terms />
         </PageLayout>

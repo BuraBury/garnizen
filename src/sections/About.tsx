@@ -7,7 +7,7 @@ import Credentials from '../components/Credentials.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
-import { creamField, heroField } from '../data/glows.ts'
+import { creamField, marsalaField } from '../data/glows.ts'
 import { instagramUrl } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
@@ -89,7 +89,7 @@ export default function About() {
                     className="fade-reveal relative isolate mx-auto grid max-w-4xl gap-x-12 gap-y-8 px-6 py-8 md:grid-cols-2 md:p-12"
                 >
                     <CenteredTarget id="wspolpraca" />
-                    <GrainGradient field={heroField} />
+                    <GrainGradient field={marsalaField} />
                     <div className="flex flex-col gap-4">
                         <h3 className="font-display text-4xl text-balance text-accent md:text-5xl">
                             {collaboration.heading}
@@ -109,7 +109,9 @@ export default function About() {
                                 </li>
                             ))}
                         </ul>
-                        <BookingLink>{collaboration.cta}</BookingLink>
+                        <ArrowLink href="/kontakt" accent className="w-60">
+                            {collaboration.cta}
+                        </ArrowLink>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@ import PageLayout from './PageLayout.tsx'
 
 export default function ContactPage() {
     return (
-        <PageLayout alwaysShowLogo>
+        <PageLayout>
             <ContactForm />
         </PageLayout>
     )

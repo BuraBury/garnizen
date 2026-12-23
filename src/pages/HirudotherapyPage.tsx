@@ -13,7 +13,7 @@ const { heading, lead, intro, saliva, indications, contraindications, aftercare 
 
 export default function HirudotherapyPage() {
     return (
-        <PageLayout alwaysShowLogo>
+        <PageLayout>
             <TreatmentIntro
                 id="hirudoterapia"
                 heading={heading}
