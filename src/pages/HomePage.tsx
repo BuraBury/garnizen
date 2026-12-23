@@ -9,7 +9,7 @@ import PageLayout from './PageLayout.tsx'
 
 export default function HomePage() {
     return (
-        <PageLayout>
+        <PageLayout startsWithHero>
             <Hero />
             <About />
             <Treatments />

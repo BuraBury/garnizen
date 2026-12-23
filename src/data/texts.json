@@ -4,7 +4,10 @@
         "full": "Garnizen — Justyna Połoczańska"
     },
     "city": "Gdańsk",
-    "signOff": "Gdańsk · Garnizen · Twój Zen",
+    "hero": {
+        "tagline": ["Beauty · Therapy", "The private ritual"],
+        "signOff": ["Gdańsk", "Garnizen", "Twój Zen"]
+    },
     "menu": {
         "label": "Menu",
         "open": "Otwórz menu",
