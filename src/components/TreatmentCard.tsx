@@ -10,7 +10,7 @@ type Props = {
     number: number
     name: string
     description: string
-    href?: string
+    href: string
     look: string
     field?: GlowField
 }

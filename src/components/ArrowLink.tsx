@@ -3,7 +3,7 @@ import texts from '../data/texts.json'
 import Icon from './icons/Icon.tsx'
 
 type Props = {
-    href?: string
+    href: string
     newTab?: boolean
     accent?: boolean
     className?: string

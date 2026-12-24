@@ -1,4 +1,4 @@
-import { contactHref } from './links.ts'
+import { contactTeaserHref } from './links.ts'
 import texts from './texts.json'
 
 export const sections = [
@@ -8,5 +8,5 @@ export const sections = [
     { href: '/#zabiegi', label: texts.sections.treatments },
     { href: '/#cennik', label: texts.sections.prices },
     { href: '/voucher', label: texts.voucher.heading },
-    { href: contactHref, label: texts.sections.contact },
+    { href: contactTeaserHref, label: texts.sections.contact },
 ]
