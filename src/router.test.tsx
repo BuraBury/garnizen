@@ -31,11 +31,10 @@ it('leaves the scroll position to the browser when the back button restores a pa
     expect(history.scrollRestoration).toBe('auto')
 })
 
-it('opens the home page with the logo, the booking link, the treatments and the price list', async () => {
+it('opens the home page with the logo, the treatments and the price list', async () => {
     await renderAt('/')
 
     expect(screen.getByRole('heading', { name: 'Garnizen — Justyna Połoczańska' })).toBeVisible()
-    expect(screen.getAllByRole('link', { name: 'Zarezerwuj rytuał' })[0]).toBeVisible()
     expect(screen.getByRole('region', { name: 'Zabiegi' })).toHaveAttribute('id', 'zabiegi')
     expect(screen.getByRole('region', { name: 'Cennik' })).toHaveAttribute('id', 'cennik')
 })
@@ -116,12 +115,21 @@ it('opens the voucher page with its terms and the contact section', async () => 
 it('leads every contact link on the home page to the teaser', async () => {
     await renderAt('/')
 
-    for (const name of ['Kontakt', 'Zarezerwuj rytuał']) {
-        for (const link of screen.getAllByRole('link', { name })) {
-            expect(link).toHaveAttribute('href', '/#porozmawiajmy')
-        }
+    for (const link of screen.getAllByRole('link', { name: 'Kontakt' })) {
+        expect(link).toHaveAttribute('href', '/#porozmawiajmy')
     }
 })
+
+it.each(['/', '/pielegnacja'])(
+    'leads every booking link on %s to the contact form',
+    async (path) => {
+        await renderAt(path)
+
+        for (const link of screen.getAllByRole('link', { name: 'Zarezerwuj rytuał' })) {
+            expect(link).toHaveAttribute('href', '/kontakt')
+        }
+    },
+)
 
 it('shows the home page only once it is fully read, so links to a section skip the hero', async () => {
     await renderAt('/')

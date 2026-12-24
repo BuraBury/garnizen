@@ -1,4 +1,4 @@
-import { contactHref } from '../data/links.ts'
+import { contactFormHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import ArrowLink from './ArrowLink.tsx'
 import PhotoIntro from './PhotoIntro.tsx'
@@ -12,7 +12,7 @@ type Props = {
     cta?: { href: string; label: string }
 }
 
-const booking = { href: contactHref, label: texts.book }
+const booking = { href: contactFormHref, label: texts.book }
 
 export default function TreatmentIntro({
     id,

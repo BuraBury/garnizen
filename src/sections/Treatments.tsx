@@ -3,7 +3,7 @@ import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import { oliveField } from '../data/glows.ts'
-import { contactHref } from '../data/links.ts'
+import { contactFormHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 
 const cardLooks = [
@@ -28,7 +28,7 @@ export default function Treatments() {
                 paragraphs={intro}
                 crownClassName="text-card-linen"
             >
-                <ArrowLink href={contactHref} className="mt-5 w-60 xl:mb-6">
+                <ArrowLink href={contactFormHref} className="mt-5 w-60 xl:mb-6">
                     {texts.book}
                 </ArrowLink>
             </PhotoIntro>
