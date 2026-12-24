@@ -5,7 +5,7 @@ import ArrowLink from '../components/ArrowLink.tsx'
 import CharactersLeft from '../components/CharactersLeft.tsx'
 import { InputField, RuledTextArea } from '../components/FormField.tsx'
 import PostageStamp from '../components/PostageStamp.tsx'
-import { contactHref } from '../data/links.ts'
+import { contactTeaserHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import {
     charactersLeft,
@@ -195,7 +195,7 @@ function ThankYou() {
                     {keepShortWords(heading)}
                 </h1>
                 <p className="text-lg font-normal">{keepShortWords(text)}</p>
-                <ArrowLink href={contactHref} accent className="mt-4 w-60 max-w-full">
+                <ArrowLink href={contactTeaserHref} accent className="mt-4 w-60 max-w-full">
                     {back}
                 </ArrowLink>
             </div>

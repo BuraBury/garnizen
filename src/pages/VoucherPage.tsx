@@ -14,7 +14,7 @@ export default function VoucherPage() {
                 heading={heading}
                 lead={lead}
                 paragraphs={intro}
-                cta={{ href: '/kontakt', label: order }}
+                cta={order}
             />
             <Terms />
         </PageLayout>

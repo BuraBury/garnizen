@@ -8,7 +8,7 @@ import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
 import { creamField, marsalaField } from '../data/glows.ts'
-import { instagramUrl } from '../data/links.ts'
+import { contactFormHref, instagramUrl } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import { revealOnView } from '../lib/revealOnView.ts'
@@ -109,7 +109,7 @@ export default function About() {
                                 </li>
                             ))}
                         </ul>
-                        <ArrowLink href="/kontakt" accent className="w-60">
+                        <ArrowLink href={contactFormHref} accent className="w-60">
                             {collaboration.cta}
                         </ArrowLink>
                     </div>

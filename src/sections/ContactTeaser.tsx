@@ -1,4 +1,5 @@
 import { Section } from '../components/Section.tsx'
+import { contactFormHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 
@@ -22,7 +23,7 @@ export default function ContactTeaser() {
                         {keepShortWords(text)}
                     </p>
                     <a
-                        href="/kontakt"
+                        href={contactFormHref}
                         className="flex h-13 items-center bg-plum px-9 text-button font-normal tracking-[0.28em] text-porcelain uppercase transition-colors duration-600 hover:bg-surface hover:duration-100"
                     >
                         {cta}

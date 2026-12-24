@@ -1,9 +1,8 @@
-import ArrowLink from '../components/ArrowLink.tsx'
+import BookingLink from '../components/BookingLink.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
 import TreatmentCard from '../components/TreatmentCard.tsx'
 import { oliveField } from '../data/glows.ts'
-import { contactFormHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 
 const cardLooks = [
@@ -28,9 +27,7 @@ export default function Treatments() {
                 paragraphs={intro}
                 crownClassName="text-card-linen"
             >
-                <ArrowLink href={contactFormHref} className="mt-5 w-60 xl:mb-6">
-                    {texts.book}
-                </ArrowLink>
+                <BookingLink accent={false} className="mt-5 w-60 xl:mb-6" />
             </PhotoIntro>
             <ol>
                 {items.map((item, index) => (
