@@ -20,7 +20,7 @@ export default function AboutMeIntro({ className }: { className: string }) {
             </div>
             <div className="about-me-panel">
                 <Cornice className="about-me-cornice text-copper" />
-                <div className="flex max-w-105 flex-col">
+                <div className="flex h-full max-w-105 flex-col">
                     <p className="text-sm font-normal tracking-[0.32em] text-accent uppercase">
                         {name}
                     </p>
@@ -33,7 +33,7 @@ export default function AboutMeIntro({ className }: { className: string }) {
                             {keepShortWords(details)}
                         </p>
                         <Credentials />
-                        <ArrowLink href={instagramUrl} newTab accent className="mt-1 w-75">
+                        <ArrowLink href={instagramUrl} newTab accent className="mt-auto w-75">
                             {follow}
                         </ArrowLink>
                     </div>
