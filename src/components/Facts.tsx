@@ -4,7 +4,7 @@ import { Section, SectionHeading } from './Section.tsx'
 
 type Props = { id: string; heading: string; items: { name: string; text: string }[] }
 
-export default function TreatmentFacts({ id, heading, items }: Props) {
+export default function Facts({ id, heading, items }: Props) {
     return (
         <Section
             id={id}
