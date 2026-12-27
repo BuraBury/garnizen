@@ -18,7 +18,14 @@ type Treatment = { name: string; text: string }
 export default function SkincarePage() {
     return (
         <PageLayout>
-            <TreatmentIntro id="pielegnacja" heading={heading} lead={lead} paragraphs={intro} />
+            <TreatmentIntro
+                id="pielegnacja"
+                heading={heading}
+                lead={lead}
+                paragraphs={intro}
+                cta={texts.skincare.pricesLink}
+                ctaHref="/#cennik"
+            />
             <Brands />
             <TreatmentConditions contraindications={contraindications} />
             <VisitGuide id="przed-spotkaniem" {...preparation} />

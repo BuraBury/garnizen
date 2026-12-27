@@ -72,6 +72,7 @@ it('opens the skincare page with its treatments by brand, contraindications and 
     await renderAt('/pielegnacja')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Pielęgnacja' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Sprawdź cennik' })).toHaveAttribute('href', '/#cennik')
     const treatments = screen.getByRole('region', { name: 'Zabiegi pielęgnacyjne' })
     expect(within(treatments).getByRole('region', { name: 'Medik8' })).toHaveTextContent(
         'Platinium',
@@ -227,7 +228,7 @@ it('leads every contact link on the home page to the teaser', async () => {
     }
 })
 
-it.each(['/', '/pielegnacja'])(
+it.each(['/', '/hirudoterapia'])(
     'leads every booking link on %s to the contact form',
     async (path) => {
         await renderAt(path)
