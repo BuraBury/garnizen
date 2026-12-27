@@ -5,6 +5,7 @@ import Icon from './icons/Icon.tsx'
 type Props = {
     href: string
     newTab?: boolean
+    download?: boolean
     accent?: boolean
     className?: string
     children: ReactNode
@@ -13,6 +14,7 @@ type Props = {
 export default function ArrowLink({
     href,
     newTab = false,
+    download = false,
     accent = false,
     className = '',
     children,
@@ -21,6 +23,7 @@ export default function ArrowLink({
         <a
             href={href}
             target={newTab ? '_blank' : undefined}
+            download={download}
             rel={newTab ? 'noreferrer' : undefined}
             className={`group flex items-end justify-between gap-4 border-t-[1.5px] border-current pt-1.5 text-sm font-normal ${className}`}
         >

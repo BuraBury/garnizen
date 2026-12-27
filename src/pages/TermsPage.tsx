@@ -1,51 +1,76 @@
+import ArrowLink from '../components/ArrowLink.tsx'
+import Crown from '../components/Crown.tsx'
+import { Section, SectionHeading } from '../components/Section.tsx'
+import TermsArticle from '../components/TermsArticle.tsx'
+import { withdrawalFormHref } from '../data/links.ts'
 import terms from '../data/terms.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import PageLayout from './PageLayout.tsx'
 
-const { heading, effective, intro, sections, withdrawalForm } = terms
+const { heading, effective, intro, withdrawalForm } = terms
+
+const sections = terms.sections.map(({ heading: name, items }, index) => ({
+    id: `paragraf-${index + 1}`,
+    name,
+    content: (
+        <ol className="grid list-decimal gap-3 pl-6 md:mt-4">
+            {items.map((item) => (
+                <li key={item} className="pl-1">
+                    {keepShortWords(item)}
+                </li>
+            ))}
+        </ol>
+    ),
+}))
 
 export default function TermsPage() {
     return (
         <PageLayout>
-            <article className="bg-surface px-gutter pt-header pb-section font-normal">
-                <div className="page-width pt-10 md:pt-16">
-                    <h1 className="max-w-[20ch] font-display text-display text-balance text-accent">
-                        {heading}
-                    </h1>
-                    <p className="mt-6 italic">{effective}</p>
-                    <div className="mt-8 grid max-w-[70ch] gap-10 md:mt-12">
+            <TermsArticle
+                heading={heading}
+                intro={
+                    <>
+                        <p className="mt-6 italic">{effective}</p>
                         {intro.map((paragraph) => (
-                            <p key={paragraph} className="text-pretty">
+                            <p key={paragraph} className="mt-6 max-w-[70ch] text-pretty">
                                 {keepShortWords(paragraph)}
                             </p>
                         ))}
-                        {sections.map((section) => (
-                            <section key={section.heading}>
-                                <TermsHeading>{section.heading}</TermsHeading>
-                                <ol className="mt-4 grid list-decimal gap-3 pl-6">
-                                    {section.items.map((item) => (
-                                        <li key={item} className="pl-1 text-pretty">
-                                            {keepShortWords(item)}
-                                        </li>
-                                    ))}
-                                </ol>
-                            </section>
-                        ))}
-                        <section className="border-t border-hairline pt-10">
-                            <TermsHeading>{withdrawalForm.heading}</TermsHeading>
-                            <div className="mt-4 grid gap-3 wrap-anywhere">
-                                {withdrawalForm.lines.map((line) => (
-                                    <p key={line}>{line}</p>
-                                ))}
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </article>
+                    </>
+                }
+                sections={sections}
+            />
+            <WithdrawalForm />
         </PageLayout>
     )
 }
 
-function TermsHeading({ children }: { children: string }) {
-    return <h2 className="font-display text-3xl text-balance lining-nums">{children}</h2>
+function WithdrawalForm() {
+    return (
+        <Section
+            id="odstapienie"
+            light
+            className="relative bg-foreground px-gutter pt-crown pb-section text-surface"
+        >
+            <Crown className="text-card-linen" />
+            <div className="page-width">
+                <SectionHeading>{withdrawalForm.heading}</SectionHeading>
+                <div className="mt-8 grid max-w-[70ch] gap-3 font-normal md:mt-12">
+                    {withdrawalForm.lines.map((line) => (
+                        <p key={line}>{line}</p>
+                    ))}
+                    {withdrawalForm.fields.map(({ label, mark }) => (
+                        <p key={label} className="relative flex max-w-lg items-baseline gap-2">
+                            {label}
+                            <span className="grow border-b-2 border-dotted border-current" />
+                            {mark && <span className="absolute left-full pl-1">{mark}</span>}
+                        </p>
+                    ))}
+                </div>
+                <ArrowLink href={withdrawalFormHref} download className="mt-12 w-60">
+                    {withdrawalForm.download}
+                </ArrowLink>
+            </div>
+        </Section>
+    )
 }
