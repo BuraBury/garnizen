@@ -54,6 +54,20 @@ it.each([
     )
 })
 
+it('explains the first visit before the treatment cards', async () => {
+    await renderAt('/')
+    const visit = screen.getByRole('region', { name: 'Pierwsza wizyta' })
+
+    expect(within(visit).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(visit).getByRole('link', { name: 'Sprawdź cennik' })).toHaveAttribute(
+        'href',
+        '/#cennik',
+    )
+    expect(visit.nextElementSibling).toContainElement(
+        screen.getByRole('heading', { name: 'Pielęgnacja' }),
+    )
+})
+
 it('opens the skincare page with its treatments by brand, contraindications and the contact section', async () => {
     await renderAt('/pielegnacja')
 
@@ -168,8 +182,27 @@ it('opens the terms of service with every section, the withdrawal form and the c
     expect(
         screen.getByRole('heading', { name: 'Wzór oświadczenia o odstąpieniu od umowy' }),
     ).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Pobierz wzór (Word)' })).toHaveAttribute(
+        'href',
+        '/wzor-odstapienia-od-umowy.docx',
+    )
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
+
+it.each([['/regulamin', 13]])(
+    'lists every topic of %s with a link to its section',
+    async (path, count) => {
+        await renderAt(path)
+        const contents = screen.getByRole('navigation', { name: 'Punkty regulaminu' })
+        const topics = within(contents).getAllByRole('link')
+
+        expect(topics).toHaveLength(count)
+        for (const topic of topics) {
+            const section = document.querySelector<HTMLElement>(topic.getAttribute('href')!)!
+            expect(within(section).getByRole('heading', { name: topic.textContent })).toBeVisible()
+        }
+    },
+)
 
 it('leads every contact link on the home page to the teaser', async () => {
     await renderAt('/')

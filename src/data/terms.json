@@ -147,14 +147,17 @@
     ],
     "withdrawalForm": {
         "heading": "Wzór oświadczenia o odstąpieniu od umowy",
+        "download": "Pobierz wzór (Word)",
         "lines": [
             "Adresat: GARNIZEN Justyna Połoczańska",
-            "Niniejszym informuję o odstąpieniu od umowy dotyczącej następującej:",
-            "usługi | vouchera |warsztatu………………………………………………………….",
-            "Data zawarcia umowy: ………………………",
-            "Imię i nazwisko Konsumenta: …………………………………………………..……",
-            "Data: …………………………………………",
-            "Podpis Konsumenta ………………………………………………*"
+            "Niniejszym informuję o odstąpieniu od umowy dotyczącej następującej:"
+        ],
+        "fields": [
+            { "label": "usługi | vouchera | warsztatu" },
+            { "label": "Data zawarcia umowy:" },
+            { "label": "Imię i nazwisko Konsumenta:" },
+            { "label": "Data:" },
+            { "label": "Podpis Konsumenta", "mark": "*" }
         ]
     }
 }

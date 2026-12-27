@@ -1,4 +1,4 @@
-type Props = { number: number; className: string }
+type Props = { number: number | string; className: string }
 
 export default function NumberBadge({ number, className }: Props) {
     return (
