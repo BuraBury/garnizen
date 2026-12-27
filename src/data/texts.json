@@ -74,14 +74,29 @@
     },
     "treatments": {
         "heading": "Zabiegi",
-        "question": "Czego dziś potrzebujesz?",
+        "subtitle": "Wszystko zaczyna się od Ciebie",
         "more": "Więcej o zabiegu",
         "price": "Cena zabiegu",
-        "lead": "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
-        "intro": [
-            "Właśnie dlatego, że rozumiem, jak różne mogą być Twoje doświadczenia i potrzeby, nie proponuję Ci szablonowych rozwiązań. Moje terapie są jak podróże – dostosowane do Ciebie, zawsze we właściwym kierunku: prozdrowotne, upiększające i witalne.",
-            "Wspieram Cię autorskimi zabiegami z zakresu kosmetologii, medycyny chińskiej oraz hirudoterapii. Inspiruję zdobytą wiedzą i nową świadomością relacji ze skórą i ciałem – zawsze w szacunku do Twoich wyjątkowych potrzeb."
-        ],
+        "lead": "Nie musisz wiedzieć, którego zabiegu potrzebujesz. Wystarczy, że opowiesz mi o sobie, swojej skórze, dolegliwościach i oczekiwaniach. Wspólnie wybierzemy kierunek, który będzie odpowiedni dla Ciebie.",
+        "firstVisit": {
+            "heading": "Pierwsza wizyta",
+            "subtitle": "W swoim tempie, z pełną uwagą",
+            "pricesLink": "Sprawdź cennik",
+            "items": [
+                {
+                    "name": "Rozmowa",
+                    "text": "Opowiadasz o swoich potrzebach, stanie zdrowia i oczekiwaniach. Jest przestrzeń na pytania i wątpliwości."
+                },
+                {
+                    "name": "Wspólna decyzja",
+                    "text": "Nie musisz wiedzieć, od czego zacząć – umów konsultację. Ustalimy, co jest odpowiednie dla Ciebie. Zabieg wykonuję dopiero po kwalifikacji i uzyskaniu Twojej zgody."
+                },
+                {
+                    "name": "Twój dalszy plan",
+                    "text": "Omawiamy zalecenia domowe, sposób obserwacji reakcji skóry lub ciała oraz kolejne spotkanie."
+                }
+            ]
+        },
         "items": [
             {
                 "name": "Pielęgnacja",
@@ -97,6 +112,11 @@
                 "name": "Terapia wisceralna",
                 "description": "Osteopatyczna praca z narządami wewnętrznymi przez powłoki brzucha, wyrosła ze starosłowiańskiego masażu. Poprawia krążenie krwi i limfy, pobudza pracę jelit i wspiera regenerację całego organizmu.",
                 "href": "/terapia-wisceralna"
+            },
+            {
+                "name": "Presoterapia",
+                "description": "Zabieg wykorzystujący sekwencyjny ucisk pneumatyczny. Zaczynamy od rozmowy i kwalifikacji, a parametry oraz obszar zabiegu dobieram indywidualnie.",
+                "href": "/presoterapia"
             }
         ]
     },
@@ -194,6 +214,18 @@
                 }
             ]
         },
+        "preparation": {
+            "heading": "Przed spotkaniem",
+            "lead": "Zaczynamy od wywiadu i oceny skóry. Jeśli nie ma przeciwwskazań, układam plan i dobieram zabieg do Twoich oczekiwań oraz aktualnej kondycji skóry.",
+            "items": [
+                "Przygotuj historię swoich zabiegów z datami i zdjęcia kosmetyków, których używasz.",
+                "Zapisz najważniejsze pytania i cele pielęgnacyjne.",
+                "Zabierz wyniki badań i zdjęcia zmian skórnych, które pojawiają się okresowo, jeśli są istotne.",
+                "Nie testuj nowych, silnie działających kosmetyków ani intensywnych peelingów.",
+                "Nie opalaj się przed wizytą.",
+                "Zarezerwuj czas także na spokojne omówienie pielęgnacji po zabiegu."
+            ]
+        },
         "contraindications": {
             "heading": "Przeciwwskazania",
             "items": [
@@ -250,6 +282,18 @@
                 { "name": "Neuroprzekaźniki", "text": "usprawniają pracę układu nerwowego" },
                 { "name": "Antyelastaza", "text": "spowalnia procesy starzenia" },
                 { "name": "Bakterie symbiotyczne", "text": "działają przeciwbakteryjnie" }
+            ]
+        },
+        "preparation": {
+            "heading": "Przed spotkaniem",
+            "lead": "Najpierw omówimy Twój stan zdrowia, dotychczasowe leczenie i przeciwwskazania. Wyjaśnię też przebieg zabiegu, ryzyko krwawienia i pielęgnację miejsc po pijawkach.",
+            "items": [
+                "Zabierz aktualne wyniki morfologii i badań krzepnięcia, jeśli je masz. Ewentualne dodatkowe badania ustalimy przed zabiegiem.",
+                "Uprzedź mnie o niedokrwistości, zaburzeniach krzepnięcia i lekach, które na nie wpływają. Nie zmieniaj dawkowania na własną rękę.",
+                "Dzień wcześniej unikaj alkoholu.",
+                "W dniu wizyty nie używaj perfum, balsamów ani innych pachnących kosmetyków.",
+                "Zjedz lekki posiłek i zadbaj o dobre nawodnienie.",
+                "Wybierz wygodny, najlepiej ciemny strój, pod którym zmieści się opatrunek."
             ]
         },
         "indications": {
@@ -347,6 +391,17 @@
                 "Przewlekła choroba płuc sprzyja kifozie w odcinku piersiowym kręgosłupa."
             ]
         },
+        "preparation": {
+            "heading": "Przed spotkaniem",
+            "lead": "Najpierw porozmawiamy o dolegliwościach, przebytych operacjach, urazach i stanie zdrowia. Po kwalifikacji dobiorę zakres pracy manualnej tak, aby był dla Ciebie komfortowy.",
+            "items": [
+                "Nie jedz obfitego posiłku tuż przed masażem, ale nie musisz przychodzić na czczo.",
+                "Ubierz się wygodnie, tak aby nic nie uciskało brzucha, i skorzystaj z toalety przed wizytą.",
+                "Zabierz dokumentację związaną z dolegliwościami oraz informacje o operacjach, przepuklinach i wszczepionych siatkach.",
+                "Jeśli jesteś w ciąży, masz ostrą infekcję albo nowe, nasilające się dolegliwości, skontaktuj się ze mną przed rezerwacją."
+            ],
+            "note": "Nagły, silny ból brzucha wymaga pilnej oceny lekarskiej."
+        },
         "indications": {
             "heading": "Wskazania",
             "items": [
@@ -388,6 +443,28 @@
                 "gruźlica",
                 "brak otwartości na tę metodę"
             ]
+        }
+    },
+    "pressotherapy": {
+        "title": "Presoterapia | Garnizen, Gdańsk",
+        "description": "Presoterapia w Gdańsku: zabieg wykorzystujący sekwencyjny ucisk pneumatyczny, z parametrami i obszarem dobranymi indywidualnie po rozmowie i kwalifikacji.",
+        "heading": "Presoterapia",
+        "lead": "Zabieg wykorzystujący sekwencyjny ucisk pneumatyczny, dopasowany do Ciebie.",
+        "intro": [
+            "Zaczynamy od rozmowy i kwalifikacji. Na tej podstawie indywidualnie dobieram parametry oraz obszar zabiegu.",
+            "Twój komfort jest najważniejszy. Jeśli w trakcie pojawi się ból, drętwienie lub dyskomfort, od razu daj mi znać."
+        ],
+        "preparation": {
+            "heading": "Przed spotkaniem",
+            "lead": "Kilka prostych przygotowań i informacji o Twoim zdrowiu pomoże mi bezpiecznie dobrać zabieg.",
+            "items": [
+                "Wybierz czysty, wygodny, sportowy strój, ale niezbyt obszerny.",
+                "Zabierz czyste skarpetki.",
+                "Zadbaj o nawodnienie, zgodnie ze swoimi zaleceniami zdrowotnymi.",
+                "Poinformuj mnie o chorobach serca, nerek i naczyń krwionośnych, przebytych zakrzepach, ciąży oraz stosowanych lekach.",
+                "Jeśli masz infekcję, otwarte rany lub niedawną operację za sobą, skontaktuj się ze mną przed wizytą."
+            ],
+            "note": "Nagły jednostronny obrzęk lub ból kończyny wymaga pilnej oceny lekarskiej, a nie presoterapii."
         }
     },
     "voucher": {

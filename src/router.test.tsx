@@ -43,6 +43,7 @@ it.each([
     ['Pielęgnacja', '/pielegnacja'],
     ['Hirudoterapia', '/hirudoterapia'],
     ['Terapia wisceralna', '/terapia-wisceralna'],
+    ['Presoterapia', '/presoterapia'],
 ])('leads from the %s card to its page', async (name, href) => {
     await renderAt('/')
     const card = screen.getByRole('heading', { name }).closest('li')!
@@ -50,6 +51,20 @@ it.each([
     expect(within(card).getByRole('link', { name: 'Więcej o zabiegu' })).toHaveAttribute(
         'href',
         href,
+    )
+})
+
+it('explains the first visit before the treatment cards', async () => {
+    await renderAt('/')
+    const visit = screen.getByRole('region', { name: 'Pierwsza wizyta' })
+
+    expect(within(visit).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(visit).getByRole('link', { name: 'Sprawdź cennik' })).toHaveAttribute(
+        'href',
+        '/#cennik',
+    )
+    expect(visit.nextElementSibling).toContainElement(
+        screen.getByRole('heading', { name: 'Pielęgnacja' }),
     )
 })
 
@@ -90,6 +105,27 @@ it('opens the visceral therapy page with its price, details and the contact sect
     expect(screen.getByText('360 zł')).toBeVisible()
     expect(screen.getByRole('region', { name: 'Jak działa terapia?' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
+it.each([
+    ['/pielegnacja', 6],
+    ['/hirudoterapia', 6],
+    ['/terapia-wisceralna', 4],
+])('tells how to prepare for the visit on %s', async (path, tips) => {
+    await renderAt(path)
+
+    const preparation = screen.getByRole('region', { name: 'Przed spotkaniem' })
+    expect(within(preparation).getAllByRole('listitem')).toHaveLength(tips)
+})
+
+it('opens the pressotherapy page with the preparation tips and the contact section', async () => {
+    await renderAt('/presoterapia')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Presoterapia' })).toBeVisible()
+    const preparation = screen.getByRole('region', { name: 'Przed spotkaniem' })
+    expect(within(preparation).getAllByRole('listitem')).toHaveLength(5)
+    expect(preparation).toHaveTextContent('wymaga pilnej oceny lekarskiej')
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 

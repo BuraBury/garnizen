@@ -6,11 +6,12 @@ import { Section, SectionHeading } from '../components/Section.tsx'
 import SidebarLayout from '../components/SidebarLayout.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
+import VisitGuide from '../components/VisitGuide.tsx'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import PageLayout from './PageLayout.tsx'
 
-const { heading, lead, intro, brands, contraindications } = texts.skincare
+const { heading, lead, intro, brands, preparation, contraindications } = texts.skincare
 
 type Treatment = { name: string; text: string }
 
@@ -20,6 +21,7 @@ export default function SkincarePage() {
             <TreatmentIntro id="pielegnacja" heading={heading} lead={lead} paragraphs={intro} />
             <Brands />
             <TreatmentConditions contraindications={contraindications} />
+            <VisitGuide id="przed-spotkaniem" {...preparation} />
         </PageLayout>
     )
 }
