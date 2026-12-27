@@ -73,7 +73,7 @@ export default function About() {
                         {who.steps.map(({ title, text }) => (
                             <div
                                 key={title}
-                                className="rise border-t border-hairline pt-6 md:pt-8 lg:row-span-2 lg:grid lg:grid-rows-subgrid"
+                                className="rise border-t border-hairline pt-6 md:pt-8 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:border-t-0 lg:pt-0"
                             >
                                 <h4 className="font-display text-2xl text-balance text-accent md:text-3xl">
                                     {keepShortWords(title)}

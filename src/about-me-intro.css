@@ -33,6 +33,7 @@
 
 .about-me-body {
     display: flex;
+    flex-grow: 1;
     flex-direction: column;
     gap: min(var(--visible-height) * 0.025, 1.5rem);
     margin-top: min(var(--visible-height) * 0.035, 2.5rem);
