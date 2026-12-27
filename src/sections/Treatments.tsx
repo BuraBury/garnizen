@@ -9,6 +9,7 @@ const cardLooks = [
     { look: 'bg-card-linen' },
     { look: 'text-foreground', field: oliveField },
     { look: 'bg-card-rose' },
+    { look: 'bg-plum text-foreground' },
 ]
 
 export default function Treatments() {
