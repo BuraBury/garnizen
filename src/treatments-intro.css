@@ -1,0 +1,52 @@
+.treatments-intro {
+    --visible-height: calc(100svh - var(--spacing-header));
+    --photo-edge: 43cqw;
+    --text-left: max(var(--spacing-gutter), calc(50cqw - var(--container-page) / 2));
+
+    container-type: inline-size;
+}
+
+.treatments-intro-stage {
+    display: grid;
+    grid-template-columns: var(--photo-edge) 1fr;
+    min-height: var(--visible-height);
+}
+
+.treatments-intro-panel {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    padding: min(var(--visible-height) * 0.135, 8.5rem) 1.5rem
+        min(var(--visible-height) * 0.06, 4rem) var(--text-left);
+}
+
+.treatments-intro-cornice {
+    position: absolute;
+    top: min(var(--visible-height) * 0.03, 2rem);
+    left: 0;
+    width: 100%;
+    height: min(var(--visible-height) * 0.055, 3rem);
+}
+
+/* As wide as the screen, so the letters change colour exactly where the photo starts. */
+.treatments-intro-title {
+    width: 100cqw;
+    margin: min(var(--visible-height) * 0.01, 0.75rem) 0 0 calc(var(--text-left) * -1);
+    padding: 0 0 0.12em calc(var(--text-left) - 0.03em);
+    background: linear-gradient(
+        90deg,
+        var(--color-surface) var(--photo-edge),
+        var(--color-foreground) var(--photo-edge)
+    );
+    background-clip: text;
+    color: transparent;
+    font-size: min(15.5cqw, var(--visible-height) * 0.27);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.treatments-intro-lead {
+    margin-top: min(var(--visible-height) * 0.035, 2.5rem);
+    font-size: clamp(1.25rem, var(--visible-height) * 0.038, 2.125rem);
+    line-height: 1.25;
+}

@@ -1,14 +1,24 @@
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
-import TreatmentFacts from '../components/TreatmentFacts.tsx'
+import Facts from '../components/Facts.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
+import VisitGuide from '../components/VisitGuide.tsx'
 import { findPrice } from '../data/prices.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import PageLayout from './PageLayout.tsx'
 
-const { heading, priceName, lead, intro, effects, posture, indications, contraindications } =
-    texts.visceralTherapy
+const {
+    heading,
+    priceName,
+    lead,
+    intro,
+    effects,
+    posture,
+    preparation,
+    indications,
+    contraindications,
+} = texts.visceralTherapy
 
 export default function VisceralTherapyPage() {
     return (
@@ -20,9 +30,10 @@ export default function VisceralTherapyPage() {
                 paragraphs={intro}
                 price={findPrice(priceName)}
             />
-            <TreatmentFacts id="dzialanie" {...effects} />
+            <Facts id="dzialanie" {...effects} />
             <Posture />
             <TreatmentConditions indications={indications} contraindications={contraindications} />
+            <VisitGuide id="przed-spotkaniem" {...preparation} />
         </PageLayout>
     )
 }
