@@ -74,14 +74,29 @@
     },
     "treatments": {
         "heading": "Zabiegi",
-        "question": "Czego dziś potrzebujesz?",
+        "subtitle": "Wszystko zaczyna się od Ciebie",
         "more": "Więcej o zabiegu",
         "price": "Cena zabiegu",
-        "lead": "Nabrania sił? Odzyskania równowagi w zakresie dolegliwości skórnych? Odcięcia się od bodźców zewnętrznych? Głębokiego odpoczynku?",
-        "intro": [
-            "Właśnie dlatego, że rozumiem, jak różne mogą być Twoje doświadczenia i potrzeby, nie proponuję Ci szablonowych rozwiązań. Moje terapie są jak podróże – dostosowane do Ciebie, zawsze we właściwym kierunku: prozdrowotne, upiększające i witalne.",
-            "Wspieram Cię autorskimi zabiegami z zakresu kosmetologii, medycyny chińskiej oraz hirudoterapii. Inspiruję zdobytą wiedzą i nową świadomością relacji ze skórą i ciałem – zawsze w szacunku do Twoich wyjątkowych potrzeb."
-        ],
+        "lead": "Nie musisz wiedzieć, którego zabiegu potrzebujesz. Wystarczy, że opowiesz mi o sobie, swojej skórze, dolegliwościach i oczekiwaniach. Wspólnie wybierzemy kierunek, który będzie odpowiedni dla Ciebie.",
+        "firstVisit": {
+            "heading": "Pierwsza wizyta",
+            "subtitle": "W swoim tempie, z pełną uwagą",
+            "pricesLink": "Sprawdź cennik",
+            "items": [
+                {
+                    "name": "Rozmowa",
+                    "text": "Opowiadasz o swoich potrzebach, stanie zdrowia i oczekiwaniach. Jest przestrzeń na pytania i wątpliwości."
+                },
+                {
+                    "name": "Wspólna decyzja",
+                    "text": "Nie musisz wiedzieć, od czego zacząć – umów konsultację. Ustalimy, co jest odpowiednie dla Ciebie. Zabieg wykonuję dopiero po kwalifikacji i uzyskaniu Twojej zgody."
+                },
+                {
+                    "name": "Twój dalszy plan",
+                    "text": "Omawiamy zalecenia domowe, sposób obserwacji reakcji skóry lub ciała oraz kolejne spotkanie."
+                }
+            ]
+        },
         "items": [
             {
                 "name": "Pielęgnacja",
