@@ -124,10 +124,10 @@
         "title": "Pielęgnacja | Garnizen, Gdańsk",
         "description": "Zabiegi pielęgnacyjne na twarz w Gdańsku z kosmetykami Natinuel, Skendor, Biologique Recherche i Medik8: dla skóry wrażliwej, odwodnionej, trądzikowej i dojrzałej.",
         "heading": "Pielęgnacja",
-        "lead": "Zabiegi na twarz z profesjonalnymi kosmetykami czterech marek, dobrane do tego, czego Twoja skóra potrzebuje.",
+        "lead": "Od konsultacji do pielęgnacji",
         "pricesLink": "Sprawdź cennik",
         "intro": [
-            "Pracuję z kosmetykami Natinuel, Skendor, Biologique Recherche i Medik8. Każdy zabieg ma swoje zadanie: koi skórę wrażliwą i naczyniową, nawilża, wyrównuje koloryt, łagodzi stany zapalne albo redukuje oznaki starzenia."
+            "Najpierw wywiad i ocena skóry. Dopiero wtedy, jeśli nie ma przeciwwskazań, ułożę plan zabiegowy i dobiorę zabieg dostosowany do Twoich oczekiwań i aktualnej kondycji skóry. Otrzymasz też wskazówki do pielęgnacji po zabiegu."
         ],
         "brands": {
             "heading": "Zabiegi pielęgnacyjne",
@@ -217,14 +217,13 @@
         },
         "preparation": {
             "heading": "Przed spotkaniem",
-            "lead": "Zaczynamy od wywiadu i oceny skóry. Jeśli nie ma przeciwwskazań, układam plan i dobieram zabieg do Twoich oczekiwań oraz aktualnej kondycji skóry.",
             "items": [
-                "Przygotuj historię swoich zabiegów z datami i zdjęcia kosmetyków, których używasz.",
-                "Zapisz najważniejsze pytania i cele pielęgnacyjne.",
-                "Zabierz wyniki badań i zdjęcia zmian skórnych, które pojawiają się okresowo, jeśli są istotne.",
-                "Nie testuj nowych, silnie działających kosmetyków ani intensywnych peelingów.",
-                "Nie opalaj się przed wizytą.",
-                "Zarezerwuj czas także na spokojne omówienie pielęgnacji po zabiegu."
+                "Przygotuj historię swoich zabiegów wraz z datami oraz zdjęcia stosowanych kosmetyków.",
+                "Nie testuj nowych, silnie działających kosmetyków ani intensywnych peelingów przed wizytą.",
+                "Nie opalaj się przed planowanym terminem spotkania.",
+                "Zapisz swoje najważniejsze pytania i cele pielęgnacyjne.",
+                "Zabierz posiadane wyniki i zdjęcia okresowo występujących zmian skórnych, jeśli są istotne.",
+                "Zarezerwuj czas także na omówienie zaleceń pozabiegowych – bez pośpiechu."
             ]
         },
         "contraindications": {
