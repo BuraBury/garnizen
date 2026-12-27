@@ -13,6 +13,7 @@ import { Route as indexRouteImport } from './routes/index'
 import { Route as hirudotherapyRouteImport } from './routes/hirudotherapy'
 import { Route as contactRouteImport } from './routes/contact'
 import { Route as skincareRouteImport } from './routes/skincare'
+import { Route as termsRouteImport } from './routes/terms'
 import { Route as visceralTherapyRouteImport } from './routes/visceral-therapy'
 import { Route as voucherRouteImport } from './routes/voucher'
 
@@ -36,6 +37,11 @@ const skincareRoute = skincareRouteImport.update({
   path: '/pielegnacja',
   getParentRoute: () => rootRouteImport,
 } as any)
+const termsRoute = termsRouteImport.update({
+  id: '/regulamin',
+  path: '/regulamin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const visceralTherapyRoute = visceralTherapyRouteImport.update({
   id: '/terapia-wisceralna',
   path: '/terapia-wisceralna',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/hirudoterapia': typeof hirudotherapyRoute
   '/kontakt': typeof contactRoute
   '/pielegnacja': typeof skincareRoute
+  '/regulamin': typeof termsRoute
   '/terapia-wisceralna': typeof visceralTherapyRoute
   '/voucher': typeof voucherRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/hirudoterapia': typeof hirudotherapyRoute
   '/kontakt': typeof contactRoute
   '/pielegnacja': typeof skincareRoute
+  '/regulamin': typeof termsRoute
   '/terapia-wisceralna': typeof visceralTherapyRoute
   '/voucher': typeof voucherRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/hirudoterapia': typeof hirudotherapyRoute
   '/kontakt': typeof contactRoute
   '/pielegnacja': typeof skincareRoute
+  '/regulamin': typeof termsRoute
   '/terapia-wisceralna': typeof visceralTherapyRoute
   '/voucher': typeof voucherRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/hirudoterapia'
     | '/kontakt'
     | '/pielegnacja'
+    | '/regulamin'
     | '/terapia-wisceralna'
     | '/voucher'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/hirudoterapia'
     | '/kontakt'
     | '/pielegnacja'
+    | '/regulamin'
     | '/terapia-wisceralna'
     | '/voucher'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/hirudoterapia'
     | '/kontakt'
     | '/pielegnacja'
+    | '/regulamin'
     | '/terapia-wisceralna'
     | '/voucher'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   hirudotherapyRoute: typeof hirudotherapyRoute
   contactRoute: typeof contactRoute
   skincareRoute: typeof skincareRoute
+  termsRoute: typeof termsRoute
   visceralTherapyRoute: typeof visceralTherapyRoute
   voucherRoute: typeof voucherRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof skincareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/regulamin': {
+      id: '/regulamin'
+      path: '/regulamin'
+      fullPath: '/regulamin'
+      preLoaderRoute: typeof termsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terapia-wisceralna': {
       id: '/terapia-wisceralna'
       path: '/terapia-wisceralna'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   hirudotherapyRoute: hirudotherapyRoute,
   contactRoute: contactRoute,
   skincareRoute: skincareRoute,
+  termsRoute: termsRoute,
   visceralTherapyRoute: visceralTherapyRoute,
   voucherRoute: voucherRoute,
 }

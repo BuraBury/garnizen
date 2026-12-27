@@ -677,6 +677,7 @@
         "instagram": "Instagram: mohotherapy",
         "facebook": "Facebook: MOHO Therapy",
         "google": "Google: MOHO Therapy",
+        "terms": "Regulamin",
         "phone": {
             "label": "Telefon",
             "value": "+48 666 555 444"
@@ -688,20 +689,6 @@
         "address": {
             "label": "Adres",
             "lines": ["ul. Street", "55-000 City"]
-        },
-        "policy": {
-            "heading": "Zasady rezerwacji",
-            "paragraphs": [
-                "Z troski o dobre relacje, z szacunku do mojej pracy i z myślą o osobach oczekujących na zabiegi informuję, że pacjent, który mimo potwierdzenia wizyty, nie skorzysta z umówionego terminu, bądź spóźni się więcej niż 15 minut, zobowiązany jest do uiszczenia pełnej kwoty za zaplanowaną, choć niewykorzystaną terapię.",
-                "Nowych klientów po ustaleniu terminu pierwszej wizyty proszę o wpłatę zaliczki w wysokości 100 zł. na wskazane niżej konto w ciągu 2 dni roboczych.",
-                "Rozumiem, że życie bywa nieprzewidywalne, a plany ulegają zmianie. W razie potrzeby zaliczka może zostać przeniesiona na inny termin lub zwrócona, o ile otrzymam informację o chęci przesunięcia lub rezygnacji co najmniej 24 godziny przed planowanym spotkaniem."
-            ],
-            "bank": {
-                "label": "Rachunek bankowy",
-                "number": "45 1140 2004 0000 3702 7571 9479",
-                "copy": "Kopiuj",
-                "copied": "Skopiowano"
-            }
         }
     },
     "notFound": {

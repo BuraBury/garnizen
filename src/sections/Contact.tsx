@@ -1,20 +1,18 @@
 import ArrowLink from '../components/ArrowLink.tsx'
 import Crown from '../components/Crown.tsx'
-import CopyButton from '../components/CopyButton.tsx'
 import FacebookIcon from '../components/icons/FacebookIcon.tsx'
 import GoogleIcon from '../components/icons/GoogleIcon.tsx'
 import InstagramIcon from '../components/icons/InstagramIcon.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SocialLink from '../components/SocialLink.tsx'
-import { facebookUrl, googleUrl, instagramUrl } from '../data/links.ts'
+import { facebookUrl, googleUrl, instagramUrl, termsHref } from '../data/links.ts'
 import texts from '../data/texts.json'
-import { keepShortWords } from '../lib/keepShortWords.ts'
 
 const mapUrl = (lines: string[]) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`
 
 export default function Contact() {
-    const { heading, farewell, instagram, facebook, google, phone, email, address, policy } =
+    const { heading, farewell, instagram, facebook, google, terms, phone, email, address } =
         texts.contact
     const rows = [
         {
@@ -33,7 +31,7 @@ export default function Contact() {
         >
             <Crown className="text-accent/30" />
             <div className="page-width grid gap-x-column gap-y-8 md:gap-y-12 md:grid-cols-[3fr_7fr]">
-                <div className="contents md:block">
+                <div className="contents md:flex md:flex-col">
                     <div className="sr-only">
                         <SectionHeading>{heading}</SectionHeading>
                     </div>
@@ -49,6 +47,12 @@ export default function Contact() {
                         <SocialLink href={facebookUrl} label={facebook} icon={<FacebookIcon />} />
                         <SocialLink href={googleUrl} label={google} icon={<GoogleIcon />} />
                     </div>
+                    <a
+                        href={termsHref}
+                        className="self-start justify-self-start text-sm font-normal underline underline-offset-4 transition-colors duration-300 hover:text-accent max-md:order-last md:mt-auto"
+                    >
+                        {terms}
+                    </a>
                 </div>
                 <address className="grid gap-8 not-italic max-md:-mt-8 md:gap-10">
                     {rows.map(({ label, href, lines }) => (
@@ -71,29 +75,6 @@ export default function Contact() {
                         </ArrowLink>
                     ))}
                 </address>
-                <div className="rise grid gap-5 border-t-[1.5px] border-current pt-4 md:col-start-2 lg:col-span-2 lg:col-start-1">
-                    <h3 className="eyebrow">{policy.heading}</h3>
-                    <div className="grid gap-5 lg:grid-cols-3 lg:gap-x-column">
-                        {policy.paragraphs.map((paragraph) => (
-                            <p key={paragraph} className="max-w-[60ch] font-normal text-pretty">
-                                {keepShortWords(paragraph)}
-                            </p>
-                        ))}
-                    </div>
-                    <div className="mt-3 grid gap-2">
-                        <span className="eyebrow">{policy.bank.label}</span>
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                            <span className="font-display text-2xl font-normal tabular-nums md:text-3xl">
-                                {policy.bank.number}
-                            </span>
-                            <CopyButton
-                                text={policy.bank.number.replaceAll(' ', '')}
-                                label={policy.bank.copy}
-                                doneLabel={policy.bank.copied}
-                            />
-                        </div>
-                    </div>
-                </div>
             </div>
         </Section>
     )
