@@ -29,7 +29,7 @@ export default function MirrorSticker({ href, className = '', children }: Props)
                     strokeWidth="1.25"
                 />
             </svg>
-            <span className="col-start-1 row-start-1 max-w-[80%] text-center font-display text-[14cqw] leading-[1.05]">
+            <span className="col-start-1 row-start-1 w-min text-center font-display text-[14cqw] leading-[1.05]">
                 {children}
             </span>
         </a>

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { contactFormHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import ArrowLink from './ArrowLink.tsx'
@@ -10,6 +11,7 @@ type Props = {
     paragraphs: string[]
     price?: string
     cta?: string
+    children?: ReactNode
 }
 
 export default function TreatmentIntro({
@@ -19,6 +21,7 @@ export default function TreatmentIntro({
     paragraphs,
     price,
     cta = texts.book,
+    children,
 }: Props) {
     return (
         <section aria-labelledby={id} className="bg-surface pt-header">
@@ -37,9 +40,12 @@ export default function TreatmentIntro({
                         <dd className="font-display text-3xl lining-nums">{price}</dd>
                     </dl>
                 )}
-                <ArrowLink href={contactFormHref} accent className="mt-5 w-60 xl:mb-16">
-                    {cta}
-                </ArrowLink>
+                <div className="mt-5 flex flex-col gap-5 xl:mb-16">
+                    <ArrowLink href={contactFormHref} accent className="w-60">
+                        {cta}
+                    </ArrowLink>
+                    {children}
+                </div>
             </PhotoIntro>
         </section>
     )

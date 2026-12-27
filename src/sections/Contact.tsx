@@ -5,7 +5,8 @@ import GoogleIcon from '../components/icons/GoogleIcon.tsx'
 import InstagramIcon from '../components/icons/InstagramIcon.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SocialLink from '../components/SocialLink.tsx'
-import { facebookUrl, googleUrl, instagramUrl, termsHref } from '../data/links.ts'
+import TextLink from '../components/TextLink.tsx'
+import { facebookUrl, googleUrl, instagramUrl, termsHref, voucherTermsHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 
 const mapUrl = (lines: string[]) =>
@@ -47,12 +48,10 @@ export default function Contact() {
                         <SocialLink href={facebookUrl} label={facebook} icon={<FacebookIcon />} />
                         <SocialLink href={googleUrl} label={google} icon={<GoogleIcon />} />
                     </div>
-                    <a
-                        href={termsHref}
-                        className="self-start justify-self-start text-sm font-normal underline underline-offset-4 transition-colors duration-300 hover:text-accent max-md:order-last md:mt-auto"
-                    >
-                        {terms}
-                    </a>
+                    <div className="flex flex-col gap-3 max-md:order-last md:mt-auto">
+                        <TextLink href={termsHref}>{terms}</TextLink>
+                        <TextLink href={voucherTermsHref}>{texts.voucher.terms}</TextLink>
+                    </div>
                 </div>
                 <address className="grid gap-8 not-italic max-md:-mt-8 md:gap-10">
                     {rows.map(({ label, href, lines }) => (

@@ -8,4 +8,5 @@ export const routes = rootRoute('__root.tsx', [
     route('/regulamin', 'terms.tsx'),
     route('/terapia-wisceralna', 'visceral-therapy.tsx'),
     route('/voucher', 'voucher.tsx'),
+    route('/voucher/regulamin', 'voucher-terms.tsx'),
 ])
