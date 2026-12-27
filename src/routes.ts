@@ -5,6 +5,7 @@ export const routes = rootRoute('__root.tsx', [
     route('/kontakt', 'contact.tsx'),
     route('/hirudoterapia', 'hirudotherapy.tsx'),
     route('/pielegnacja', 'skincare.tsx'),
+    route('/regulamin', 'terms.tsx'),
     route('/terapia-wisceralna', 'visceral-therapy.tsx'),
     route('/voucher', 'voucher.tsx'),
 ])

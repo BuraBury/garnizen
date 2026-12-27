@@ -112,6 +112,29 @@ it('opens the voucher page with its terms and the contact section', async () => 
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
+it('leads from the contact section to the terms of service', async () => {
+    await renderAt('/')
+    const contact = screen.getByRole('region', { name: 'Kontakt' })
+
+    expect(within(contact).getByRole('link', { name: 'Regulamin' })).toHaveAttribute(
+        'href',
+        '/regulamin',
+    )
+})
+
+it('opens the terms of service with every section, the withdrawal form and the contact section', async () => {
+    await renderAt('/regulamin')
+
+    expect(
+        screen.getByRole('heading', { level: 1, name: 'Regulamin korzystania z usług Garnizen' }),
+    ).toBeVisible()
+    expect(screen.getAllByRole('heading', { level: 2, name: /^§/ })).toHaveLength(13)
+    expect(
+        screen.getByRole('heading', { name: 'Wzór oświadczenia o odstąpieniu od umowy' }),
+    ).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
 it('leads every contact link on the home page to the teaser', async () => {
     await renderAt('/')
 
