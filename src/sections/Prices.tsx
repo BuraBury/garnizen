@@ -30,7 +30,7 @@ export default function Prices() {
                             href="/voucher"
                             className="max-md:absolute max-md:top-18 max-md:right-5 max-md:w-28 md:mx-auto md:mt-16"
                         >
-                            {texts.voucher.heading}
+                            {texts.voucher.order}
                         </MirrorSticker>
                     </>
                 }

@@ -133,28 +133,43 @@ it('leads from the voucher sticker in the price list to the voucher page', async
     await renderAt('/')
     const prices = screen.getByRole('region', { name: 'Cennik' })
 
-    expect(within(prices).getByRole('link', { name: 'Voucher' })).toHaveAttribute(
+    expect(within(prices).getByRole('link', { name: 'Podaruj rytuał' })).toHaveAttribute(
         'href',
         '/voucher',
     )
 })
 
-it('opens the voucher page with its terms and the contact section', async () => {
+it('opens the voucher page with links to its terms and to the form, and the contact section', async () => {
     await renderAt('/voucher')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Voucher' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Zamów voucher' })).toHaveAttribute('href', '/kontakt')
-    expect(screen.getByRole('region', { name: 'Regulamin' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Podaruj rytuał' })).toHaveAttribute('href', '/kontakt')
+    const voucher = screen.getByRole('region', { name: 'Voucher' })
+    expect(within(voucher).getByRole('link', { name: 'Regulamin voucherów' })).toHaveAttribute(
+        'href',
+        '/voucher/regulamin',
+    )
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
-it('leads from the contact section to the terms of service', async () => {
+it('opens the voucher terms with the contact section', async () => {
+    await renderAt('/voucher/regulamin')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Regulamin voucherów' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
+it('leads from the contact section to the terms of service and the voucher terms', async () => {
     await renderAt('/')
     const contact = screen.getByRole('region', { name: 'Kontakt' })
 
     expect(within(contact).getByRole('link', { name: 'Regulamin' })).toHaveAttribute(
         'href',
         '/regulamin',
+    )
+    expect(within(contact).getByRole('link', { name: 'Regulamin voucherów' })).toHaveAttribute(
+        'href',
+        '/voucher/regulamin',
     )
 })
 
@@ -175,20 +190,20 @@ it('opens the terms of service with every section, the withdrawal form and the c
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
-it.each([['/regulamin', 13]])(
-    'lists every topic of %s with a link to its section',
-    async (path, count) => {
-        await renderAt(path)
-        const contents = screen.getByRole('navigation', { name: 'Punkty regulaminu' })
-        const topics = within(contents).getAllByRole('link')
+it.each([
+    ['/regulamin', 13],
+    ['/voucher/regulamin', 18],
+])('lists every topic of %s with a link to its section', async (path, count) => {
+    await renderAt(path)
+    const contents = screen.getByRole('navigation', { name: 'Punkty regulaminu' })
+    const topics = within(contents).getAllByRole('link')
 
-        expect(topics).toHaveLength(count)
-        for (const topic of topics) {
-            const section = document.querySelector<HTMLElement>(topic.getAttribute('href')!)!
-            expect(within(section).getByRole('heading', { name: topic.textContent })).toBeVisible()
-        }
-    },
-)
+    expect(topics).toHaveLength(count)
+    for (const topic of topics) {
+        const section = document.querySelector<HTMLElement>(topic.getAttribute('href')!)!
+        expect(within(section).getByRole('heading', { name: topic.textContent })).toBeVisible()
+    }
+})
 
 it('leads every contact link on the home page to the teaser', async () => {
     await renderAt('/')
