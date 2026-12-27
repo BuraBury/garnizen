@@ -19,11 +19,13 @@ export function Section({ id, className, light, children }: SectionProps) {
     )
 }
 
-export function SectionHeading({ children }: { children: ReactNode }) {
+type HeadingProps = { level?: 'h1' | 'h2'; children: ReactNode }
+
+export function SectionHeading({ level: Heading = 'h2', children }: HeadingProps) {
     return (
-        <h2 id={use(HeadingId)} className="font-display text-display">
+        <Heading id={use(HeadingId)} className="font-display text-display">
             {children}
-        </h2>
+        </Heading>
     )
 }
 

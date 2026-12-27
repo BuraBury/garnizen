@@ -17,7 +17,7 @@ export default function Prices() {
                 sidebarClassName="contents md:block md:w-fit"
                 sidebar={
                     <>
-                        <SectionHeading>
+                        <SectionHeading level="h1">
                             <span className="text-accent">{texts.prices.heading}</span>
                         </SectionHeading>
                         <ContentsNav

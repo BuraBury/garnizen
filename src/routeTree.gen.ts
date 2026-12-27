@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as indexRouteImport } from './routes/index'
+import { Route as pricesRouteImport } from './routes/prices'
 import { Route as hirudotherapyRouteImport } from './routes/hirudotherapy'
 import { Route as contactRouteImport } from './routes/contact'
 import { Route as skincareRouteImport } from './routes/skincare'
@@ -22,6 +23,11 @@ import { Route as voucherTermsRouteImport } from './routes/voucher-terms'
 const indexRoute = indexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const pricesRoute = pricesRouteImport.update({
+  id: '/cennik',
+  path: '/cennik',
   getParentRoute: () => rootRouteImport,
 } as any)
 const hirudotherapyRoute = hirudotherapyRouteImport.update({
@@ -67,6 +73,7 @@ const voucherTermsRoute = voucherTermsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof indexRoute
+  '/cennik': typeof pricesRoute
   '/hirudoterapia': typeof hirudotherapyRoute
   '/kontakt': typeof contactRoute
   '/pielegnacja': typeof skincareRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof indexRoute
+  '/cennik': typeof pricesRoute
   '/hirudoterapia': typeof hirudotherapyRoute
   '/kontakt': typeof contactRoute
   '/pielegnacja': typeof skincareRoute
@@ -90,6 +98,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof indexRoute
+  '/cennik': typeof pricesRoute
   '/hirudoterapia': typeof hirudotherapyRoute
   '/kontakt': typeof contactRoute
   '/pielegnacja': typeof skincareRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cennik'
     | '/hirudoterapia'
     | '/kontakt'
     | '/pielegnacja'
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cennik'
     | '/hirudoterapia'
     | '/kontakt'
     | '/pielegnacja'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/cennik'
     | '/hirudoterapia'
     | '/kontakt'
     | '/pielegnacja'
@@ -137,6 +149,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   indexRoute: typeof indexRoute
+  pricesRoute: typeof pricesRoute
   hirudotherapyRoute: typeof hirudotherapyRoute
   contactRoute: typeof contactRoute
   skincareRoute: typeof skincareRoute
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof indexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cennik': {
+      id: '/cennik'
+      path: '/cennik'
+      fullPath: '/cennik'
+      preLoaderRoute: typeof pricesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hirudoterapia': {
@@ -217,6 +237,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   indexRoute: indexRoute,
+  pricesRoute: pricesRoute,
   hirudotherapyRoute: hirudotherapyRoute,
   contactRoute: contactRoute,
   skincareRoute: skincareRoute,

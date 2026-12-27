@@ -485,6 +485,8 @@
     },
     "termsContents": "Punkty regulaminu",
     "prices": {
+        "title": "Cennik | Garnizen, Gdańsk",
+        "description": "Cennik gabinetu Garnizen w Gdańsku: ceny konsultacji, zabiegów na twarz, hirudoterapii i terapii wisceralnej.",
         "heading": "Cennik",
         "categories": "Kategorie zabiegów",
         "groups": [

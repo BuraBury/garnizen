@@ -4,7 +4,6 @@ import texts from '../data/texts.json'
 import About from '../sections/About.tsx'
 import ContactTeaser from '../sections/ContactTeaser.tsx'
 import Hero from '../sections/Hero.tsx'
-import Prices from '../sections/Prices.tsx'
 import Treatments from '../sections/Treatments.tsx'
 import PageLayout from './PageLayout.tsx'
 
@@ -14,7 +13,6 @@ export default function HomePage() {
             <Hero />
             <About />
             <Treatments />
-            <Prices />
             <img
                 src={studioBathroom}
                 alt={texts.home.photoAlt}
