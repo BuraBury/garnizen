@@ -1,5 +1,5 @@
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
-import TreatmentFacts from '../components/TreatmentFacts.tsx'
+import Facts from '../components/Facts.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
 import VisitGuide from '../components/VisitGuide.tsx'
 import { findPrice } from '../data/prices.ts'
@@ -19,7 +19,7 @@ export default function HirudotherapyPage() {
                 paragraphs={intro}
                 price={findPrice(heading)}
             />
-            <TreatmentFacts id="slina" {...saliva} />
+            <Facts id="slina" {...saliva} />
             <VisitGuide id="przed-spotkaniem" {...preparation} />
             <TreatmentConditions indications={indications} contraindications={contraindications} />
             <VisitGuide id="po-zabiegu" {...aftercare} />

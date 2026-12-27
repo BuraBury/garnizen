@@ -1,6 +1,6 @@
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
-import TreatmentFacts from '../components/TreatmentFacts.tsx'
+import Facts from '../components/Facts.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
 import VisitGuide from '../components/VisitGuide.tsx'
 import { findPrice } from '../data/prices.ts'
@@ -30,7 +30,7 @@ export default function VisceralTherapyPage() {
                 paragraphs={intro}
                 price={findPrice(priceName)}
             />
-            <TreatmentFacts id="dzialanie" {...effects} />
+            <Facts id="dzialanie" {...effects} />
             <Posture />
             <TreatmentConditions indications={indications} contraindications={contraindications} />
             <VisitGuide id="przed-spotkaniem" {...preparation} />

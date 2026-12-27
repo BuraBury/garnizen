@@ -129,6 +129,20 @@ it('opens the pressotherapy page with the preparation tips and the contact secti
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
+it('explains booking, the entrance and pickup right before the contact teaser', async () => {
+    await renderAt('/')
+    const beforeWeMeet = screen.getByRole('region', { name: 'Zanim się zobaczymy' })
+
+    expect(
+        within(beforeWeMeet)
+            .getAllByRole('term')
+            .map((term) => term.textContent),
+    ).toEqual(['Umów termin', 'Jak wejść', 'Odbiór kosmetyków'])
+    expect(beforeWeMeet.nextElementSibling).toBe(
+        screen.getByRole('region', { name: 'Porozmawiajmy' }),
+    )
+})
+
 it('leads from the voucher sticker in the price list to the voucher page', async () => {
     await renderAt('/')
     const prices = screen.getByRole('region', { name: 'Cennik' })

@@ -730,6 +730,23 @@
             "back": "Powrót"
         }
     },
+    "beforeWeMeet": {
+        "heading": "Zanim się zobaczymy",
+        "items": [
+            {
+                "name": "Umów termin",
+                "text": "Zadzwoń, napisz SMS lub wyślij formularz, w chwili, która Ci pasuje. Jeśli nie odbieram, moje dłonie i uwaga należą do osoby, która regeneruje się w gabinecie. Napisz mi wtedy SMS: jak masz na imię i w czym mogę pomóc. Zawsze oddzwaniam."
+            },
+            {
+                "name": "Jak wejść",
+                "text": "Przy domofonie wybierz 15 i dzwonek. Otworzę Ci drzwi i zaproszę na drugie piętro, windą lub schodami."
+            },
+            {
+                "name": "Odbiór kosmetyków",
+                "text": "Kosmetyki odbierzesz po wcześniejszym umówieniu wizyty. Będę na Ciebie czekać z przygotowaną paczką i chwilą na pytania."
+            }
+        ]
+    },
     "contact": {
         "heading": "Kontakt",
         "farewell": "Do zobaczenia",
