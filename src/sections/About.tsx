@@ -69,9 +69,12 @@ export default function About() {
                     </PhotoIntro>
                 </div>
                 <div className="px-gutter py-section">
-                    <div className="page-width grid gap-8 md:gap-12">
+                    <div className="page-width grid gap-8 md:gap-12 lg:grid-cols-3 lg:gap-x-column lg:gap-y-0">
                         {who.steps.map(({ title, text }) => (
-                            <div key={title} className="rise border-t border-hairline pt-6 md:pt-8">
+                            <div
+                                key={title}
+                                className="rise border-t border-hairline pt-6 md:pt-8 lg:row-span-2 lg:grid lg:grid-rows-subgrid"
+                            >
                                 <h4 className="font-display text-2xl text-balance text-accent md:text-3xl">
                                     {keepShortWords(title)}
                                 </h4>
