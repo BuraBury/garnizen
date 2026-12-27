@@ -22,10 +22,10 @@ export default function TreatmentCard({ number, name, description, href, look, f
         >
             {field && <GrainGradient field={field} />}
             <div className="page-width flex flex-col gap-6 md:flex-row md:justify-between md:gap-16">
-                <div className="flex flex-col md:max-w-md">
+                <div className="flex flex-col md:max-w-md lg:max-w-xl">
                     <NumberBadge number={number} className="size-12 text-xl" />
                     <h3 className="mt-5 font-display text-4xl text-balance md:text-5xl">{name}</h3>
-                    <p className="mt-5 font-normal text-pretty md:mt-8">
+                    <p className="mt-5 font-normal text-pretty md:mt-8 lg:text-[1.375rem]/normal">
                         {keepShortWords(description)}
                     </p>
                     <ArrowLink href={href} className="mt-7 w-60 md:mt-auto">
