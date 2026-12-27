@@ -1,6 +1,7 @@
 import ArrowLink from '../components/ArrowLink.tsx'
 import NumberBadge from '../components/NumberBadge.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
+import { pricesHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import { playStepsOnce } from '../lib/playStepsOnce.ts'
@@ -44,7 +45,7 @@ export default function FirstVisit() {
                             )
                         })}
                     </ol>
-                    <ArrowLink href="/#cennik" className="mt-12 w-60 md:mt-16">
+                    <ArrowLink href={pricesHref} className="mt-12 w-60 md:mt-16">
                         {pricesLink}
                     </ArrowLink>
                 </div>

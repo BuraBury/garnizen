@@ -23,7 +23,7 @@ afterEach(() => {
 })
 
 it('marks no link before the first section reaches the middle of the screen', () => {
-    placeSections({ 'o-gabinecie': screenMiddle + 1, cennik: 2000 })
+    placeSections({ 'o-gabinecie': screenMiddle + 1, zabiegi: 2000 })
     render(<SectionLinks className="" />)
 
     expect(currentLinks()).toEqual([])
@@ -34,13 +34,12 @@ it('marks the last section that has reached the middle of the screen', () => {
         'o-gabinecie': -2000,
         'o-mnie': -1500,
         wspolpraca: -800,
-        zabiegi: -400,
-        cennik: screenMiddle - 1,
+        zabiegi: screenMiddle - 1,
         porozmawiajmy: 900,
     })
     render(<SectionLinks className="" />)
 
-    expect(currentLinks()).toEqual([screen.getByRole('link', { name: 'Cennik' })])
+    expect(currentLinks()).toEqual([screen.getByRole('link', { name: 'Zabiegi' })])
 })
 
 it('waits for a centred card itself, not for the taller target inside it', () => {
@@ -58,7 +57,7 @@ it('waits for a centred card itself, not for the taller target inside it', () =>
 })
 
 it('follows the scroll to the next section', () => {
-    placeSections({ zabiegi: -400, cennik: 100, porozmawiajmy: 900 })
+    placeSections({ zabiegi: 100, porozmawiajmy: 900 })
     render(<SectionLinks className="" />)
     document.getElementById('porozmawiajmy')!.getBoundingClientRect = () => ({ top: 0 }) as DOMRect
     fireEvent.scroll(window)
@@ -74,11 +73,14 @@ it('marks nothing on a page whose sections the links do not point to', () => {
     expect(currentLinks()).toEqual([])
 })
 
-it('marks the voucher link on the voucher page', () => {
-    history.replaceState(null, '', '/voucher')
+it.each([
+    ['Cennik', '/cennik'],
+    ['Voucher', '/voucher'],
+])('marks the %s link on its own page', (name, path) => {
+    history.replaceState(null, '', path)
     render(<SectionLinks className="" />)
 
-    const voucher = screen.getByRole('link', { name: 'Voucher' })
-    expect(currentLinks()).toEqual([voucher])
-    expect(voucher).toHaveAttribute('aria-current', 'page')
+    const link = screen.getByRole('link', { name })
+    expect(currentLinks()).toEqual([link])
+    expect(link).toHaveAttribute('aria-current', 'page')
 })

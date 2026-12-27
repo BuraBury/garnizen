@@ -31,12 +31,12 @@ it('leaves the scroll position to the browser when the back button restores a pa
     expect(history.scrollRestoration).toBe('auto')
 })
 
-it('opens the home page with the logo, the treatments and the price list', async () => {
+it('opens the home page with the logo and the treatments, without the price list', async () => {
     await renderAt('/')
 
     expect(screen.getByRole('heading', { name: 'Garnizen — Justyna Połoczańska' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Zabiegi' })).toHaveAttribute('id', 'zabiegi')
-    expect(screen.getByRole('region', { name: 'Cennik' })).toHaveAttribute('id', 'cennik')
+    expect(screen.queryByRole('region', { name: 'Cennik' })).not.toBeInTheDocument()
 })
 
 it.each([
@@ -61,7 +61,7 @@ it('explains the first visit before the treatment cards', async () => {
     expect(within(visit).getAllByRole('listitem')).toHaveLength(3)
     expect(within(visit).getByRole('link', { name: 'Sprawdź cennik' })).toHaveAttribute(
         'href',
-        '/#cennik',
+        '/cennik',
     )
     expect(visit.nextElementSibling).toContainElement(
         screen.getByRole('heading', { name: 'Pielęgnacja' }),
@@ -72,7 +72,7 @@ it('opens the skincare page with its treatments by brand, contraindications and 
     await renderAt('/pielegnacja')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Pielęgnacja' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Sprawdź cennik' })).toHaveAttribute('href', '/#cennik')
+    expect(screen.getByRole('link', { name: 'Sprawdź cennik' })).toHaveAttribute('href', '/cennik')
     const treatments = screen.getByRole('region', { name: 'Zabiegi pielęgnacyjne' })
     expect(within(treatments).getByRole('region', { name: 'Medik8' })).toHaveTextContent(
         'Platinium',
@@ -144,8 +144,17 @@ it('explains booking, the entrance and pickup right before the contact teaser', 
     )
 })
 
+it('opens the price list with its categories and the contact section', async () => {
+    await renderAt('/cennik')
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Cennik' })).toBeVisible()
+    const categories = screen.getByRole('navigation', { name: 'Kategorie zabiegów' })
+    expect(within(categories).getAllByRole('link')).toHaveLength(9)
+    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
 it('leads from the voucher sticker in the price list to the voucher page', async () => {
-    await renderAt('/')
+    await renderAt('/cennik')
     const prices = screen.getByRole('region', { name: 'Cennik' })
 
     expect(within(prices).getByRole('link', { name: 'Podaruj rytuał' })).toHaveAttribute(
@@ -255,7 +264,7 @@ it('scrolls smoothly for a click on a section link only', async () => {
     fireEvent.click(screen.getByRole('main'))
     expect(page).not.toHaveClass('motion-safe:scroll-smooth')
 
-    fireEvent.click(screen.getAllByRole('link', { name: 'Cennik' })[0]!)
+    fireEvent.click(screen.getAllByRole('link', { name: 'Zabiegi' })[0]!)
     expect(page).toHaveClass('motion-safe:scroll-smooth')
 
     vi.runAllTimers()
@@ -265,7 +274,7 @@ it('scrolls smoothly for a click on a section link only', async () => {
 it('scrolls smoothly for the second of two quick clicks too', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     await renderAt('/')
-    const [link] = screen.getAllByRole('link', { name: 'Cennik' })
+    const [link] = screen.getAllByRole('link', { name: 'Zabiegi' })
 
     fireEvent.click(link!)
     vi.advanceTimersByTime(90)

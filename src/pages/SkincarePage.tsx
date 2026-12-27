@@ -7,6 +7,7 @@ import SidebarLayout from '../components/SidebarLayout.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentIntro from '../components/TreatmentIntro.tsx'
 import VisitGuide from '../components/VisitGuide.tsx'
+import { pricesHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import PageLayout from './PageLayout.tsx'
@@ -24,7 +25,7 @@ export default function SkincarePage() {
                 lead={lead}
                 paragraphs={intro}
                 cta={texts.skincare.pricesLink}
-                ctaHref="/#cennik"
+                ctaHref={pricesHref}
             />
             <Brands />
             <TreatmentConditions contraindications={contraindications} />
