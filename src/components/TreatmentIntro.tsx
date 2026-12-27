@@ -11,6 +11,7 @@ type Props = {
     paragraphs: string[]
     price?: string
     cta?: string
+    ctaHref?: string
     children?: ReactNode
 }
 
@@ -21,6 +22,7 @@ export default function TreatmentIntro({
     paragraphs,
     price,
     cta = texts.book,
+    ctaHref = contactFormHref,
     children,
 }: Props) {
     return (
@@ -41,7 +43,7 @@ export default function TreatmentIntro({
                     </dl>
                 )}
                 <div className="mt-5 flex flex-col gap-5 xl:mb-16">
-                    <ArrowLink href={contactFormHref} accent className="w-60">
+                    <ArrowLink href={ctaHref} accent className="w-60">
                         {cta}
                     </ArrowLink>
                     {children}
