@@ -53,6 +53,20 @@ it.each([
     )
 })
 
+it('explains the first visit before the treatment cards', async () => {
+    await renderAt('/')
+    const visit = screen.getByRole('region', { name: 'Pierwsza wizyta' })
+
+    expect(within(visit).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(visit).getByRole('link', { name: 'Sprawdź cennik' })).toHaveAttribute(
+        'href',
+        '/#cennik',
+    )
+    expect(visit.nextElementSibling).toContainElement(
+        screen.getByRole('heading', { name: 'Pielęgnacja' }),
+    )
+})
+
 it('opens the skincare page with its treatments by brand, contraindications and the contact section', async () => {
     await renderAt('/pielegnacja')
 

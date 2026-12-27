@@ -1,0 +1,120 @@
+.visit-stage {
+    padding: 3rem var(--spacing-gutter) var(--spacing-section);
+
+    @media (width >= 48rem) {
+        padding-top: 5rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry) {
+        /* On phones the steps are stacked, so each circle fills as it nears the middle of the screen. */
+        @media (width < 48rem) {
+            .step-badge {
+                animation: step-fill auto linear both;
+                animation-timeline: view();
+                animation-range: cover 35% cover 50%;
+            }
+        }
+
+        /* Side by side, the section stays pinned under the header along a runway that reveals the steps. */
+        @media (width >= 48rem) and (height >= 40rem) {
+            .visit-runway {
+                --stage-height: calc(100svh - var(--spacing-header));
+
+                height: calc(var(--stage-height) + 100svh);
+                view-timeline: --visit-steps;
+                view-timeline-inset: var(--spacing-header) 0px;
+            }
+
+            .visit-stage {
+                position: sticky;
+                top: var(--spacing-header);
+                display: flex;
+                align-items: center;
+                min-height: var(--stage-height);
+                padding-block: 1.5rem;
+            }
+
+            .visit-steps > li {
+                --step-start: 0%;
+            }
+
+            .visit-steps > li:nth-child(2) {
+                --step-start: 38%;
+            }
+
+            .visit-steps > li:nth-child(3) {
+                --step-start: 76%;
+            }
+
+            .visit-steps > li:not(:first-child) {
+                animation: step-reveal auto linear both;
+                animation-timeline: --visit-steps;
+                animation-range: contain calc(var(--step-start) - 6%) contain
+                    calc(var(--step-start) + 6%);
+            }
+
+            .step-badge {
+                animation: step-fill auto linear both;
+                animation-timeline: --visit-steps;
+                animation-range: contain var(--step-start) contain calc(var(--step-start) + 12%);
+            }
+
+            .step-arrow {
+                animation: step-arrow-draw auto linear both;
+                animation-timeline: --visit-steps;
+                animation-range: contain calc(var(--step-start) + 12%) contain
+                    calc(var(--step-start) + 36%);
+            }
+
+            .visit-stage .visit-steps [data-played],
+            .visit-stage[data-passed] .visit-steps * {
+                animation: none;
+            }
+
+            .step-badge[data-played],
+            .visit-stage[data-passed] .step-badge {
+                background-color: var(--color-surface);
+                color: var(--color-foreground);
+            }
+
+            /* Only where the browser keeps the page still while content above it shrinks. */
+            @supports (overflow-anchor: auto) {
+                .visit-runway:has([data-passed]) {
+                    height: auto;
+                }
+            }
+        }
+    }
+}
+
+@keyframes step-reveal {
+    from {
+        opacity: 0;
+        translate: -1.5rem 0;
+    }
+}
+
+@keyframes step-fill {
+    from {
+        background-color: transparent;
+        color: var(--color-surface);
+    }
+
+    to {
+        background-color: var(--color-surface);
+        color: var(--color-foreground);
+    }
+}
+
+/* The negative insets leave room for the arrowhead. */
+@keyframes step-arrow-draw {
+    from {
+        clip-path: inset(-0.5rem 100% -0.5rem 0);
+    }
+
+    to {
+        clip-path: inset(-0.5rem -0.25rem -0.5rem 0);
+    }
+}

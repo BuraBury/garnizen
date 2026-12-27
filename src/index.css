@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import './arch-entrance.css' layer(components);
 @import './about-me-intro.css' layer(components);
+@import './treatments-intro.css' layer(components);
+@import './visit-steps.css' layer(components);
 
 /* Desktop windows tall enough for the arch entrance. */
 @custom-variant arch (@media (width >= 64rem) and (height >= 40rem));
