@@ -2,12 +2,13 @@ import ArrowLink from '../components/ArrowLink.tsx'
 import Crown from '../components/Crown.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TermsArticle from '../components/TermsArticle.tsx'
-import { withdrawalFormHref } from '../data/links.ts'
+import { withdrawalFormHref, withdrawalSectionHref } from '../data/links.ts'
 import terms from '../data/terms.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import PageLayout from './PageLayout.tsx'
 
-type TermItem = string | { name: string; text: string; cases?: string[] }
+type DetailedItem = { name?: string; formLink?: string; text: string; cases?: string[] }
+type TermItem = string | DetailedItem
 
 const { heading, effective, intro, withdrawalForm } = terms
 
@@ -17,8 +18,8 @@ const sections = terms.sections.map(({ heading: name, items }, index) => ({
     content: (
         <ol className="grid list-decimal gap-3 pl-6 md:mt-4">
             {items.map((item: TermItem) => (
-                <li key={typeof item === 'string' ? item : item.name} className="pl-1">
-                    {typeof item === 'string' ? keepShortWords(item) : <NamedTerm {...item} />}
+                <li key={typeof item === 'string' ? item : item.text} className="pl-1">
+                    {typeof item === 'string' ? keepShortWords(item) : <DetailedTerm {...item} />}
                 </li>
             ))}
         </ol>
@@ -47,10 +48,21 @@ export default function TermsPage() {
     )
 }
 
-function NamedTerm({ name, text, cases }: Exclude<TermItem, string>) {
+function DetailedTerm({ name, formLink, text, cases }: DetailedItem) {
     return (
         <>
-            <strong className="font-medium">{name}.</strong> {keepShortWords(text)}
+            {name && <strong className="font-medium">{name}. </strong>}
+            {formLink && (
+                <>
+                    <a
+                        href={withdrawalSectionHref}
+                        className="underline underline-offset-4 transition-colors duration-300 hover:text-accent"
+                    >
+                        {formLink}
+                    </a>{' '}
+                </>
+            )}
+            {keepShortWords(text)}
             {cases && (
                 <ul className="mt-2 grid list-disc gap-1 pl-5">
                     {cases.map((refusal) => (

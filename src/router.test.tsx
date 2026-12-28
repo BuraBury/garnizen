@@ -222,6 +222,17 @@ it('opens the terms of service with every section, the withdrawal form and the c
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
+it('leads from the right of withdrawal to the form at the end of the terms', async () => {
+    await renderAt('/regulamin')
+    const withdrawal = document.querySelector<HTMLElement>('#paragraf-10')!
+    const link = within(withdrawal).getByRole('link', { name: 'Oświadczenie' })
+
+    const form = document.querySelector<HTMLElement>(link.getAttribute('href')!)!
+    expect(
+        within(form).getByRole('heading', { name: 'Wzór oświadczenia o odstąpieniu od umowy' }),
+    ).toBeVisible()
+})
+
 it('lists every topic of the terms of service with a link to its section', async () => {
     await renderAt('/regulamin')
     const contents = screen.getByRole('navigation', { name: 'Punkty regulaminu' })
