@@ -1,0 +1,43 @@
+/* The house fills the screen from the crown's lowest line down, unless the window is too narrow for the texts beside it. */
+@media (width >= 64rem) {
+    .townhouse {
+        --crown-line: 4.0625rem;
+        --house-ratio: 334 / 607;
+        --house-height: max(
+            28rem,
+            min(
+                100svh - var(--spacing-header) - var(--crown-line),
+                (100vw - 42rem) / (var(--house-ratio))
+            )
+        );
+
+        max-width: max(var(--container-page), var(--house-height) * var(--house-ratio) + 43rem);
+    }
+
+    .townhouse-drawing {
+        height: var(--house-height);
+        margin-top: calc(var(--crown-line) - var(--spacing-crown));
+    }
+}
+
+/* The way in, from the intercom to the studio's window, starts once "Jak wejść" is on screen. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .townhouse-route {
+        stroke-dasharray: 1;
+        transition: stroke-dashoffset 2.4s cubic-bezier(0.45, 0, 0.2, 1) 0.4s;
+    }
+
+    .townhouse-light {
+        transition: opacity 1.2s ease 2.6s;
+    }
+
+    .townhouse:not(:has(:nth-child(2)[data-revealed])) {
+        .townhouse-route {
+            stroke-dashoffset: 1;
+        }
+
+        .townhouse-light {
+            opacity: 0;
+        }
+    }
+}
