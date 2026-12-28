@@ -62,6 +62,7 @@ export default function GoodToKnow() {
                         <Accordion
                             key={id}
                             id={accordionId(id)}
+                            name="good-to-know"
                             title={name}
                             open={id === contraindicationsId}
                         >

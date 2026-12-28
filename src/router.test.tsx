@@ -123,6 +123,9 @@ it('opens only the hirudotherapy contraindications from the start on phones', as
     const open = document.querySelectorAll('details[open]')
     expect(open).toHaveLength(1)
     expect(open[0]).toHaveTextContent('Przeciwwskazania')
+    for (const row of document.querySelectorAll('details')) {
+        expect(row).toHaveAttribute('name', 'good-to-know')
+    }
 })
 
 it('opens the hirudotherapy row that a link leads to', async () => {
