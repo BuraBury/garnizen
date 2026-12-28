@@ -235,22 +235,11 @@
             "Niniejszym informuję o odstąpieniu od umowy dotyczącej następującej:"
         ],
         "fields": [
-            {
-                "label": "usługi | vouchera | warsztatu"
-            },
-            {
-                "label": "Data zawarcia umowy:"
-            },
-            {
-                "label": "Imię i nazwisko Konsumenta:"
-            },
-            {
-                "label": "Data:"
-            },
-            {
-                "label": "Podpis Konsumenta",
-                "mark": "*"
-            }
+            "usługi | vouchera | warsztatu",
+            "Data zawarcia umowy:",
+            "Imię i nazwisko Konsumenta:",
+            "Data:",
+            "Podpis Konsumenta"
         ]
     }
 }
