@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { keepShortWords } from '../lib/keepShortWords.ts'
+import { keepTitleInView } from '../lib/keepTitleInView.ts'
 
 type Props = { id?: string; name: string; title: string; children: ReactNode }
 
@@ -9,6 +10,7 @@ export default function Accordion({ id, name, title, children }: Props) {
         <details
             id={id}
             name={name}
+            onToggle={({ currentTarget }) => currentTarget.open && keepTitleInView(currentTarget)}
             className="accordion rise group border-b border-rule [animation-range:entry_entry_10rem]"
         >
             <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
