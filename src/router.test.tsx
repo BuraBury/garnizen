@@ -171,29 +171,34 @@ it('opens the voucher page with links to its terms and to the form, and the cont
     const voucher = screen.getByRole('region', { name: 'Voucher' })
     expect(within(voucher).getByRole('link', { name: 'Regulamin voucherów' })).toHaveAttribute(
         'href',
-        '/voucher/regulamin',
+        '/regulamin#paragraf-9',
     )
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
-it('opens the voucher terms with the contact section', async () => {
-    await renderAt('/voucher/regulamin')
+it('opens the voucher terms in the collapsible list when a link leads to them', async () => {
+    await renderAt('/regulamin#paragraf-9')
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Regulamin voucherów' })).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+    const open = document.querySelectorAll('details[open]')
+    expect(open).toHaveLength(1)
+    expect(open[0]).toHaveTextContent('§ 9. Vouchery')
 })
 
-it('leads from the contact section to the terms of service and the voucher terms', async () => {
+it('lists every voucher rule in its section of the terms of service', async () => {
+    await renderAt('/regulamin')
+
+    const vouchers = document.querySelector('#paragraf-9')!
+    expect(vouchers).toHaveTextContent('§ 9. Vouchery')
+    expect(vouchers.querySelectorAll('ol > li')).toHaveLength(18)
+})
+
+it('leads from the contact section to the terms of service', async () => {
     await renderAt('/')
     const contact = screen.getByRole('region', { name: 'Kontakt' })
 
     expect(within(contact).getByRole('link', { name: 'Regulamin' })).toHaveAttribute(
         'href',
         '/regulamin',
-    )
-    expect(within(contact).getByRole('link', { name: 'Regulamin voucherów' })).toHaveAttribute(
-        'href',
-        '/voucher/regulamin',
     )
 })
 
@@ -203,7 +208,7 @@ it('opens the terms of service with every section, the withdrawal form and the c
     expect(
         screen.getByRole('heading', { level: 1, name: 'Regulamin korzystania z usług Garnizen' }),
     ).toBeVisible()
-    expect(screen.getAllByRole('heading', { level: 2, name: /^§/ })).toHaveLength(13)
+    expect(screen.getAllByRole('heading', { level: 2, name: /^§/ })).toHaveLength(14)
     expect(
         screen.getByRole('heading', { name: 'Wzór oświadczenia o odstąpieniu od umowy' }),
     ).toBeVisible()
@@ -214,15 +219,12 @@ it('opens the terms of service with every section, the withdrawal form and the c
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
-it.each([
-    ['/regulamin', 13],
-    ['/voucher/regulamin', 18],
-])('lists every topic of %s with a link to its section', async (path, count) => {
-    await renderAt(path)
+it('lists every topic of the terms of service with a link to its section', async () => {
+    await renderAt('/regulamin')
     const contents = screen.getByRole('navigation', { name: 'Punkty regulaminu' })
     const topics = within(contents).getAllByRole('link')
 
-    expect(topics).toHaveLength(count)
+    expect(topics).toHaveLength(14)
     for (const topic of topics) {
         const section = document.querySelector<HTMLElement>(topic.getAttribute('href')!)!
         expect(within(section).getByRole('heading', { name: topic.textContent })).toBeVisible()

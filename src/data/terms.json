@@ -1,6 +1,6 @@
 {
     "title": "Regulamin | Garnizen, Gdańsk",
-    "description": "Zasady korzystania z usług gabinetu Garnizen w Gdańsku: rezerwacja, przedpłata, odwołanie wizyty, bezpieczeństwo i reklamacje.",
+    "description": "Zasady korzystania z usług gabinetu Garnizen w Gdańsku: rezerwacja, przedpłata, odwołanie wizyty, vouchery, bezpieczeństwo i reklamacje.",
     "heading": "Regulamin korzystania z usług Garnizen",
     "effective": "Obowiązuje od: 01.01.2027",
     "intro": [
@@ -97,12 +97,94 @@
                 "Korzystanie z formularza wymaga dostępu do Internetu, aktualnej przeglądarki internetowej i działającego adresu e-mail. Do konsultacji online konieczne jest dodatkowo urządzenie oraz oprogramowanie wskazane przed umówieniem wizyty, zapewniające uzgodnioną formę kontaktu.",
                 "Usługa formularza kontaktowego jest nieodpłatna, rozpoczyna się z chwilą jego użycia i kończy po wysłaniu wiadomości albo opuszczeniu formularza. Konsultacja online jest odpłatna według uzgodnionych warunków i kończy się wraz z przeprowadzeniem konsultacji. Klient może zrezygnować z niej zgodnie z Regulaminem i właściwymi przepisami.",
                 "Zakazane jest przesyłanie treści bezprawnych, naruszanie praw osób trzecich lub zakłócanie działania systemów. Danych o stanie zdrowia nie należy przesyłać w formularzu.",
-                "W razie problemów technicznych uniemożliwiających konsultację strony uzgodnią termin zastępczy albo odpowiednie rozliczenie niewykonanej części usługi. Reklamacje dotyczące usług elektronicznych można składać zgodnie z § 11.",
+                "W razie problemów technicznych uniemożliwiających konsultację strony uzgodnią termin zastępczy albo odpowiednie rozliczenie niewykonanej części usługi. Reklamacje dotyczące usług elektronicznych można składać zgodnie z § 12.",
                 "Jeżeli umowa zostaje zawarta na odległość, Gabinet przekazuje przed jej zawarciem wymagane prawem informacje, w tym łączną cenę lub sposób jej obliczenia oraz zasady odstąpienia. Potwierdzenie zawarcia umowy i jej warunki są przekazywane na trwałym nośniku, np. w wiadomości e-mail. Przy zawieraniu umowy przez telefon Gabinet przekazuje warunki na trwałym nośniku i uzyskuje wymagane prawem potwierdzenie Klienta."
             ]
         },
         {
-            "heading": "§ 9. Prawo odstąpienia od umowy",
+            "heading": "§ 9. Vouchery",
+            "items": [
+                {
+                    "name": "Postanowienia ogólne",
+                    "text": "Niniejszy Regulamin określa zasady sprzedaży i realizacji voucherów."
+                },
+                {
+                    "name": "Wystawca",
+                    "text": "Wystawcą voucherów jest Garnizen Justyna Połoczańska, NIP 592 209 11 72."
+                },
+                {
+                    "name": "Rodzaje voucherów",
+                    "text": "Wystawca posiada w swojej ofercie voucher kwotowy i rodzajowy."
+                },
+                {
+                    "name": "Forma vouchera",
+                    "text": "Voucher to bon towarowy, traktowany jako środek płatniczy. Należy go okazać w oryginale w trakcie realizacji rezerwacji."
+                },
+                {
+                    "name": "Numer vouchera",
+                    "text": "Każdy z voucherów posiada swój indywidualny numer identyfikacyjny ewidencjonowany przez wystawcę."
+                },
+                {
+                    "name": "Termin ważności",
+                    "text": "Termin ważności wynosi 6 miesięcy od dnia zakupu i znajduje się na voucherze. Data ważności vouchera nie podlega przedłużeniu."
+                },
+                {
+                    "name": "Akceptacja Regulaminu",
+                    "text": "Wraz z otrzymaniem vouchera nabywca oświadcza, że zapoznał się z treścią Regulaminu, akceptuje w całości postanowienia Regulaminu oraz zobowiązuje się do jego przestrzegania."
+                },
+                {
+                    "name": "Zakup",
+                    "text": "Voucher można nabyć u wystawcy po uprzednim umówieniu terminu odbioru lub na odległość, na podstawie uprzednio złożonego zlecenia."
+                },
+                {
+                    "name": "Utrata lub uszkodzenie",
+                    "text": "Wystawca nie ponosi odpowiedzialności za utracenie lub uszkodzenie vouchera, od daty jego przekazania nabywcy."
+                },
+                {
+                    "name": "Rezerwacja",
+                    "text": "Nabywca lub posiadacz vouchera jest zobowiązany do uprzedniej rezerwacji usługi, z co najmniej 30-dniowym wyprzedzeniem."
+                },
+                {
+                    "name": "Wymiana na gotówkę",
+                    "text": "Voucher nie może zostać zamieniony na gotówkę."
+                },
+                {
+                    "name": "Niewykorzystana kwota",
+                    "text": "Nabywcy i posiadaczowi nie przysługuje prawo do otrzymania zwrotu reszty, w przypadku niewykorzystania całej kwoty, na jaką wystawiony został voucher."
+                },
+                {
+                    "name": "Dopłata",
+                    "text": "W przypadku, gdy cena za usługę przewyższa wartość vouchera, nabywca lub posiadacz vouchera jest zobowiązany do zapłaty różnicy."
+                },
+                {
+                    "name": "Odmowa realizacji",
+                    "text": "Wystawca ma prawo odmówić realizacji vouchera w następujących przypadkach:",
+                    "cases": [
+                        "upływ terminu ważności vouchera,",
+                        "uszkodzenie vouchera uniemożliwiające odczytanie indywidualnego numeru identyfikacyjnego,",
+                        "nie dokonano uprzednio rezerwacji."
+                    ]
+                },
+                {
+                    "name": "Zakup na odległość",
+                    "text": "W przypadku wyrażenia przez nabywcę woli zawarcia umowy kupna vouchera na odległość wystawca informuje nabywcę o łącznej kwocie, na jaką będzie opiewać voucher, oraz rodzaju świadczeń z nim związanych, a wystawca za dodatkową opłatą doręczy voucher na adres wskazany przez nabywcę."
+                },
+                {
+                    "name": "Odstąpienie od umowy",
+                    "text": "Nabywcy nie przysługuje prawo do odstąpienia od umowy, z wyjątkiem konsumenta, który kupił voucher na odległość. Może on odstąpić od umowy w ciągu 14 dni bez podania przyczyny. Zwrot nie obejmuje kosztu imiennego vouchera drukowanego w wysokości 30 zł, wykonanego na zamówienie nabywcy i opłaconego jako osobna pozycja, o czym wystawca informuje przed zakupem."
+                },
+                {
+                    "name": "Płatność",
+                    "text": "Płatności za zakupiony voucher można dokonać gotówką lub uprzednio przelewem na wskazany przez wystawcę numer rachunku bankowego."
+                },
+                {
+                    "name": "Przeciwwskazania",
+                    "text": "Przed zabiegiem terapeutka sprawdza przeciwwskazania. Jeśli wybranego zabiegu nie można wykonać, posiadacz vouchera ma możliwość zmiany rodzaju zabiegu."
+                }
+            ]
+        },
+        {
+            "heading": "§ 10. Prawo odstąpienia od umowy",
             "items": [
                 "Oświadczenie o odstąpieniu można złożyć drogą e-mailową lub listownie na adres Gabinetu albo w inny prawnie dopuszczalny sposób. Można wykorzystać wzór zamieszczony na końcu Regulaminu, jednak nie jest to obowiązkowe. Do zachowania terminu wystarczy wysłanie oświadczenia przed jego upływem.",
                 "W przypadku skutecznego ustawowego odstąpienia od umowy nie stosuje się rekompensaty przewidzianej za późne odwołanie wizyty. Gabinet zwraca należne Konsumentowi płatności w terminie 14 dni od otrzymania oświadczenia, przy użyciu tego samego sposobu zapłaty, chyba że Konsument wyraźnie zgodzi się na inny sposób, bez dodatkowych kosztów.",
@@ -110,13 +192,13 @@
             ]
         },
         {
-            "heading": "§ 10. Warsztaty",
+            "heading": "§ 11. Warsztaty",
             "items": [
                 "Warunki dotyczące warsztatów, w tym programu, terminu, minimalnej liczby uczestników i rezygnacji, przekazywane są przed zapisem. W razie odwołania warsztatu przez Gabinet uczestnik otrzymuje zwrot opłaty albo, za jego zgodą, możliwość udziału w innym terminie. Prawa do odstąpienia od umowy nie wyłącza się, chyba że spełnione są warunki konkretnego wyjątku przewidzianego w ustawie."
             ]
         },
         {
-            "heading": "§ 11. Reklamacje i rozwiązywanie sporów",
+            "heading": "§ 12. Reklamacje i rozwiązywanie sporów",
             "items": [
                 "Klient może złożyć reklamację dotyczącą świadczonych usług osobiście lub listownie.",
                 "W reklamacji warto podać dane kontaktowe, datę i rodzaj usługi, opis zastrzeżeń oraz oczekiwany sposób rozwiązania sprawy. Brak któregokolwiek z tych elementów nie pozbawia Klienta ustawowych uprawnień.",
@@ -127,7 +209,7 @@
             ]
         },
         {
-            "heading": "§ 12. Dane osobowe, dokumentacja i wizerunek",
+            "heading": "§ 13. Dane osobowe, dokumentacja i wizerunek",
             "items": [
                 "Administratorem danych osobowych jest GARNIZEN Justyna Połoczańska. Dane przetwarzane są zgodnie z przepisami o ochronie danych osobowych, w zakresie niezbędnym do rezerwacji, wykonania i rozliczenia usług, zapewnienia bezpieczeństwa, wypełnienia obowiązków prawnych oraz ustalenia, dochodzenia lub obrony roszczeń.",
                 "Dane dotyczące zdrowia są przetwarzane tylko w zakresie niezbędnym i na właściwej podstawie prawnej, określonej w art. 9 RODO. Jeżeli podstawą jest zgoda, musi być ona odrębna, wyraźna i dobrowolna. Jej brak lub cofnięcie może uniemożliwić przeprowadzenie zabiegu, jeśli bez tych informacji nie jest możliwa bezpieczna kwalifikacja.",
@@ -137,7 +219,7 @@
             ]
         },
         {
-            "heading": "§ 13. Postanowienia końcowe",
+            "heading": "§ 14. Postanowienia końcowe",
             "items": [
                 "Regulamin obowiązuje w wersji udostępnionej Klientowi i obowiązującej w chwili zawarcia umowy, od daty wskazanej na początku dokumentu.",
                 "Gabinet może aktualizować Regulamin z przyczyn prawnych, organizacyjnych lub związanych ze zmianą oferty. Zmiany dotyczą przyszłych umów i nie naruszają praw nabytych ani uzgodnionych warunków wcześniejszych rezerwacji.",
@@ -153,11 +235,22 @@
             "Niniejszym informuję o odstąpieniu od umowy dotyczącej następującej:"
         ],
         "fields": [
-            { "label": "usługi | vouchera | warsztatu" },
-            { "label": "Data zawarcia umowy:" },
-            { "label": "Imię i nazwisko Konsumenta:" },
-            { "label": "Data:" },
-            { "label": "Podpis Konsumenta", "mark": "*" }
+            {
+                "label": "usługi | vouchera | warsztatu"
+            },
+            {
+                "label": "Data zawarcia umowy:"
+            },
+            {
+                "label": "Imię i nazwisko Konsumenta:"
+            },
+            {
+                "label": "Data:"
+            },
+            {
+                "label": "Podpis Konsumenta",
+                "mark": "*"
+            }
         ]
     }
 }

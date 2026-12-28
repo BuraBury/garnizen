@@ -7,6 +7,8 @@ import terms from '../data/terms.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import PageLayout from './PageLayout.tsx'
 
+type TermItem = string | { name: string; text: string; cases?: string[] }
+
 const { heading, effective, intro, withdrawalForm } = terms
 
 const sections = terms.sections.map(({ heading: name, items }, index) => ({
@@ -14,9 +16,9 @@ const sections = terms.sections.map(({ heading: name, items }, index) => ({
     name,
     content: (
         <ol className="grid list-decimal gap-3 pl-6 md:mt-4">
-            {items.map((item) => (
-                <li key={item} className="pl-1">
-                    {keepShortWords(item)}
+            {items.map((item: TermItem) => (
+                <li key={typeof item === 'string' ? item : item.name} className="pl-1">
+                    {typeof item === 'string' ? keepShortWords(item) : <NamedTerm {...item} />}
                 </li>
             ))}
         </ol>
@@ -42,6 +44,21 @@ export default function TermsPage() {
             />
             <WithdrawalForm />
         </PageLayout>
+    )
+}
+
+function NamedTerm({ name, text, cases }: Exclude<TermItem, string>) {
+    return (
+        <>
+            <strong className="font-medium">{name}.</strong> {keepShortWords(text)}
+            {cases && (
+                <ul className="mt-2 grid list-disc gap-1 pl-5">
+                    {cases.map((refusal) => (
+                        <li key={refusal}>{keepShortWords(refusal)}</li>
+                    ))}
+                </ul>
+            )}
+        </>
     )
 }
 
