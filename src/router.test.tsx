@@ -154,6 +154,17 @@ it.each(['/pielegnacja', '/hirudoterapia', '/terapia-wisceralna', '/presoterapia
     },
 )
 
+it.each([
+    ['/terapia-wisceralna', /^Nagły, silny ból brzucha/],
+    ['/presoterapia', /^Nagły jednostronny obrzęk/],
+])('keeps the urgent note of %s outside the collapsible rows', async (path, note) => {
+    await renderAt(path)
+
+    const notes = screen.getAllByText(note)
+    expect(notes).toHaveLength(2)
+    for (const element of notes) expect(element.closest('details')).toBeNull()
+})
+
 it('opens the hirudotherapy row that a link leads to', async () => {
     await renderAt('/hirudoterapia#po-zabiegu')
 

@@ -78,28 +78,30 @@ export default function GoodToKnow({ about, ...lists }: Props) {
                 }
             >
                 <div className="flex flex-col gap-16 max-md:hidden">
-                    {topics.map(({ id, name, ...points }) => (
+                    {topics.map(({ id, name, note, ...points }) => (
                         <ListGroup key={id} id={id} name={name}>
                             <TopicPoints {...points} className="mt-4" />
+                            {note && <UrgentNote text={note} />}
                         </ListGroup>
                     ))}
                 </div>
                 <div className="md:hidden">
                     <TopicPoints {...aboutPoints} compact className="mb-6" />
-                    {rows.map(({ id, name, ...points }) => (
+                    {rows.map(({ id, name, lead, groups }) => (
                         <Accordion key={id} id={accordionId(id)} name="good-to-know" title={name}>
-                            <TopicPoints {...points} compact />
+                            <TopicPoints lead={lead} groups={groups} compact />
                         </Accordion>
                     ))}
+                    {lists.preparation.note && <UrgentNote text={lists.preparation.note} />}
                 </div>
             </SidebarLayout>
         </Section>
     )
 }
 
-type TopicPointsProps = Omit<Topic, 'id' | 'name'> & { compact?: boolean; className?: string }
+type TopicPointsProps = Pick<Topic, 'lead' | 'groups'> & { compact?: boolean; className?: string }
 
-function TopicPoints({ lead, note, groups, compact = false, className = '' }: TopicPointsProps) {
+function TopicPoints({ lead, groups, compact = false, className = '' }: TopicPointsProps) {
     const row = compact ? 'py-2 first:pt-0' : 'rise border-b border-rule py-3'
 
     return (
@@ -130,7 +132,14 @@ function TopicPoints({ lead, note, groups, compact = false, className = '' }: To
                     </ul>
                 </div>
             ))}
-            {note && <p className="max-w-[60ch] font-medium text-pretty">{keepShortWords(note)}</p>}
         </div>
+    )
+}
+
+function UrgentNote({ text }: { text: string }) {
+    return (
+        <p className="mt-10 border border-marker px-5 py-4 font-display text-xl/snug font-medium text-pretty md:px-6 md:py-5 md:text-2xl/snug">
+            {keepShortWords(text)}
+        </p>
     )
 }
