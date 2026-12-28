@@ -18,7 +18,6 @@ import { Route as pressotherapyRouteImport } from './routes/pressotherapy'
 import { Route as termsRouteImport } from './routes/terms'
 import { Route as visceralTherapyRouteImport } from './routes/visceral-therapy'
 import { Route as voucherRouteImport } from './routes/voucher'
-import { Route as voucherTermsRouteImport } from './routes/voucher-terms'
 
 const indexRoute = indexRouteImport.update({
   id: '/',
@@ -65,11 +64,6 @@ const voucherRoute = voucherRouteImport.update({
   path: '/voucher',
   getParentRoute: () => rootRouteImport,
 } as any)
-const voucherTermsRoute = voucherTermsRouteImport.update({
-  id: '/voucher/regulamin',
-  path: '/voucher/regulamin',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof indexRoute
@@ -81,7 +75,6 @@ export interface FileRoutesByFullPath {
   '/regulamin': typeof termsRoute
   '/terapia-wisceralna': typeof visceralTherapyRoute
   '/voucher': typeof voucherRoute
-  '/voucher/regulamin': typeof voucherTermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof indexRoute
@@ -93,7 +86,6 @@ export interface FileRoutesByTo {
   '/regulamin': typeof termsRoute
   '/terapia-wisceralna': typeof visceralTherapyRoute
   '/voucher': typeof voucherRoute
-  '/voucher/regulamin': typeof voucherTermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,7 +98,6 @@ export interface FileRoutesById {
   '/regulamin': typeof termsRoute
   '/terapia-wisceralna': typeof visceralTherapyRoute
   '/voucher': typeof voucherRoute
-  '/voucher/regulamin': typeof voucherTermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,7 +111,6 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/terapia-wisceralna'
     | '/voucher'
-    | '/voucher/regulamin'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -132,7 +122,6 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/terapia-wisceralna'
     | '/voucher'
-    | '/voucher/regulamin'
   id:
     | '__root__'
     | '/'
@@ -144,7 +133,6 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/terapia-wisceralna'
     | '/voucher'
-    | '/voucher/regulamin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -157,7 +145,6 @@ export interface RootRouteChildren {
   termsRoute: typeof termsRoute
   visceralTherapyRoute: typeof visceralTherapyRoute
   voucherRoute: typeof voucherRoute
-  voucherTermsRoute: typeof voucherTermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -225,13 +212,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof voucherRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/voucher/regulamin': {
-      id: '/voucher/regulamin'
-      path: '/voucher/regulamin'
-      fullPath: '/voucher/regulamin'
-      preLoaderRoute: typeof voucherTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -245,7 +225,6 @@ const rootRouteChildren: RootRouteChildren = {
   termsRoute: termsRoute,
   visceralTherapyRoute: visceralTherapyRoute,
   voucherRoute: voucherRoute,
-  voucherTermsRoute: voucherTermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
