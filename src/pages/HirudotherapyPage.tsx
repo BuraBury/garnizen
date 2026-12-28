@@ -15,16 +15,16 @@ export default function HirudotherapyPage() {
                 id="hirudoterapia"
                 heading={heading}
                 lead={lead}
-                paragraphs={intro}
                 price={findPrice(heading)}
             />
-            <Facts id="slina" {...saliva} />
             <GoodToKnow
+                about={intro}
                 indications={indications}
                 contraindications={contraindications}
                 preparation={preparation}
                 aftercare={aftercare}
             />
+            <Facts id="slina" {...saliva} />
         </PageLayout>
     )
 }

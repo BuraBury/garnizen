@@ -16,13 +16,12 @@ type PointList = { heading: string; lead?: string; note?: string; items: string[
 type Topic = { id: string; name: string; lead?: string; note?: string; groups: PointGroup[] }
 
 type Props = {
+    about: string[]
     indications?: PointList
     contraindications?: PointList
     preparation: PointList
     aftercare?: { heading: string; groups: PointGroup[] }
 }
-
-const contraindicationsId = 'przeciwwskazania'
 
 const toTopic = (id: string, { heading, lead, note, items }: PointList): Topic => ({
     id,
@@ -32,39 +31,49 @@ const toTopic = (id: string, { heading, lead, note, items }: PointList): Topic =
     groups: [{ items }],
 })
 
-function listTopics({ indications, contraindications, preparation, aftercare }: Props) {
-    const topics: Topic[] = []
-    if (indications) topics.push(toTopic('wskazania', indications))
-    if (contraindications) topics.push(toTopic(contraindicationsId, contraindications))
-    topics.push(toTopic('przed-spotkaniem', preparation))
+function listRows({
+    indications,
+    contraindications,
+    preparation,
+    aftercare,
+}: Omit<Props, 'about'>) {
+    const rows: Topic[] = []
+    if (indications) rows.push(toTopic('wskazania', indications))
+    if (contraindications) rows.push(toTopic('przeciwwskazania', contraindications))
+    rows.push(toTopic('przed-spotkaniem', preparation))
     if (aftercare) {
-        topics.push({ id: 'po-zabiegu', name: aftercare.heading, groups: aftercare.groups })
+        rows.push({ id: 'po-zabiegu', name: aftercare.heading, groups: aftercare.groups })
     }
-    return topics
+    return rows
 }
 
-export default function GoodToKnow(props: Props) {
-    const topics = listTopics(props)
-    const hasOneTopic = topics.length === 1
+export default function GoodToKnow({ about, ...lists }: Props) {
+    const [lead, ...details] = about
+    const aboutPoints = { lead, groups: details.length > 0 ? [{ items: details }] : [] }
+    const rows = listRows(lists)
+    const topics: Topic[] = [
+        { id: 'o-zabiegu', name: texts.goodToKnow.about, ...aboutPoints },
+        ...rows,
+    ]
     useEffect(openLinkedAccordion, [])
 
     return (
-        <Section id="warto-wiedziec" className="relative px-gutter pt-crown pb-section">
-            <Crown className="text-hairline" />
+        <Section
+            id="warto-wiedziec"
+            light
+            className="relative bg-card-linen px-gutter pt-crown pb-section text-surface"
+        >
+            <Crown className="text-foreground" />
             <SidebarLayout
                 sidebarClassName="md:[@media(min-height:32rem)]:sticky"
                 sidebar={
                     <>
-                        <SectionHeading>
-                            <span className="text-accent">{texts.goodToKnow.heading}</span>
-                        </SectionHeading>
-                        {!hasOneTopic && (
-                            <ContentsNav
-                                label={texts.goodToKnow.contents}
-                                items={topics}
-                                className="mt-6 max-md:hidden"
-                            />
-                        )}
+                        <SectionHeading>{texts.goodToKnow.heading}</SectionHeading>
+                        <ContentsNav
+                            label={texts.goodToKnow.contents}
+                            items={topics}
+                            className="mt-6 max-md:hidden"
+                        />
                     </>
                 }
             >
@@ -76,14 +85,9 @@ export default function GoodToKnow(props: Props) {
                     ))}
                 </div>
                 <div className="md:hidden">
-                    {topics.map(({ id, name, ...points }) => (
-                        <Accordion
-                            key={id}
-                            id={accordionId(id)}
-                            name="good-to-know"
-                            title={name}
-                            open={hasOneTopic || id === contraindicationsId}
-                        >
+                    <TopicPoints {...aboutPoints} compact className="mb-6" />
+                    {rows.map(({ id, name, ...points }) => (
+                        <Accordion key={id} id={accordionId(id)} name="good-to-know" title={name}>
                             <TopicPoints {...points} compact />
                         </Accordion>
                     ))}

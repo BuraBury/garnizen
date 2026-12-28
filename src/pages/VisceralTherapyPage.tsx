@@ -26,16 +26,16 @@ export default function VisceralTherapyPage() {
                 id="terapia-wisceralna"
                 heading={heading}
                 lead={lead}
-                paragraphs={intro}
                 price={findPrice(priceName)}
             />
-            <Facts id="dzialanie" {...effects} />
-            <Posture />
             <GoodToKnow
+                about={intro}
                 indications={indications}
                 contraindications={contraindications}
                 preparation={preparation}
             />
+            <Facts id="dzialanie" {...effects} />
+            <Posture />
         </PageLayout>
     )
 }

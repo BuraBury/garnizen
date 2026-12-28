@@ -22,12 +22,15 @@ export default function SkincarePage() {
                 id="pielegnacja"
                 heading={heading}
                 lead={lead}
-                paragraphs={intro}
                 cta={texts.skincare.pricesLink}
                 ctaHref={pricesHref}
             />
+            <GoodToKnow
+                about={intro}
+                contraindications={contraindications}
+                preparation={preparation}
+            />
             <Brands />
-            <GoodToKnow contraindications={contraindications} preparation={preparation} />
         </PageLayout>
     )
 }

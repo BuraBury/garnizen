@@ -8,8 +8,8 @@ const { heading, lead, intro, preparation } = texts.pressotherapy
 export default function PressotherapyPage() {
     return (
         <PageLayout>
-            <TreatmentOpening id="presoterapia" heading={heading} lead={lead} paragraphs={intro} />
-            <GoodToKnow preparation={preparation} />
+            <TreatmentOpening id="presoterapia" heading={heading} lead={lead} />
+            <GoodToKnow about={intro} preparation={preparation} />
         </PageLayout>
     )
 }

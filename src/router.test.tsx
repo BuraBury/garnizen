@@ -104,6 +104,7 @@ it('gathers the hirudotherapy visit information under one table of contents', as
     const topics = within(contents).getAllByRole('link')
 
     expect(topics.map((topic) => topic.textContent)).toEqual([
+        'O zabiegu',
         'Wskazania',
         'Przeciwwskazania',
         'Przed spotkaniem',
@@ -117,20 +118,10 @@ it('gathers the hirudotherapy visit information under one table of contents', as
     expect(within(aftercare).getAllByRole('listitem')).toHaveLength(14)
 })
 
-it('opens only the hirudotherapy contraindications from the start on phones', async () => {
-    await renderAt('/hirudoterapia')
-
-    const open = document.querySelectorAll('details[open]')
-    expect(open).toHaveLength(1)
-    expect(open[0]).toHaveTextContent('Przeciwwskazania')
-    for (const row of document.querySelectorAll('details')) {
-        expect(row).toHaveAttribute('name', 'good-to-know')
-    }
-})
-
 it.each([
-    ['/pielegnacja', ['Przeciwwskazania', 'Przed spotkaniem']],
-    ['/terapia-wisceralna', ['Wskazania', 'Przeciwwskazania', 'Przed spotkaniem']],
+    ['/pielegnacja', ['O zabiegu', 'Przeciwwskazania', 'Przed spotkaniem']],
+    ['/terapia-wisceralna', ['O zabiegu', 'Wskazania', 'Przeciwwskazania', 'Przed spotkaniem']],
+    ['/presoterapia', ['O zabiegu', 'Przed spotkaniem']],
 ])('lists the visit information of %s in its contents', async (path, topics) => {
     await renderAt(path)
     const contents = screen.getByRole('navigation', { name: 'Tematy' })
@@ -142,12 +133,26 @@ it.each([
     ).toEqual(topics)
 })
 
-it('opens the only row of the pressotherapy page and leaves out its contents', async () => {
-    await renderAt('/presoterapia')
+it.each(['/pielegnacja', '/hirudoterapia', '/terapia-wisceralna', '/presoterapia'])(
+    'puts the visit information right after the opening of %s',
+    async (path) => {
+        await renderAt(path)
 
-    expect(screen.queryByRole('navigation', { name: 'Tematy' })).not.toBeInTheDocument()
-    expect(document.getElementById('przed-spotkaniem-mobile')).toHaveAttribute('open')
-})
+        expect(screen.getByRole('main').children[1]).toBe(
+            screen.getByRole('region', { name: 'Warto wiedzieć' }),
+        )
+    },
+)
+
+it.each(['/pielegnacja', '/hirudoterapia', '/terapia-wisceralna', '/presoterapia'])(
+    'starts with every collapsible row of %s closed',
+    async (path) => {
+        await renderAt(path)
+
+        expect(document.querySelectorAll('details')).not.toHaveLength(0)
+        expect(document.querySelectorAll('details[open]')).toHaveLength(0)
+    },
+)
 
 it('opens the hirudotherapy row that a link leads to', async () => {
     await renderAt('/hirudoterapia#po-zabiegu')

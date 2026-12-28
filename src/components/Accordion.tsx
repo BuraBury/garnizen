@@ -1,15 +1,14 @@
 import type { ReactNode } from 'react'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 
-type Props = { id?: string; name: string; title: string; open?: boolean; children: ReactNode }
+type Props = { id?: string; name: string; title: string; children: ReactNode }
 
 // A fixed fade distance, because an open item can be taller than the screen and would stay faded.
-export default function Accordion({ id, name, title, open, children }: Props) {
+export default function Accordion({ id, name, title, children }: Props) {
     return (
         <details
             id={id}
             name={name}
-            open={open}
             className="accordion rise group border-b border-rule [animation-range:entry_entry_10rem]"
         >
             <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
