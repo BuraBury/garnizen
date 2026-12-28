@@ -1,11 +1,10 @@
 import { Section, SectionHeading } from '../components/Section.tsx'
-import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import Facts from '../components/Facts.tsx'
 import TreatmentOpening from '../components/TreatmentOpening.tsx'
-import VisitGuide from '../components/VisitGuide.tsx'
 import { findPrice } from '../data/prices.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
+import GoodToKnow from '../sections/GoodToKnow.tsx'
 import PageLayout from './PageLayout.tsx'
 
 const {
@@ -32,8 +31,11 @@ export default function VisceralTherapyPage() {
             />
             <Facts id="dzialanie" {...effects} />
             <Posture />
-            <TreatmentConditions indications={indications} contraindications={contraindications} />
-            <VisitGuide id="przed-spotkaniem" {...preparation} />
+            <GoodToKnow
+                indications={indications}
+                contraindications={contraindications}
+                preparation={preparation}
+            />
         </PageLayout>
     )
 }

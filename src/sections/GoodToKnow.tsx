@@ -12,25 +12,41 @@ import { accordionId, openLinkedAccordion } from '../lib/linkedAccordion.ts'
 
 type PointGroup = { name?: string; items: string[] }
 
-type Topic = { id: string; name: string; lead?: string; groups: PointGroup[] }
+type PointList = { heading: string; lead?: string; note?: string; items: string[] }
 
-const { goodToKnow, indications, contraindications, preparation, aftercare } = texts.hirudotherapy
+type Topic = { id: string; name: string; lead?: string; note?: string; groups: PointGroup[] }
+
+type Props = {
+    indications?: PointList
+    contraindications?: PointList
+    preparation: PointList
+    aftercare?: { heading: string; groups: PointGroup[] }
+}
 
 const contraindicationsId = 'przeciwwskazania'
 
-const topics: Topic[] = [
-    { id: 'wskazania', name: indications.heading, groups: [indications] },
-    { id: contraindicationsId, name: contraindications.heading, groups: [contraindications] },
-    {
-        id: 'przed-spotkaniem',
-        name: preparation.heading,
-        lead: preparation.lead,
-        groups: [preparation],
-    },
-    { id: 'po-zabiegu', name: aftercare.heading, groups: aftercare.groups },
-]
+const toTopic = (id: string, { heading, lead, note, items }: PointList): Topic => ({
+    id,
+    name: heading,
+    lead,
+    note,
+    groups: [{ items }],
+})
 
-export default function GoodToKnow() {
+function listTopics({ indications, contraindications, preparation, aftercare }: Props) {
+    const topics: Topic[] = []
+    if (indications) topics.push(toTopic('wskazania', indications))
+    if (contraindications) topics.push(toTopic(contraindicationsId, contraindications))
+    topics.push(toTopic('przed-spotkaniem', preparation))
+    if (aftercare) {
+        topics.push({ id: 'po-zabiegu', name: aftercare.heading, groups: aftercare.groups })
+    }
+    return topics
+}
+
+export default function GoodToKnow(props: Props) {
+    const topics = listTopics(props)
+    const hasOneTopic = topics.length === 1
     useEffect(openLinkedAccordion, [])
 
     return (
@@ -41,34 +57,36 @@ export default function GoodToKnow() {
                 sidebar={
                     <>
                         <SectionHeading>
-                            <span className="text-accent">{goodToKnow.heading}</span>
+                            <span className="text-accent">{texts.goodToKnow.heading}</span>
                         </SectionHeading>
-                        <ContentsNav
-                            label={goodToKnow.contents}
-                            items={topics}
-                            className="mt-6 max-md:hidden"
-                        />
+                        {!hasOneTopic && (
+                            <ContentsNav
+                                label={texts.goodToKnow.contents}
+                                items={topics}
+                                className="mt-6 max-md:hidden"
+                            />
+                        )}
                         <BookingLink className="w-full max-w-60 max-md:order-last md:mt-10 md:max-w-48" />
                     </>
                 }
             >
                 <div className="flex flex-col gap-16 max-md:hidden">
-                    {topics.map(({ id, name, lead, groups }) => (
+                    {topics.map(({ id, name, ...points }) => (
                         <ListGroup key={id} id={id} name={name}>
-                            <TopicPoints lead={lead} groups={groups} className="mt-4" />
+                            <TopicPoints {...points} className="mt-4" />
                         </ListGroup>
                     ))}
                 </div>
                 <div className="md:hidden">
-                    {topics.map(({ id, name, lead, groups }) => (
+                    {topics.map(({ id, name, ...points }) => (
                         <Accordion
                             key={id}
                             id={accordionId(id)}
                             name="good-to-know"
                             title={name}
-                            open={id === contraindicationsId}
+                            open={hasOneTopic || id === contraindicationsId}
                         >
-                            <TopicPoints lead={lead} groups={groups} compact />
+                            <TopicPoints {...points} compact />
                         </Accordion>
                     ))}
                 </div>
@@ -79,7 +97,7 @@ export default function GoodToKnow() {
 
 type TopicPointsProps = Omit<Topic, 'id' | 'name'> & { compact?: boolean; className?: string }
 
-function TopicPoints({ lead, groups, compact = false, className = '' }: TopicPointsProps) {
+function TopicPoints({ lead, note, groups, compact = false, className = '' }: TopicPointsProps) {
     const row = compact ? 'py-2 first:pt-0' : 'rise border-b border-rule py-3'
 
     return (
@@ -110,6 +128,7 @@ function TopicPoints({ lead, groups, compact = false, className = '' }: TopicPoi
                     </ul>
                 </div>
             ))}
+            {note && <p className="max-w-[60ch] font-medium text-pretty">{keepShortWords(note)}</p>}
         </div>
     )
 }

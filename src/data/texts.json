@@ -245,6 +245,10 @@
             ]
         }
     },
+    "goodToKnow": {
+        "heading": "Warto wiedzieć",
+        "contents": "Tematy"
+    },
     "hirudotherapy": {
         "title": "Hirudoterapia | Garnizen, Gdańsk",
         "description": "Hirudoterapia w Gdańsku: naturalna terapia pijawkami leczniczymi, która poprawia krążenie, dotlenienie tkanek i wspiera regenerację organizmu.",
@@ -278,10 +282,6 @@
                 { "name": "Antyelastaza", "text": "spowalnia procesy starzenia" },
                 { "name": "Bakterie symbiotyczne", "text": "działają przeciwbakteryjnie" }
             ]
-        },
-        "goodToKnow": {
-            "heading": "Warto wiedzieć",
-            "contents": "Tematy"
         },
         "preparation": {
             "heading": "Przed spotkaniem",

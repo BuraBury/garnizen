@@ -5,7 +5,8 @@ import texts from '../data/texts.json'
 import GoodToKnow from '../sections/GoodToKnow.tsx'
 import PageLayout from './PageLayout.tsx'
 
-const { heading, lead, intro, saliva } = texts.hirudotherapy
+const { heading, lead, intro, saliva, indications, contraindications, preparation, aftercare } =
+    texts.hirudotherapy
 
 export default function HirudotherapyPage() {
     return (
@@ -18,7 +19,12 @@ export default function HirudotherapyPage() {
                 price={findPrice(heading)}
             />
             <Facts id="slina" {...saliva} />
-            <GoodToKnow />
+            <GoodToKnow
+                indications={indications}
+                contraindications={contraindications}
+                preparation={preparation}
+                aftercare={aftercare}
+            />
         </PageLayout>
     )
 }

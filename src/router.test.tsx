@@ -128,6 +128,27 @@ it('opens only the hirudotherapy contraindications from the start on phones', as
     }
 })
 
+it.each([
+    ['/pielegnacja', ['Przeciwwskazania', 'Przed spotkaniem']],
+    ['/terapia-wisceralna', ['Wskazania', 'Przeciwwskazania', 'Przed spotkaniem']],
+])('lists the visit information of %s in its contents', async (path, topics) => {
+    await renderAt(path)
+    const contents = screen.getByRole('navigation', { name: 'Tematy' })
+
+    expect(
+        within(contents)
+            .getAllByRole('link')
+            .map((link) => link.textContent),
+    ).toEqual(topics)
+})
+
+it('opens the only row of the pressotherapy page and leaves out its contents', async () => {
+    await renderAt('/presoterapia')
+
+    expect(screen.queryByRole('navigation', { name: 'Tematy' })).not.toBeInTheDocument()
+    expect(document.getElementById('przed-spotkaniem-mobile')).toHaveAttribute('open')
+})
+
 it('opens the hirudotherapy row that a link leads to', async () => {
     await renderAt('/hirudoterapia#po-zabiegu')
 

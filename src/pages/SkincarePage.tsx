@@ -4,12 +4,11 @@ import Crown from '../components/Crown.tsx'
 import ListGroup from '../components/ListGroup.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SidebarLayout from '../components/SidebarLayout.tsx'
-import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentOpening from '../components/TreatmentOpening.tsx'
-import VisitGuide from '../components/VisitGuide.tsx'
 import { pricesHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
+import GoodToKnow from '../sections/GoodToKnow.tsx'
 import PageLayout from './PageLayout.tsx'
 
 const { heading, lead, intro, brands, preparation, contraindications } = texts.skincare
@@ -28,8 +27,7 @@ export default function SkincarePage() {
                 ctaHref={pricesHref}
             />
             <Brands />
-            <TreatmentConditions contraindications={contraindications} />
-            <VisitGuide id="przed-spotkaniem" {...preparation} />
+            <GoodToKnow contraindications={contraindications} preparation={preparation} />
         </PageLayout>
     )
 }
