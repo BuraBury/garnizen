@@ -186,7 +186,10 @@
         {
             "heading": "§ 10. Prawo odstąpienia od umowy",
             "items": [
-                "Oświadczenie o odstąpieniu można złożyć drogą e-mailową lub listownie na adres Gabinetu albo w inny prawnie dopuszczalny sposób. Można wykorzystać wzór zamieszczony na końcu Regulaminu, jednak nie jest to obowiązkowe. Do zachowania terminu wystarczy wysłanie oświadczenia przed jego upływem.",
+                {
+                    "formLink": "Oświadczenie",
+                    "text": "o odstąpieniu można złożyć drogą e-mailową lub listownie na adres Gabinetu albo w inny prawnie dopuszczalny sposób. Można wykorzystać wzór zamieszczony na końcu Regulaminu, jednak nie jest to obowiązkowe. Do zachowania terminu wystarczy wysłanie oświadczenia przed jego upływem."
+                },
                 "W przypadku skutecznego ustawowego odstąpienia od umowy nie stosuje się rekompensaty przewidzianej za późne odwołanie wizyty. Gabinet zwraca należne Konsumentowi płatności w terminie 14 dni od otrzymania oświadczenia, przy użyciu tego samego sposobu zapłaty, chyba że Konsument wyraźnie zgodzi się na inny sposób, bez dodatkowych kosztów.",
                 "Zasady te stosuje się również do zakupu voucherów i innych umów dotyczących oferty Gabinetu, w zakresie, w jakim prawo odstąpienia przysługuje z mocy ustawy."
             ]
