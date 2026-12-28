@@ -1,4 +1,5 @@
 import Accordion from '../components/Accordion.tsx'
+import BookingBand from '../components/BookingBand.tsx'
 import ContentsNav from '../components/ContentsNav.tsx'
 import Crown from '../components/Crown.tsx'
 import ListGroup from '../components/ListGroup.tsx'
@@ -17,7 +18,7 @@ type Treatment = { name: string; text: string }
 
 export default function SkincarePage() {
     return (
-        <PageLayout>
+        <PageLayout ending={<BookingBand />}>
             <TreatmentOpening
                 id="pielegnacja"
                 heading={heading}

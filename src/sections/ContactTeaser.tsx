@@ -4,7 +4,7 @@ import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 
 export default function ContactTeaser() {
-    const { heading, text, cta } = texts.contactTeaser
+    const { heading, question, invitation, cta } = texts.contactTeaser
 
     return (
         <Section
@@ -20,7 +20,7 @@ export default function ContactTeaser() {
                         {heading}
                     </h2>
                     <p className="max-w-[34ch] text-lg font-normal text-balance">
-                        {keepShortWords(text)}
+                        {keepShortWords(`${question} ${invitation}`)}
                     </p>
                     <a
                         href={contactFormHref}

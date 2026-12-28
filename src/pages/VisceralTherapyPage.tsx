@@ -1,3 +1,4 @@
+import BookingBand from '../components/BookingBand.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import Facts from '../components/Facts.tsx'
 import TreatmentOpening from '../components/TreatmentOpening.tsx'
@@ -21,7 +22,7 @@ const {
 
 export default function VisceralTherapyPage() {
     return (
-        <PageLayout>
+        <PageLayout ending={<BookingBand />}>
             <TreatmentOpening
                 id="terapia-wisceralna"
                 heading={heading}

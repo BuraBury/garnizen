@@ -1,3 +1,4 @@
+import BookingBand from '../components/BookingBand.tsx'
 import Facts from '../components/Facts.tsx'
 import TreatmentOpening from '../components/TreatmentOpening.tsx'
 import { findPrice } from '../data/prices.ts'
@@ -10,7 +11,7 @@ const { heading, lead, intro, saliva, indications, contraindications, preparatio
 
 export default function HirudotherapyPage() {
     return (
-        <PageLayout>
+        <PageLayout ending={<BookingBand />}>
             <TreatmentOpening
                 id="hirudoterapia"
                 heading={heading}

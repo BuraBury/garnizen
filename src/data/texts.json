@@ -715,7 +715,8 @@
     },
     "contactTeaser": {
         "heading": "Porozmawiajmy",
-        "text": "Masz pytanie albo chcesz umówić wizytę? Napisz do mnie.",
+        "question": "Masz pytanie albo chcesz umówić wizytę?",
+        "invitation": "Napisz do mnie.",
         "cta": "Napisz"
     },
     "contactForm": {

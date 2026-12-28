@@ -68,7 +68,7 @@ it('explains the first visit before the treatment cards', async () => {
     )
 })
 
-it('opens the skincare page with its treatments by brand, contraindications and the contact section', async () => {
+it('opens the skincare page with its treatments by brand and contraindications', async () => {
     await renderAt('/pielegnacja')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Pielęgnacja' })).toBeVisible()
@@ -87,14 +87,12 @@ it('opens the skincare page with its treatments by brand, contraindications and 
     )
     expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
     expect(screen.queryByRole('region', { name: 'Wskazania' })).not.toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
-it('opens the hirudotherapy page with its details and the contact section', async () => {
+it('opens the hirudotherapy page', async () => {
     await renderAt('/hirudoterapia')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Hirudoterapia' })).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
 it('gathers the hirudotherapy visit information under one table of contents', async () => {
@@ -145,6 +143,20 @@ it.each(['/pielegnacja', '/hirudoterapia', '/terapia-wisceralna', '/presoterapia
 )
 
 it.each(['/pielegnacja', '/hirudoterapia', '/terapia-wisceralna', '/presoterapia'])(
+    'ends %s with a booking link in place of the contact section',
+    async (path) => {
+        await renderAt(path)
+
+        const ending = screen.getByRole('main').lastElementChild as HTMLElement
+        expect(within(ending).getByRole('link', { name: 'Zarezerwuj rytuał' })).toHaveAttribute(
+            'href',
+            '/kontakt',
+        )
+        expect(screen.queryByRole('region', { name: 'Kontakt' })).not.toBeInTheDocument()
+    },
+)
+
+it.each(['/pielegnacja', '/hirudoterapia', '/terapia-wisceralna', '/presoterapia'])(
     'starts with every collapsible row of %s closed',
     async (path) => {
         await renderAt(path)
@@ -171,14 +183,13 @@ it('opens the hirudotherapy row that a link leads to', async () => {
     expect(document.getElementById('po-zabiegu-mobile')).toHaveAttribute('open')
 })
 
-it('opens the visceral therapy page with its price, details and the contact section', async () => {
+it('opens the visceral therapy page with its price and details', async () => {
     await renderAt('/terapia-wisceralna')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Terapia wisceralna' })).toBeVisible()
     expect(screen.getByText('360 zł')).toBeVisible()
     expect(screen.getByRole('region', { name: 'Jak działa terapia?' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
 it.each([
@@ -192,14 +203,13 @@ it.each([
     expect(within(preparation).getAllByRole('listitem')).toHaveLength(tips)
 })
 
-it('opens the pressotherapy page with the preparation tips and the contact section', async () => {
+it('opens the pressotherapy page with the preparation tips', async () => {
     await renderAt('/presoterapia')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Presoterapia' })).toBeVisible()
     const preparation = screen.getByRole('region', { name: 'Przed spotkaniem' })
     expect(within(preparation).getAllByRole('listitem')).toHaveLength(5)
     expect(preparation).toHaveTextContent('wymaga pilnej oceny lekarskiej')
-    expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
 })
 
 it('explains booking, the entrance and pickup right before the contact teaser', async () => {
