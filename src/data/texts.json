@@ -279,6 +279,10 @@
                 { "name": "Bakterie symbiotyczne", "text": "działają przeciwbakteryjnie" }
             ]
         },
+        "goodToKnow": {
+            "heading": "Warto wiedzieć",
+            "contents": "Tematy"
+        },
         "preparation": {
             "heading": "Przed spotkaniem",
             "lead": "Najpierw omówimy Twój stan zdrowia, dotychczasowe leczenie i przeciwwskazania. Wyjaśnię też przebieg zabiegu, ryzyko krwawienia i pielęgnację miejsc po pijawkach.",
@@ -329,21 +333,41 @@
         },
         "aftercare": {
             "heading": "Po zabiegu",
-            "items": [
-                "Nie zdejmuj opatrunku przez 12 godzin. Jeśli przesiąknie, zdejmij tylko wierzchnią warstwę i dołóż nową, żeby nie naruszyć skrzepu.",
-                "Po zdjęciu opatrunku sfotografuj go razem z ewentualnymi siniakami wokół ukąszeń – to dla mnie cenna wskazówka.",
-                "Delikatnie przemyj ranki wacikiem zwilżonym letnią wodą.",
-                "Nie używaj wody utlenionej, Octeniseptu, spirytusu, jodyny ani innych środków dezynfekujących.",
-                "Dopóki nosisz opatrunek, nie mocz go: zrezygnuj z kąpieli i prysznica.",
-                "Pij około 2 litrów płynów dziennie.",
-                "Nie drap i nie dotykaj ranek.",
-                "Następnego dnia odpocznij: unikaj ciężkiej pracy i sportu, zwłaszcza po zabiegu w obrębie układu ruchu.",
-                "Swędzenie wokół ranek po dobie jest naturalne. Nasila się przy diecie bogatej w cukier, węglowodany, drożdże i żywność przetworzoną.",
-                "Przez 48 godzin nie zwiększaj dawek leków.",
-                "Przez 72 godziny nie pij alkoholu.",
-                "Przez 7 dni unikaj sauny, basenu i słońca na miejsca ukąszeń.",
-                "Zaczerwienienie skóry wokół ranek to zwykle reakcja alergiczna, która mija w ciągu 7 dni. Daj mi wtedy znać.",
-                "Na blizny sprawdzi się olej tamanu, wybrane olejki eteryczne lub żel ze śluzu ślimaka."
+            "groups": [
+                {
+                    "name": "Opatrunek",
+                    "items": [
+                        "Nie zdejmuj opatrunku przez 12 godzin. Jeśli przesiąknie, zdejmij tylko wierzchnią warstwę i dołóż nową, żeby nie naruszyć skrzepu.",
+                        "Dopóki nosisz opatrunek, nie mocz go: zrezygnuj z kąpieli i prysznica.",
+                        "Po zdjęciu opatrunku sfotografuj go razem z ewentualnymi siniakami wokół ukąszeń – to dla mnie cenna wskazówka."
+                    ]
+                },
+                {
+                    "name": "Pielęgnacja ranek",
+                    "items": [
+                        "Delikatnie przemyj ranki wacikiem zwilżonym letnią wodą.",
+                        "Nie używaj wody utlenionej, Octeniseptu, spirytusu, jodyny ani innych środków dezynfekujących.",
+                        "Nie drap i nie dotykaj ranek.",
+                        "Na blizny sprawdzi się olej tamanu, wybrane olejki eteryczne lub żel ze śluzu ślimaka."
+                    ]
+                },
+                {
+                    "name": "Pierwsze dni",
+                    "items": [
+                        "Następnego dnia odpocznij: unikaj ciężkiej pracy i sportu, zwłaszcza po zabiegu w obrębie układu ruchu.",
+                        "Pij około 2 litrów płynów dziennie.",
+                        "Przez 48 godzin nie zwiększaj dawek leków.",
+                        "Przez 72 godziny nie pij alkoholu.",
+                        "Przez 7 dni unikaj sauny, basenu i słońca na miejsca ukąszeń."
+                    ]
+                },
+                {
+                    "name": "Swędzenie i zaczerwienienie",
+                    "items": [
+                        "Swędzenie wokół ranek po dobie jest naturalne. Nasila się przy diecie bogatej w cukier, węglowodany, drożdże i żywność przetworzoną.",
+                        "Zaczerwienienie skóry wokół ranek to zwykle reakcja alergiczna, która mija w ciągu 7 dni. Daj mi wtedy znać."
+                    ]
+                }
             ]
         }
     },

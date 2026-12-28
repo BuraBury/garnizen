@@ -94,9 +94,41 @@ it('opens the hirudotherapy page with its details and the contact section', asyn
     await renderAt('/hirudoterapia')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Hirudoterapia' })).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Przeciwwskazania' })).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Po zabiegu' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Kontakt' })).toHaveAttribute('id', 'kontakt')
+})
+
+it('gathers the hirudotherapy visit information under one table of contents', async () => {
+    await renderAt('/hirudoterapia')
+    const goodToKnow = screen.getByRole('region', { name: 'Warto wiedzieć' })
+    const contents = within(goodToKnow).getByRole('navigation', { name: 'Tematy' })
+    const topics = within(contents).getAllByRole('link')
+
+    expect(topics.map((topic) => topic.textContent)).toEqual([
+        'Wskazania',
+        'Przeciwwskazania',
+        'Przed spotkaniem',
+        'Po zabiegu',
+    ])
+    for (const topic of topics) {
+        const list = within(goodToKnow).getByRole('region', { name: topic.textContent })
+        expect(topic).toHaveAttribute('href', `#${list.id}`)
+    }
+    const aftercare = within(goodToKnow).getByRole('region', { name: 'Po zabiegu' })
+    expect(within(aftercare).getAllByRole('listitem')).toHaveLength(14)
+})
+
+it('opens only the hirudotherapy contraindications from the start on phones', async () => {
+    await renderAt('/hirudoterapia')
+
+    const open = document.querySelectorAll('details[open]')
+    expect(open).toHaveLength(1)
+    expect(open[0]).toHaveTextContent('Przeciwwskazania')
+})
+
+it('opens the hirudotherapy row that a link leads to', async () => {
+    await renderAt('/hirudoterapia#po-zabiegu')
+
+    expect(document.getElementById('po-zabiegu-mobile')).toHaveAttribute('open')
 })
 
 it('opens the visceral therapy page with its price, details and the contact section', async () => {
