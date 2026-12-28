@@ -48,7 +48,7 @@ export default function GoodToKnow() {
                             items={topics}
                             className="mt-6 max-md:hidden"
                         />
-                        <BookingLink className="w-full max-w-60 max-md:order-last md:mt-10" />
+                        <BookingLink className="w-full max-w-60 max-md:order-last md:mt-10 md:max-w-48" />
                     </>
                 }
             >
