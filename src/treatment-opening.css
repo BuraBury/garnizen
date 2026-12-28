@@ -1,0 +1,55 @@
+.treatment-opening-photo {
+    position: relative;
+    grid-area: 1 / 1;
+    /* Without this the photo's own height would stretch the row. */
+    contain: size;
+}
+
+.treatment-opening-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgb(23 22 21 / 75%), transparent) top / 100% 9rem no-repeat,
+        linear-gradient(transparent 35%, rgb(23 22 21 / 62%) 70%, rgb(23 22 21 / 85%));
+}
+
+.treatment-opening-intro {
+    position: relative;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    min-height: 100svh;
+    padding: calc(var(--spacing-header) + 2rem)
+        max(var(--spacing-gutter), (100% - var(--container-page)) / 2) 2rem;
+
+    @media (width >= 64rem) {
+        gap: clamp(1.25rem, 3svh, 2rem);
+        padding-bottom: clamp(2rem, 6svh, 4rem);
+    }
+}
+
+.treatment-opening-title {
+    font-size: min(16.2vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+
+    @media (width >= 64rem) {
+        /* A letter is about 0.42em wide, so a long title still fits on one line. */
+        --line-width: min(100vw - var(--spacing-gutter) * 2, var(--container-page));
+
+        margin-bottom: 0.08em;
+        font-size: min(13vw, 22svh, 12rem, var(--line-width) / (var(--title-length) * 0.42));
+    }
+}
+
+.treatment-opening-lead {
+    max-width: 30rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+
+    @media (width >= 64rem) {
+        font-size: clamp(1.5rem, 3.4svh, 1.875rem);
+    }
+}
