@@ -3,7 +3,6 @@ import ArchEntrance from '../components/ArchEntrance.tsx'
 import ArrowLink from '../components/ArrowLink.tsx'
 import BookingLink from '../components/BookingLink.tsx'
 import CenteredTarget from '../components/CenteredTarget.tsx'
-import Credentials from '../components/Credentials.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
@@ -63,7 +62,6 @@ export default function About() {
                         lead={who.lead}
                         paragraphs={[who.details]}
                     >
-                        <Credentials />
                         <ArrowLink href={instagramUrl} newTab accent className="mt-5 w-60">
                             {who.follow}
                         </ArrowLink>

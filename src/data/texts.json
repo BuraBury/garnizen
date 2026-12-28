@@ -5,8 +5,8 @@
     },
     "city": "Gdańsk",
     "hero": {
-        "tagline": ["Beauty · Therapy", "The private ritual"],
-        "signOff": ["Gdańsk", "Garnizen", "Twój Zen"]
+        "values": "Zdrowie • Piękno • Harmonia",
+        "call": "Zadzwoń:"
     },
     "menu": {
         "label": "Menu",
@@ -30,7 +30,7 @@
     },
     "about": {
         "heading": "Garnizen",
-        "subtitle": "Prywatny rytuał",
+        "subtitle": "Zdrowie Piękno Harmonia",
         "photoAlt": "Wnętrze gabinetu: ciemnozielone ściany, botaniczna tapeta, drewniany stolik i dwa bordowe fotele",
         "lead": "Świadoma, innowacyjna i naturalna przestrzeń harmonizowania skóry, zdrowia i emocji.",
         "details": "Każdy element – zabiegi, terapie, praca ze specjalistą, naturalne faktury, zapachy, kosmetyki – jest dostrojonym składnikiem budującym, tworzącym i wzmacniającym Twój potencjał zdrowia.",
@@ -38,18 +38,13 @@
         "who": {
             "heading": "Kim jestem?",
             "name": "Justyna Połoczańska",
-            "lead": "Jestem twórczynią gabinetu Garnizen, holistyczną facjalistką i terapeutką ciała.",
-            "details": "Łączę autorskie zabiegi naprawcze dla skór przebarwionych i trądzikowych z pracą pijawkami leczniczymi.",
-            "credentials": [
-                "Pierwsza w Polsce dyplomowana hirudoterapeutka",
-                "Absolwentka medycyny chińskiej",
-                "Uczennica dr\u00a0Lie\u00a0Jie"
-            ],
+            "lead": "Pierwsza w Polsce dyplomowana hirudoterapeutka estetyczna.",
+            "details": "Specjalizuję się w terapiach ukierunkowanych na poprawę jędrności, elastyczności i napięcia skóry. Łączę autorską kosmetologię naprawczą skór trądzikowych i przebarwionych z hirudoterapią, tworząc nową jakość w świadomej pielęgnacji skóry.",
             "follow": "Zaobserwuj na Instagramie",
             "steps": [
                 {
                     "title": "Słucham",
-                    "text": "W jaki sposób mogę Ci dziś pomóc? Od tego pytania zaczynamy. Rozmawiamy o Twoich odczuciach i na tej podstawie ustalamy kierunek, który odpowiada na Twoje potrzeby."
+                    "text": "W jaki sposób mogę Ci dziś pomóc? Tak brzmi początek naszej rozmowy. Rozmawiamy o Twoich odczuciach i na tej podstawie ustalamy kierunek, który odpowiada na Twoje potrzeby."
                 },
                 {
                     "title": "Widzę",
@@ -100,22 +95,22 @@
         "items": [
             {
                 "name": "Pielęgnacja",
-                "description": "Zabiegi na twarz z kosmetykami marek Natinuel, Skendor, Biologique Recherche i Medik8. Koją skórę wrażliwą, nawilżają, wyrównują koloryt i redukują oznaki starzenia.",
+                "description": "Łączę ekskluzywne marki kosmetyczne tj. Biologique Recherche, PCA Skin i ZO Skin Health z aparaturą medyczną, iniekcjami oraz peelingami. Fascynacja chemią i terapiami łączonymi pozwoliła mi wypracować własną sygnaturę kosmetologiczną, opartą na precyzji, indywidualizacji i powtarzalności rezultatów. To właśnie piękne, zadbane skóry moich klientek są znakiem rozpoznawczym mojej pracy.",
                 "href": "/pielegnacja"
             },
             {
                 "name": "Hirudoterapia",
-                "description": "Naturalna terapia pijawkami leczniczymi z certyfikowanych hodowli. Substancje zawarte w ich ślinie poprawiają krążenie i dotlenienie tkanek, wspierają regenerację oraz oczyszczanie organizmu.",
+                "description": "Fascynujące spotkanie natury z medycyną, wykorzystujące niezwykłe właściwości biologicznie aktywnych substancji zawartych w ślinie pijawki lekarskiej. Wykonuję ją, łącząc wykształcenie medyczne, przygotowanie potwierdzone dyplomem i fascynację potencjałem biologii ludzkiego organizmu.",
                 "href": "/hirudoterapia"
             },
             {
                 "name": "Terapia wisceralna",
-                "description": "Osteopatyczna praca z narządami wewnętrznymi przez powłoki brzucha, wyrosła ze starosłowiańskiego masażu. Poprawia krążenie krwi i limfy, pobudza pracę jelit i wspiera regenerację całego organizmu.",
+                "description": "Subtelna i precyzyjna forma pracy manualnej, uwzględniająca wzajemne zależności między narządami wewnętrznymi, powięzią i napięciami w ciele. To spojrzenie na organizm jako harmonijną całość, w której anatomia spotyka się ze sztuką świadomego dotyku.",
                 "href": "/terapia-wisceralna"
             },
             {
                 "name": "Presoterapia",
-                "description": "Zabieg wykorzystujący sekwencyjny ucisk pneumatyczny. Zaczynamy od rozmowy i kwalifikacji, a parametry oraz obszar zabiegu dobieram indywidualnie.",
+                "description": "Masaż pneumatyczny, wykorzystujący kombinezon, w którym zmienna sekwencja i intensywność ucisku wspomagają przepływ limfy oraz krążenie żylne. Indywidualnie dobrane parametry pozwalają połączyć precyzję technologii z doświadczeniem lekkości, odprężenia i regeneracji ciała.",
                 "href": "/presoterapia"
             }
         ]
@@ -758,15 +753,15 @@
         "terms": "Regulamin",
         "phone": {
             "label": "Telefon",
-            "value": "+48 666 555 444"
+            "value": "+48 531 980 111"
         },
         "email": {
             "label": "E-mail",
-            "value": "test@test.com"
+            "value": "garnizengdansk@gmail.com"
         },
         "address": {
             "label": "Adres",
-            "lines": ["ul. Street", "55-000 City"]
+            "lines": ["ul. Karola Szymanowskiego 12/15", "80-280 Gdańsk"]
         }
     },
     "notFound": {

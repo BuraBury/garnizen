@@ -6,7 +6,7 @@ import InstagramIcon from '../components/icons/InstagramIcon.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SocialLink from '../components/SocialLink.tsx'
 import TextLink from '../components/TextLink.tsx'
-import { facebookUrl, googleUrl, instagramUrl, termsHref } from '../data/links.ts'
+import { facebookUrl, googleUrl, instagramUrl, phoneHref, termsHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 
 const mapUrl = (lines: string[]) =>
@@ -18,7 +18,7 @@ export default function Contact() {
     const rows = [
         {
             label: phone.label,
-            href: `tel:${phone.value.replaceAll(' ', '')}`,
+            href: phoneHref,
             lines: [phone.value],
         },
         { label: email.label, href: `mailto:${email.value}`, lines: [email.value] },
@@ -62,7 +62,7 @@ export default function Contact() {
                         >
                             <span className="grid gap-2 pt-3 md:gap-3">
                                 <span className="eyebrow">{label}</span>
-                                <span className="font-display text-[clamp(1.25rem,7vw,1.875rem)]/[1.2] font-normal whitespace-nowrap text-porcelain md:text-4xl">
+                                <span className="font-display text-[clamp(1rem,6vw,1.875rem)]/[1.2] font-normal whitespace-nowrap text-porcelain md:text-[min(4.2vw,2.25rem)]">
                                     {lines.map((line) => (
                                         <span key={line} className="block">
                                             {line}

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './hero.css' layer(components);
 @import './arch-entrance.css' layer(components);
 @import './about-me-intro.css' layer(components);
 @import './treatments-intro.css' layer(components);
@@ -18,6 +19,7 @@
     --color-card-linen: #d1c3b3;
     --color-card-rose: #b78e8a;
     --color-copper: #b97858;
+    --color-gold: #f2ad73;
     --color-plum: #40252e;
     --color-porcelain: #f4efe7;
     --color-dusty-pink: #d1a5a0;
@@ -34,7 +36,6 @@
     --font-sans: 'Jost Variable', sans-serif;
     --font-display: 'Cormorant Garamond', serif;
 
-    --text-sign-off: 0.6875rem;
     --text-button: 0.8125rem;
     --text-display: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
     --text-display--line-height: 1.2;
@@ -97,6 +98,8 @@
 @layer base {
     :root {
         --screen-height: 100lvh;
+        /* The hero's logo on desktop, next to the size it lands at in the arch. */
+        --hero-logo-scale: 0.65;
 
         /* iOS Safari shows the page below 100lvh, behind its floating toolbar. */
         @supports (-webkit-touch-callout: none) {

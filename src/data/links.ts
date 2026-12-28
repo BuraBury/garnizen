@@ -1,3 +1,5 @@
+import texts from './texts.json'
+
 export const siteUrl = 'https://garnizen.com'
 export const instagramUrl = 'https://www.instagram.com/mohotherapy/'
 export const facebookUrl = 'https://www.facebook.com/mohotherapy/'
@@ -9,3 +11,4 @@ export const termsHref = '/regulamin'
 export const withdrawalSectionHref = '#odstapienie'
 export const withdrawalFormHref = '/wzor-odstapienia-od-umowy.docx'
 export const voucherTermsHref = '/regulamin#paragraf-9'
+export const phoneHref = `tel:${texts.contact.phone.value.replaceAll(' ', '')}`

@@ -43,7 +43,7 @@ One visitor can send about five messages a minute; the limit is in `wrangler.jso
 
 Until launch, [garnizen.com](https://garnizen.com) shows the page in `wip-page`, served by its own Worker, `garnizen-wip`. The real site goes public when both domains are moved from `garnizen-wip` to `garnizen` in Cloudflare.
 
-The text is in `wip-page/build.ts`; the background, tagline and sign-off come from `src/data`. After a change, rebuild the page and deploy it:
+The texts are in `wip-page/build.ts`; the background comes from `src/data`. After a change, rebuild the page and deploy it:
 
 ```sh
 node wip-page/build.ts
