@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { contactFormHref } from '../data/links.ts'
-import texts from '../data/texts.json'
 import ArrowLink from './ArrowLink.tsx'
 import PhotoIntro from './PhotoIntro.tsx'
 
@@ -9,18 +8,11 @@ type Props = {
     heading: string
     lead: string
     paragraphs: string[]
-    cta?: string
+    cta: string
     children?: ReactNode
 }
 
-export default function TreatmentIntro({
-    id,
-    heading,
-    lead,
-    paragraphs,
-    cta = texts.book,
-    children,
-}: Props) {
+export default function TreatmentIntro({ id, heading, lead, paragraphs, cta, children }: Props) {
     return (
         <section aria-labelledby={id} className="bg-surface pt-header">
             <PhotoIntro
