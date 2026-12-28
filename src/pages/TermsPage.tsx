@@ -76,11 +76,10 @@ function WithdrawalForm() {
                     {withdrawalForm.lines.map((line) => (
                         <p key={line}>{line}</p>
                     ))}
-                    {withdrawalForm.fields.map(({ label, mark }) => (
-                        <p key={label} className="relative flex max-w-lg items-baseline gap-2">
+                    {withdrawalForm.fields.map((label) => (
+                        <p key={label} className="flex max-w-lg items-baseline gap-2">
                             {label}
                             <span className="grow border-b-2 border-dotted border-current" />
-                            {mark && <span className="absolute left-full pl-1">{mark}</span>}
                         </p>
                     ))}
                 </div>
