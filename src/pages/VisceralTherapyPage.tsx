@@ -1,7 +1,7 @@
 import { Section, SectionHeading } from '../components/Section.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import Facts from '../components/Facts.tsx'
-import TreatmentIntro from '../components/TreatmentIntro.tsx'
+import TreatmentOpening from '../components/TreatmentOpening.tsx'
 import VisitGuide from '../components/VisitGuide.tsx'
 import { findPrice } from '../data/prices.ts'
 import texts from '../data/texts.json'
@@ -23,7 +23,7 @@ const {
 export default function VisceralTherapyPage() {
     return (
         <PageLayout>
-            <TreatmentIntro
+            <TreatmentOpening
                 id="terapia-wisceralna"
                 heading={heading}
                 lead={lead}

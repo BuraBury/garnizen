@@ -5,7 +5,7 @@ import ListGroup from '../components/ListGroup.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SidebarLayout from '../components/SidebarLayout.tsx'
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
-import TreatmentIntro from '../components/TreatmentIntro.tsx'
+import TreatmentOpening from '../components/TreatmentOpening.tsx'
 import VisitGuide from '../components/VisitGuide.tsx'
 import { pricesHref } from '../data/links.ts'
 import texts from '../data/texts.json'
@@ -19,7 +19,7 @@ type Treatment = { name: string; text: string }
 export default function SkincarePage() {
     return (
         <PageLayout>
-            <TreatmentIntro
+            <TreatmentOpening
                 id="pielegnacja"
                 heading={heading}
                 lead={lead}

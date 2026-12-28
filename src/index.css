@@ -3,11 +3,15 @@
 @import './arch-entrance.css' layer(components);
 @import './about-me-intro.css' layer(components);
 @import './treatments-intro.css' layer(components);
+@import './treatment-opening.css' layer(components);
 @import './visit-steps.css' layer(components);
 @import './townhouse.css' layer(components);
 
 /* Desktop windows tall enough for the arch entrance. */
 @custom-variant arch (@media (width >= 64rem) and (height >= 40rem));
+
+/* Desktop windows too short for a long list in three columns. */
+@custom-variant short (@media (width >= 64rem) and (height < 45rem));
 
 @theme {
     --color-*: initial;

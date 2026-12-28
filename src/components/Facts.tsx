@@ -1,27 +1,33 @@
 import { keepShortWords } from '../lib/keepShortWords.ts'
-import Crown from './Crown.tsx'
 import { Section, SectionHeading } from './Section.tsx'
 
 type Props = { id: string; heading: string; items: { name: string; text: string }[] }
 
 export default function Facts({ id, heading, items }: Props) {
+    const isLong = items.length > 9
+
     return (
         <Section
             id={id}
             light
-            className="relative bg-foreground px-gutter pt-crown pb-section text-surface"
+            className="bg-foreground px-gutter py-12 text-surface md:py-20 lg:py-[clamp(1.5rem,5svh,4rem)]"
         >
-            <Crown className="text-card-linen" />
             <div className="page-width">
                 <SectionHeading>{heading}</SectionHeading>
-                <dl className="mt-8 grid md:mt-12 gap-x-column gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+                <dl
+                    className={`mt-8 grid md:mt-12 gap-x-column gap-y-8 md:grid-cols-2 lg:mt-[clamp(0.75rem,3svh,2.5rem)] lg:grid-cols-3 lg:gap-y-[clamp(0.5rem,1.6svh,1.5rem)] ${isLong ? 'short:grid-cols-4' : ''}`}
+                >
                     {items.map(({ name, text }) => (
                         <div
                             key={name}
-                            className="rise border-t border-surface/25 pt-5 first:border-t-0 first:pt-0 md:nth-2:border-t-0 md:nth-2:pt-0 lg:nth-3:border-t-0 lg:nth-3:pt-0"
+                            className={`rise border-t border-surface/25 pt-5 first:border-t-0 first:pt-0 md:nth-2:border-t-0 md:nth-2:pt-0 lg:pt-[clamp(0.5rem,1.6svh,1.25rem)] lg:nth-3:border-t-0 lg:nth-3:pt-0 ${isLong ? 'short:nth-4:border-t-0 short:nth-4:pt-0' : ''}`}
                         >
-                            <dt className="font-display text-2xl md:text-3xl">{name}</dt>
-                            <dd className="mt-2 font-normal text-pretty">{keepShortWords(text)}</dd>
+                            <dt className="font-display text-2xl md:text-3xl lg:text-[clamp(1.5rem,3.4svh,1.875rem)]/tight">
+                                {name}
+                            </dt>
+                            <dd className="mt-2 font-normal text-pretty lg:mt-1 lg:leading-snug">
+                                {keepShortWords(text)}
+                            </dd>
                         </div>
                     ))}
                 </dl>

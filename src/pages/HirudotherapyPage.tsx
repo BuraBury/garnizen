@@ -1,6 +1,6 @@
 import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import Facts from '../components/Facts.tsx'
-import TreatmentIntro from '../components/TreatmentIntro.tsx'
+import TreatmentOpening from '../components/TreatmentOpening.tsx'
 import VisitGuide from '../components/VisitGuide.tsx'
 import { findPrice } from '../data/prices.ts'
 import texts from '../data/texts.json'
@@ -12,7 +12,7 @@ const { heading, lead, intro, saliva, preparation, indications, contraindication
 export default function HirudotherapyPage() {
     return (
         <PageLayout>
-            <TreatmentIntro
+            <TreatmentOpening
                 id="hirudoterapia"
                 heading={heading}
                 lead={lead}

@@ -9,9 +9,7 @@ type Props = {
     heading: string
     lead: string
     paragraphs: string[]
-    price?: string
     cta?: string
-    ctaHref?: string
     children?: ReactNode
 }
 
@@ -20,9 +18,7 @@ export default function TreatmentIntro({
     heading,
     lead,
     paragraphs,
-    price,
     cta = texts.book,
-    ctaHref = contactFormHref,
     children,
 }: Props) {
     return (
@@ -36,14 +32,8 @@ export default function TreatmentIntro({
                 lead={lead}
                 paragraphs={paragraphs}
             >
-                {price && (
-                    <dl className="mt-3 flex items-baseline justify-between gap-6 border-t border-hairline pt-4">
-                        <dt className="eyebrow">{texts.treatments.price}</dt>
-                        <dd className="font-display text-3xl lining-nums">{price}</dd>
-                    </dl>
-                )}
                 <div className="mt-5 flex flex-col gap-5 xl:mb-16">
-                    <ArrowLink href={ctaHref} accent className="w-60">
+                    <ArrowLink href={contactFormHref} accent className="w-60">
                         {cta}
                     </ArrowLink>
                     {children}
