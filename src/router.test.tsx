@@ -157,7 +157,7 @@ it('leads from the voucher sticker in the price list to the voucher page', async
     await renderAt('/cennik')
     const prices = screen.getByRole('region', { name: 'Cennik' })
 
-    expect(within(prices).getByRole('link', { name: 'Podaruj rytuał' })).toHaveAttribute(
+    expect(within(prices).getByRole('link', { name: 'Podaruj voucher' })).toHaveAttribute(
         'href',
         '/voucher',
     )
@@ -167,9 +167,12 @@ it('opens the voucher page with links to its terms and to the form, and the cont
     await renderAt('/voucher')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Voucher' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Podaruj rytuał' })).toHaveAttribute('href', '/kontakt')
+    expect(screen.getByRole('link', { name: 'Podaruj voucher' })).toHaveAttribute(
+        'href',
+        '/kontakt',
+    )
     const voucher = screen.getByRole('region', { name: 'Voucher' })
-    expect(within(voucher).getByRole('link', { name: 'Regulamin voucherów' })).toHaveAttribute(
+    expect(within(voucher).getByRole('link', { name: 'Regulamin' })).toHaveAttribute(
         'href',
         '/regulamin#paragraf-9',
     )
