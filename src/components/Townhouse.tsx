@@ -25,7 +25,7 @@ export default function Townhouse({ className }: { className: string }) {
             </defs>
 
             <path d="M14 14H346M20 22H340M28 32H332M34 58H326M40 58V620M320 58V620" />
-            <path d="M49 45H311" strokeDasharray="10 8" strokeWidth="10" opacity=".3" />
+            <path d="M49 45H311" strokeDasharray="10 8" strokeWidth="10" />
             <path d="M40 222H320M40 230H320M40 390H320M40 398H320M40 604H124M236 604H320" />
 
             <path

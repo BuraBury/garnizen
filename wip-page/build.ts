@@ -7,9 +7,8 @@ import { stillGradient } from '../src/lib/stillGradient.ts'
 
 const lead = 'Nadchodzi coś pięknego…'
 const fonts = readFileSync(new URL('fonts.css', import.meta.url), 'utf8').trim()
-const { tagline, signOff } = JSON.parse(
-    readFileSync(new URL('../src/data/texts.json', import.meta.url), 'utf8'),
-).hero
+const tagline = ['Beauty · Therapy', 'The private ritual']
+const signOff = ['Gdańsk', 'Garnizen', 'Twój Zen']
 const spans = (texts: string[]) => texts.map((text) => `<span>${text}</span>`).join('')
 const script = transformSync(
     `(${startGradientAnimation})(document.querySelector('canvas'),${JSON.stringify(gradientShader(heroField))})`,

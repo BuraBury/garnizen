@@ -4,7 +4,7 @@
     "main": "@tanstack/react-start/server-entry",
     "compatibility_date": "2026-12-08",
     "compatibility_flags": ["nodejs_compat"],
-    "send_email": [{ "name": "EMAIL", "destination_address": "test@test.com" }],
+    "send_email": [{ "name": "EMAIL", "destination_address": "garnizengdansk@gmail.com" }],
     "ratelimits": [
         {
             "name": "CONTACT_RATE_LIMIT",

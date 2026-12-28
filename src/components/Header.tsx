@@ -1,4 +1,4 @@
-import signet from '../assets/signet.webp'
+import signet from '../assets/signet-gold.webp'
 import texts from '../data/texts.json'
 import { useHeroPassed } from '../hooks/useHeroPassed.ts'
 import { useUnderHeader } from '../hooks/useUnderHeader.ts'
@@ -28,8 +28,8 @@ export default function Header({ startsWithHero = false }: { startsWithHero?: bo
                     <img
                         src={signet}
                         alt={texts.brand.short}
-                        width={248}
-                        height={256}
+                        width={496}
+                        height={512}
                         className="h-11 w-auto"
                     />
                 </a>

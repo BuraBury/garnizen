@@ -5,7 +5,7 @@ import ArrowLink from '../components/ArrowLink.tsx'
 import CharactersLeft from '../components/CharactersLeft.tsx'
 import { InputField, RuledTextArea } from '../components/FormField.tsx'
 import PostageStamp from '../components/PostageStamp.tsx'
-import { contactTeaserHref } from '../data/links.ts'
+import { contactTeaserHref, phoneHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import {
     charactersLeft,
@@ -154,13 +154,11 @@ function BotTrap() {
 }
 
 function SendingFailed() {
-    const phone = texts.contact.phone.value
-
     return (
         <p role="alert" className="font-normal text-pretty">
             {keepShortWords(texts.contactForm.failed)}{' '}
-            <a href={`tel:${phone.replaceAll(' ', '')}`} className="whitespace-nowrap underline">
-                {phone}
+            <a href={phoneHref} className="whitespace-nowrap underline">
+                {texts.contact.phone.value}
             </a>
         </p>
     )

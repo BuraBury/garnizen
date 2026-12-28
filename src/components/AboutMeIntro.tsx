@@ -3,7 +3,6 @@ import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import ArrowLink from './ArrowLink.tsx'
 import Cornice from './Cornice.tsx'
-import Credentials from './Credentials.tsx'
 import PhotoPlaceholder from './PhotoPlaceholder.tsx'
 
 export default function AboutMeIntro({ className }: { className: string }) {
@@ -32,7 +31,6 @@ export default function AboutMeIntro({ className }: { className: string }) {
                         <p className="about-me-copy text-pretty text-foreground-muted">
                             {keepShortWords(details)}
                         </p>
-                        <Credentials />
                         <ArrowLink href={instagramUrl} newTab accent className="mt-auto w-75">
                             {follow}
                         </ArrowLink>

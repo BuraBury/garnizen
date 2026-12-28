@@ -1,0 +1,79 @@
+.hero-logo {
+    width: max(11rem, min(72.4vw, 36svh));
+    container-type: inline-size;
+}
+
+.hero-signet {
+    width: 46.4%;
+    height: auto;
+    margin-inline: auto;
+}
+
+.hero-wordmark {
+    margin-top: 7.2cqw;
+}
+
+.hero-values {
+    margin-top: 9.6cqw;
+    font-family: var(--font-display);
+    font-size: 4.9cqw;
+    font-weight: 500;
+    line-height: 6.7cqw;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &::before {
+        content: '';
+        display: block;
+        width: 14.4cqw;
+        height: max(1px, 0.35cqw);
+        margin: 0 auto 8.6cqw;
+        background: #eab98f;
+    }
+
+    > span {
+        margin-right: -0.16em;
+    }
+}
+
+.gold-text {
+    color: transparent;
+    background: linear-gradient(90deg, #e6965d, #efad7b 55%, #efb586) text;
+
+    @media (forced-colors: active) {
+        color: inherit;
+    }
+}
+
+.phone-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 2.75rem;
+    padding-inline: 1.625rem;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+    border-radius: 9999px;
+
+    .gold-text {
+        background-image: linear-gradient(90deg, #f0c097, #f3c3a0);
+    }
+
+    /* A gradient border that follows the round corners. */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        background: linear-gradient(90deg, #db9d79, #e7b395 60%, #e9ba9d);
+        border-radius: inherit;
+        mask:
+            linear-gradient(#000 0 0) content-box exclude,
+            linear-gradient(#000 0 0);
+    }
+}

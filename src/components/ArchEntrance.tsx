@@ -4,6 +4,7 @@ import { openArchOnArrival } from '../lib/archEntrance.ts'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import BookingLink from './BookingLink.tsx'
 import Cornice from './Cornice.tsx'
+import GoldWordmark from './GoldWordmark.tsx'
 import Wordmark from './Wordmark.tsx'
 
 export default function ArchEntrance({ className }: { className: string }) {
@@ -33,6 +34,7 @@ export default function ArchEntrance({ className }: { className: string }) {
                     </p>
                     <h2 className="arch-logo">
                         <Wordmark alt={heading} />
+                        <GoldWordmark alt="" className="arch-logo-gold" />
                     </h2>
                     <div className="arch-details arch-body">
                         <p className="arch-lead font-display text-pretty">{keepShortWords(lead)}</p>
