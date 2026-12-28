@@ -80,7 +80,7 @@ export default function GoodToKnow() {
 type TopicPointsProps = Omit<Topic, 'id' | 'name'> & { compact?: boolean; className?: string }
 
 function TopicPoints({ lead, groups, compact = false, className = '' }: TopicPointsProps) {
-    const row = compact ? 'py-2 first:pt-0' : 'rise border-b border-rule py-3 first:border-t'
+    const row = compact ? 'py-2 first:pt-0' : 'rise border-b border-rule py-3'
 
     return (
         <div className={`flex flex-col gap-6 md:gap-10 ${className}`}>
@@ -92,13 +92,16 @@ function TopicPoints({ lead, groups, compact = false, className = '' }: TopicPoi
             {groups.map(({ name, items }) => (
                 <div key={items[0]}>
                     {name && (
-                        <h4 className="mb-3 font-display text-xl/tight md:mb-4 md:text-2xl/tight">
+                        <h4 className="mb-3 font-display text-xl/tight md:mb-1 md:text-2xl/tight">
                             {name}
                         </h4>
                     )}
                     <ul>
                         {items.map((item) => (
-                            <li key={item} className={row}>
+                            <li
+                                key={item}
+                                className={`${row} ${name || compact ? '' : 'first:border-t'}`}
+                            >
                                 <p className="max-w-[60ch] font-normal text-pretty">
                                     {keepShortWords(item)}
                                 </p>
