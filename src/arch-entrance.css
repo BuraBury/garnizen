@@ -174,7 +174,7 @@
             scale: 3;
         }
 
-        /* Exactly over the hero's wordmark. */
+        /* Exactly over the hero's wordmark; 0.138 is how far it sits below the middle of the logo, set by hero.css. */
         .arch-logo {
             translate: calc(50cqw - var(--text-left) - 50%)
                 calc(

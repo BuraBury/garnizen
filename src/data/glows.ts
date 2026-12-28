@@ -72,8 +72,8 @@ export const heroField: GlowField = {
         {
             color: '#ce8065',
             drift: wideDrifts.c,
-            left: -386,
-            top: 257,
+            left: -446,
+            top: 367,
             width: 635,
             height: 472,
             blur: 95,
@@ -82,8 +82,8 @@ export const heroField: GlowField = {
         {
             color: '#d0a186',
             drift: wideDrifts.d,
-            left: -75,
-            top: 289,
+            left: -135,
+            top: 399,
             width: 374,
             height: 339,
             blur: 61,
