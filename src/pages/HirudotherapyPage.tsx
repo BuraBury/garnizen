@@ -1,28 +1,31 @@
-import TreatmentConditions from '../components/TreatmentConditions.tsx'
+import BookingBand from '../components/BookingBand.tsx'
 import Facts from '../components/Facts.tsx'
 import TreatmentOpening from '../components/TreatmentOpening.tsx'
-import VisitGuide from '../components/VisitGuide.tsx'
 import { findPrice } from '../data/prices.ts'
 import texts from '../data/texts.json'
+import GoodToKnow from '../sections/GoodToKnow.tsx'
 import PageLayout from './PageLayout.tsx'
 
-const { heading, lead, intro, saliva, preparation, indications, contraindications, aftercare } =
+const { heading, lead, intro, saliva, indications, contraindications, preparation, aftercare } =
     texts.hirudotherapy
 
 export default function HirudotherapyPage() {
     return (
-        <PageLayout>
+        <PageLayout ending={<BookingBand />}>
             <TreatmentOpening
                 id="hirudoterapia"
                 heading={heading}
                 lead={lead}
-                paragraphs={intro}
                 price={findPrice(heading)}
             />
+            <GoodToKnow
+                about={intro}
+                indications={indications}
+                contraindications={contraindications}
+                preparation={preparation}
+                aftercare={aftercare}
+            />
             <Facts id="slina" {...saliva} />
-            <VisitGuide id="przed-spotkaniem" {...preparation} />
-            <TreatmentConditions indications={indications} contraindications={contraindications} />
-            <VisitGuide id="po-zabiegu" {...aftercare} />
         </PageLayout>
     )
 }

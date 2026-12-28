@@ -1,15 +1,15 @@
 import Accordion from '../components/Accordion.tsx'
+import BookingBand from '../components/BookingBand.tsx'
 import ContentsNav from '../components/ContentsNav.tsx'
 import Crown from '../components/Crown.tsx'
 import ListGroup from '../components/ListGroup.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SidebarLayout from '../components/SidebarLayout.tsx'
-import TreatmentConditions from '../components/TreatmentConditions.tsx'
 import TreatmentOpening from '../components/TreatmentOpening.tsx'
-import VisitGuide from '../components/VisitGuide.tsx'
 import { pricesHref } from '../data/links.ts'
 import texts from '../data/texts.json'
 import { keepShortWords } from '../lib/keepShortWords.ts'
+import GoodToKnow from '../sections/GoodToKnow.tsx'
 import PageLayout from './PageLayout.tsx'
 
 const { heading, lead, intro, brands, preparation, contraindications } = texts.skincare
@@ -18,18 +18,20 @@ type Treatment = { name: string; text: string }
 
 export default function SkincarePage() {
     return (
-        <PageLayout>
+        <PageLayout ending={<BookingBand />}>
             <TreatmentOpening
                 id="pielegnacja"
                 heading={heading}
                 lead={lead}
-                paragraphs={intro}
                 cta={texts.skincare.pricesLink}
                 ctaHref={pricesHref}
             />
+            <GoodToKnow
+                about={intro}
+                contraindications={contraindications}
+                preparation={preparation}
+            />
             <Brands />
-            <TreatmentConditions contraindications={contraindications} />
-            <VisitGuide id="przed-spotkaniem" {...preparation} />
         </PageLayout>
     )
 }

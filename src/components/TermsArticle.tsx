@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import texts from '../data/texts.json'
+import { accordionId, openLinkedAccordion } from '../lib/linkedAccordion.ts'
 import Accordion from './Accordion.tsx'
 import ContentsNav from './ContentsNav.tsx'
 import SidebarLayout from './SidebarLayout.tsx'
@@ -8,17 +9,6 @@ type Props = {
     heading: string
     intro?: ReactNode
     sections: { id: string; name: string; content: ReactNode }[]
-}
-
-const accordionId = (id: string) => `${id}-mobile`
-
-// Below md the linked section is hidden, so the browser can't scroll to it.
-function openLinkedAccordion() {
-    const linked = document.getElementById(accordionId(location.hash.slice(1)))
-    if (!(linked instanceof HTMLDetailsElement)) return
-
-    linked.open = true
-    linked.scrollIntoView()
 }
 
 export default function TermsArticle({ heading, intro, sections }: Props) {
