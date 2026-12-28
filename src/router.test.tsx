@@ -107,13 +107,13 @@ it('gathers the hirudotherapy visit information under one table of contents', as
         'Wskazania',
         'Przeciwwskazania',
         'Przed spotkaniem',
-        'Po zabiegu',
+        'Po spotkaniu',
     ])
     for (const topic of topics) {
         const list = within(goodToKnow).getByRole('region', { name: topic.textContent })
         expect(topic).toHaveAttribute('href', `#${list.id}`)
     }
-    const aftercare = within(goodToKnow).getByRole('region', { name: 'Po zabiegu' })
+    const aftercare = within(goodToKnow).getByRole('region', { name: 'Po spotkaniu' })
     expect(within(aftercare).getAllByRole('listitem')).toHaveLength(14)
 })
 
