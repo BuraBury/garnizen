@@ -59,6 +59,7 @@
     --shadow-hairline: inset 0 0 0 1px rgb(232 223 209 / 30%);
 
     --animate-logo-in: fade-in 1.5s ease backwards;
+    --animate-phone-in: fade-in 0.6s ease 0.5s backwards;
     --animate-page-in: fade-in 1.5s ease;
     --animate-stretch: stretch 1.4s ease-in-out infinite alternate;
 

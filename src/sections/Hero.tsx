@@ -11,7 +11,7 @@ export default function Hero() {
                 <div className="hero-stage grid grow place-items-center pt-17 pb-[12svh] arch:py-6 motion-safe:animate-logo-in">
                     <Logo />
                 </div>
-                <div className="relative mt-auto mb-[6svh] flex justify-center text-porcelain">
+                <div className="relative mt-auto mb-[6svh] flex justify-center text-porcelain motion-safe:animate-phone-in">
                     <ScrollHint />
                     <PhoneButton />
                 </div>
