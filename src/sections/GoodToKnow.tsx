@@ -6,7 +6,6 @@ import ListGroup from '../components/ListGroup.tsx'
 import { Section, SectionHeading } from '../components/Section.tsx'
 import SidebarLayout from '../components/SidebarLayout.tsx'
 import texts from '../data/texts.json'
-import { useActiveSection } from '../hooks/useActiveSection.ts'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import { accordionId, openLinkedAccordion } from '../lib/linkedAccordion.ts'
 
@@ -30,10 +29,7 @@ const topics: Topic[] = [
     { id: 'po-zabiegu', name: aftercare.heading, groups: aftercare.groups },
 ]
 
-const hrefs = topics.map(({ id }) => `#${id}`)
-
 export default function GoodToKnow() {
-    const active = useActiveSection(hrefs)
     useEffect(openLinkedAccordion, [])
 
     return (
@@ -49,7 +45,6 @@ export default function GoodToKnow() {
                         <ContentsNav
                             label={goodToKnow.contents}
                             items={topics}
-                            activeHref={active}
                             className="mt-6 max-md:hidden"
                         />
                     </>
