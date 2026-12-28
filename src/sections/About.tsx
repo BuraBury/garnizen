@@ -7,6 +7,7 @@ import Credentials from '../components/Credentials.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import PhotoIntro from '../components/PhotoIntro.tsx'
 import { Section, SectionHeading, Subtitle } from '../components/Section.tsx'
+import StepArches from '../components/StepArches.tsx'
 import { creamField, marsalaField } from '../data/glows.ts'
 import { contactFormHref, instagramUrl } from '../data/links.ts'
 import texts from '../data/texts.json'
@@ -68,22 +69,8 @@ export default function About() {
                         </ArrowLink>
                     </PhotoIntro>
                 </div>
-                <div className="px-gutter py-section">
-                    <div className="page-width grid gap-8 md:gap-12 lg:grid-cols-3 lg:gap-x-column lg:gap-y-0">
-                        {who.steps.map(({ title, text }) => (
-                            <div
-                                key={title}
-                                className="rise border-t border-hairline pt-6 md:pt-8 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:border-t-0 lg:pt-0"
-                            >
-                                <h4 className="font-display text-2xl text-balance text-accent md:text-3xl">
-                                    {keepShortWords(title)}
-                                </h4>
-                                <p className="mt-4 font-normal text-pretty">
-                                    {keepShortWords(text)}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
+                <div className="py-section lg:px-gutter">
+                    <StepArches />
                 </div>
             </div>
             <div className="px-gutter pb-section">
