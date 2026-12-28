@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Accordion from '../components/Accordion.tsx'
+import BookingLink from '../components/BookingLink.tsx'
 import ContentsNav from '../components/ContentsNav.tsx'
 import Crown from '../components/Crown.tsx'
 import ListGroup from '../components/ListGroup.tsx'
@@ -36,7 +37,7 @@ export default function GoodToKnow() {
         <Section id="warto-wiedziec" className="relative px-gutter pt-crown pb-section">
             <Crown className="text-hairline" />
             <SidebarLayout
-                sidebarClassName="md:[@media(min-height:32rem)]:sticky"
+                sidebarClassName="contents md:block md:[@media(min-height:36rem)]:sticky"
                 sidebar={
                     <>
                         <SectionHeading>
@@ -47,6 +48,7 @@ export default function GoodToKnow() {
                             items={topics}
                             className="mt-6 max-md:hidden"
                         />
+                        <BookingLink className="w-full max-w-60 max-md:order-last md:mt-10" />
                     </>
                 }
             >
