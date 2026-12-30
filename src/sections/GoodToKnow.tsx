@@ -13,7 +13,14 @@ type PointGroup = { name?: string; items: string[] }
 
 type PointList = { heading: string; lead?: string; note?: string; items: string[] }
 
-type Topic = { id: string; name: string; lead?: string; note?: string; groups: PointGroup[] }
+type Topic = {
+    id: string
+    name: string
+    lead?: string
+    note?: string
+    groups: PointGroup[]
+    ruled?: boolean
+}
 
 type Props = {
     about: string[]
@@ -40,9 +47,14 @@ function listRows({
     const rows: Topic[] = []
     if (indications) rows.push(toTopic('wskazania', indications))
     if (contraindications) rows.push(toTopic('przeciwwskazania', contraindications))
-    rows.push(toTopic('przed-spotkaniem', preparation))
+    rows.push({ ...toTopic('przed-spotkaniem', preparation), ruled: true })
     if (aftercare) {
-        rows.push({ id: 'po-zabiegu', name: aftercare.heading, groups: aftercare.groups })
+        rows.push({
+            id: 'po-zabiegu',
+            name: aftercare.heading,
+            groups: aftercare.groups,
+            ruled: true,
+        })
     }
     return rows
 }
@@ -78,18 +90,28 @@ export default function GoodToKnow({ about, ...lists }: Props) {
                 }
             >
                 <div className="flex flex-col gap-16 max-md:hidden">
-                    {topics.map(({ id, name, note, ...points }) => (
+                    {topics.map(({ id, name, lead, note, groups }) => (
                         <ListGroup key={id} id={id} name={name}>
-                            <TopicPoints {...points} className="mt-4" />
+                            <TopicPoints lead={lead} groups={groups} className="mt-4" />
                             {note && <UrgentNote text={note} />}
                         </ListGroup>
                     ))}
                 </div>
                 <div className="md:hidden">
-                    <TopicPoints {...aboutPoints} compact className="mb-6" />
-                    {rows.map(({ id, name, lead, groups }) => (
-                        <Accordion key={id} id={accordionId(id)} name="good-to-know" title={name}>
-                            <TopicPoints lead={lead} groups={groups} compact />
+                    <TopicPoints {...aboutPoints} layout="compact" className="mb-6" />
+                    {rows.map(({ id, name, lead, groups, ruled }) => (
+                        <Accordion
+                            key={id}
+                            id={accordionId(id)}
+                            name="good-to-know"
+                            title={name}
+                            flush={ruled}
+                        >
+                            <TopicPoints
+                                lead={lead}
+                                groups={groups}
+                                layout={ruled ? 'ruled' : 'compact'}
+                            />
                         </Accordion>
                     ))}
                     {lists.preparation.note && <UrgentNote text={lists.preparation.note} />}
@@ -99,17 +121,24 @@ export default function GoodToKnow({ about, ...lists }: Props) {
     )
 }
 
-type TopicPointsProps = Pick<Topic, 'lead' | 'groups'> & { compact?: boolean; className?: string }
+type Layout = 'wide' | 'compact' | 'ruled'
 
-function TopicPoints({ lead, groups, compact = false, className = '' }: TopicPointsProps) {
-    const row = compact ? 'py-2 first:pt-0' : 'rise border-b border-rule py-3'
+type TopicPointsProps = Pick<Topic, 'lead' | 'groups'> & { layout?: Layout; className?: string }
+
+const rowClassNames: Record<Layout, string> = {
+    wide: 'rise border-b border-rule py-3',
+    compact: 'py-2 first:pt-0',
+    ruled: 'border-t border-rule py-2.5 last:pb-0',
+}
+
+function TopicPoints({ lead, groups, layout = 'wide', className = '' }: TopicPointsProps) {
+    const leadStyle =
+        layout === 'ruled' ? 'font-normal' : 'font-display text-xl/snug md:text-2xl/snug'
 
     return (
         <div className={`flex flex-col gap-6 md:gap-10 ${className}`}>
             {lead && (
-                <p className="max-w-[60ch] font-display text-xl/snug text-pretty md:text-2xl/snug">
-                    {keepShortWords(lead)}
-                </p>
+                <p className={`max-w-[60ch] text-pretty ${leadStyle}`}>{keepShortWords(lead)}</p>
             )}
             {groups.map(({ name, items }) => (
                 <div key={items[0]}>
@@ -122,7 +151,7 @@ function TopicPoints({ lead, groups, compact = false, className = '' }: TopicPoi
                         {items.map((item) => (
                             <li
                                 key={item}
-                                className={`${row} ${name || compact ? '' : 'first:border-t'}`}
+                                className={`${rowClassNames[layout]} ${layout === 'wide' && !name ? 'first:border-t' : ''}`}
                             >
                                 <p className="max-w-[60ch] font-normal text-pretty">
                                     {keepShortWords(item)}
