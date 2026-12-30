@@ -2,10 +2,10 @@ import type { ReactNode } from 'react'
 import { keepShortWords } from '../lib/keepShortWords.ts'
 import { keepTitleInView } from '../lib/keepTitleInView.ts'
 
-type Props = { id?: string; name: string; title: string; children: ReactNode }
+type Props = { id?: string; name: string; title: string; flush?: boolean; children: ReactNode }
 
 // A fixed fade distance, because an open item can be taller than the screen and would stay faded.
-export default function Accordion({ id, name, title, children }: Props) {
+export default function Accordion({ id, name, title, flush = false, children }: Props) {
     return (
         <details
             id={id}
@@ -19,7 +19,7 @@ export default function Accordion({ id, name, title, children }: Props) {
                     {keepShortWords(title)}
                 </span>
             </summary>
-            <div className="pb-6 pl-8">{children}</div>
+            <div className={`pb-6 ${flush ? '' : 'pl-8'}`}>{children}</div>
         </details>
     )
 }
